@@ -139,44 +139,46 @@
       <h2><span class="sec-num">2</span> Por que o <code>CUE</code> não é aplicado como multiplicador separado?</h2>
 
       <div class="callout warn">
-        <span class="callout-title">Resumo Executivo — Evitando Dupla Penalização sobre uma Calibração Empírica de ANPP</span>
-        O modelo <strong>não ignora a respiração autotrófica</strong> nem viola a fisiologia vegetal. A razão técnica pela qual não aplicamos um fator <code>CUE</code> explícito (como <code>0,47</code>) sobre o produto <code>uGPP × 0,50</code> é que a equação operacional do ATBD MapBiomas/LAPIG (<code>uGPP × 0,50 × 2,30</code>) já foi <strong>calibrada empiricamente diretamente para a Produtividade Primária Líquida Aérea em massa seca (<code>ANPP_DM</code>)</strong> de pastagens tropicais C4 brasileiras — e <strong>não</strong> para o GPP bruto.
+        <span class="callout-title">Resumo Executivo — Coerência com o ATBD Oficial da Coleção 11 (Seções 9.1–9.2, pp. 37–38)</span>
+        O modelo <strong>não ignora a respiração autotrófica</strong> nem viola a fisiologia vegetal. No <strong>ATBD de Pastagens da Coleção 11</strong> (Ferreira Jr., Matos &amp; Mesquita, 2026, Seções 9.1 e 9.2, pp. 37–38), a conversão do <code>uGPP</code> anual do <em>Global Pasture Watch</em> (g C m⁻² ano⁻¹) em produtividade anual de massa seca de pastagem (<code>t MS ha⁻¹ ano⁻¹</code>) adota oficialmente o fator composto <strong><code>0,0115 = 0,01 × 0,50 × 2,30</code></strong> — aplicando <strong><code>LUEmax = 0,50 g C m⁻² dia⁻¹ MJ⁻¹</code></strong> (Veloso et al., 2020) e o <strong><em>Biomass Conversion Factor</em> (<code>BcF = 2,30</code></strong>, correspondendo a 43% de C em <em>Brachiaria</em> segundo Ma et al., 2018; Zanini et al., 2021; Sanquetta et al., 2022). Como essa formulação oficial já entrega diretamente a produtividade aérea calibrada contra o campo brasileiro (<code>14–16 t MS/ha/ano</code>), <code>LUEmax = 0,50</code> atua operacionalmente como LUE líquida aérea efetiva — aplicar um fator <code>CUE</code> adicional (<code>0,47</code>) por cima provoca dupla penalização (−82%) e quebra a compatibilidade com o módulo de Biomassa do MapBiomas Col. 11.
       </div>
 
-      <h3>2.1. O significado de <code>uGPP</code> e o papel efetivo do fator <code>0,50 × 2,30</code></h3>
+      <h3>2.1. O significado de <code>uGPP</code>, <code>LUEmax = 0,50</code> e <code>BcF = 2,30</code> no ATBD Coleção 11</h3>
       <p>
-        No produto <em>Global Pasture Watch</em> (<code>ugpp_m</code>, Isik et al., 2025), o prefixo <code>u</code> refere-se a
-        <em>uncalibrated GPP</em>: a produtividade primária bruta calculada pelo modelo LUE antes da multiplicação por um
-        $\text{LUE}_{\max}$ específico de bioma/espécie. Em uma formulação mecanística pura, a passagem de
-        <code>uGPP</code> até a massa seca aérea anual exigiria quatro fatores em cadeia:
+        No produto <em>Global Pasture Watch</em> (<code>ugpp_m</code>, Isik et al., 2025; baseado em Robinson et al., 2018), o prefixo <code>u</code> refere-se a
+        <em>uncalibrated GPP</em>: a produtividade modelada a partir de PAR (CERES SYN1deg), fAPAR (Landsat ARD GLAD) e escalares de temperatura/umidade
+        antes da multiplicação pelo $\text{LUE}_{\max}$ específico de cobertura. Em uma cascata mecanística teórica partindo do GPP bruto até a massa seca aérea,
+        teríamos quatro fatores em cadeia:
       </p>
 
       <div class="formula-box">
-        $$\text{ANPP}_{\text{DM}} = \text{uGPP} \times \frac{\text{LUE}_{\max,\text{C4}} \times \text{CUE} \times (1 - f_{\text{BNPP}})}{f_C}$$
+        $$\text{ANPP}_{\text{DM}} = \text{uGPP} \times \text{LUE}_{\max,\text{C4}}^{\text{bruto}} \times \text{CUE} \times (1 - f_{\text{BNPP}}) \times \text{BcF}$$
       </div>
 
       <p>
-        Na calibração regional do MapBiomas/LAPIG para gramíneas forrageiras tropicais C4 (<em>Urochloa</em> e <em>Megathyrsus</em>),
-        que possuem eficiência fotossintética (LUE) muito superior às gramíneas C3 temperadas usadas como referência global no MOD17,
-        o termo composto acima é sintetizado pelo fator empírico validado em campo:
+        Já no <strong>Módulo de Biomassa do ATBD MapBiomas Coleção 11 (Seção 9.2, p. 38)</strong>, adota-se diretamente
+        <strong>$\text{LUE}_{\max} = 0{,}50\text{ g C m}^{-2}\text{ dia}^{-1}\text{ MJ}^{-1}$</strong> (recomendado para pastagens brasileiras por Veloso et al., 2020)
+        e o <strong><em>Biomass Conversion Factor</em> ($\text{BcF} = 2{,}30$)</strong> (Ma et al., 2018; Zanini et al., 2021; Sanquetta et al., 2022),
+        calibrados diretamente para a produção anual de biomassa seca aérea (<code>0,01 × 0,50 × 2,30 = 0,0115</code>):
       </p>
 
       <div class="formula-box">
-        $$\text{ANPP}_{\text{DM}}\;(\text{t MS ha}^{-1}\text{ ano}^{-1}) = \text{uGPP}\;(\text{Mg C ha}^{-1}\text{ ano}^{-1}) \times \underbrace{0{,}50 \times 2{,}30}_{1{,}15\text{ t MS / Mg uGPP}}$$
-        $$\text{onde}\quad 0{,}50 \times 2{,}30 \;\equiv\; \frac{\text{LUE}_{\max,\text{C4}}^{\text{efetivo}} \times \text{CUE} \times (1 - f_{\text{BNPP}})}{f_C}$$
+        $$\text{ANPP}_{\text{DM}}\;(\text{t MS ha}^{-1}\text{ ano}^{-1}) = \text{uGPP}\;(\text{g C m}^{-2}\text{ ano}^{-1}) \times 0{,}01 \times \underbrace{0{,}50}_{\text{LUE}_{\max}\text{ (Veloso 2020)}} \times \underbrace{2{,}30}_{\text{BcF (43\% C)}}$$
+        $$\text{onde operacionalmente}\quad \text{LUE}_{\max}\;(0{,}50) \;\equiv\; \text{LUE}_{\max,\text{C4}}^{\text{bruto}} \times \text{CUE} \times (1 - f_{\text{BNPP}})$$
       </div>
 
       <p>
-        Note a consequência matemática direta: usando $f_C = 0{,}43$ (Ma et al., 2018), $1 - f_{\text{BNPP}} = 0{,}55$ (Hui &amp; Jackson, 2006)
-        e $\text{CUE} \approx 0{,}47\text{–}0{,}50$, o fator empírico <code>0,50 × 2,30</code> é matematicamente equivalente a um
-        $\text{LUE}_{\max,\text{C4}}^{\text{efetivo}} \approx 1{,}8\text{–}1{,}9\text{ g C MJ}^{-1}$ (compatível com a maior eficiência fotossintética de gramíneas C4 tropicais)
-        seguido da aplicação implícita de <code>CUE</code> e <code>(1 − f_BNPP)</code>.
+        Note a consequência matemática direta: com $1 - f_{\text{BNPP}} = 0{,}55$ (Hui &amp; Jackson, 2006) e
+        $\text{CUE} \approx 0{,}47\text{–}0{,}50$, o valor operacional $\text{LUE}_{\max} = 0{,}50$ absorve implicitamente
+        $\text{CUE}$ e $(1 - f_{\text{BNPP}})$ sobre um $\text{LUE}_{\max,\text{C4}}^{\text{bruto}} \approx 1{,}8\text{–}1{,}9\text{ g C MJ}^{-1}$
+        (compatível com a maior eficiência fotossintética de gramíneas C4 tropicais frente às C3 temperadas do MOD17), enquanto
+        $\text{BcF} = 2{,}30$ converte carbono em matéria seca ($\approx 1 / 0{,}435$).
       </p>
 
       <h3>2.2. Prova Empírica na Coordenada de Controle (Goiânia-GO, <code>−49,2715°, −16,6027°</code>)</h3>
       <p>
-        Quando a versão preliminar (<code>v1</code>, <code>export_pasture_carbon_stocks.js</code>) tratou <code>0,50</code> como
-        um $\text{LUE}_{\max}$ puro gerador de GPP e <strong>empilhou novamente</strong> <code>CUE = 0,47</code> e <code>(1 − f_root) = 0,38</code>,
+        Quando a versão preliminar (<code>v1</code>, <code>export_pasture_carbon_stocks.js</code>) tratou <code>LUEmax = 0,50</code> como
+        produtor de GPP bruto e <strong>empilhou novamente</strong> <code>CUE = 0,47</code> e <code>(1 − f_root) = 0,38</code>,
         a produtividade aérea foi penalizada em <strong>5,6× (−82%)</strong>, colapsando para <code>1,86–2,49 t MS/ha/ano</code> onde o campo
         produz <code>14–16 t MS/ha/ano</code>. Mesmo substituindo <code>0,50</code> pelo $\text{LUE}_{\max} = 0{,}86$ global do MOD17/GPW
         (calibrado majoritariamente em pastagens C3 temperadas), a cascata mecanística pura ainda subestima a produtividade em 3,5× a 4×:
@@ -189,9 +191,9 @@
               <th>Ano</th>
               <th class="num">GPW <code>uGPP</code> (g C/m²/ano)</th>
               <th class="num">MOD17A3HGF NPP total (Mg C/ha/ano)</th>
-              <th class="num">v1: <code>0,50</code> + <code>CUE</code> + <code>1−f_root</code> (t MS/ha/ano)</th>
-              <th class="num">GPW <code>LUE=0,86</code> + <code>CUE</code> + <code>1−f_root</code> (t MS/ha/ano)</th>
-              <th class="num">v2 / ATBD LAPIG: <code>uGPP × 0,50 × 2,30</code> (t MS/ha/ano)</th>
+              <th class="num">v1: <code>LUEmax=0,50</code> + <code>CUE</code> + <code>1−f_root</code> (t MS/ha/ano)</th>
+              <th class="num">GPW <code>LUEmax=0,86</code> + <code>CUE</code> + <code>1−f_root</code> (t MS/ha/ano)</th>
+              <th class="num">v2: <code>uGPP × LUEmax (0,50) × BcF (2,30)</code> (t MS/ha/ano)</th>
             </tr>
           </thead>
           <tbody>
@@ -206,9 +208,9 @@
       </div>
 
       <p>
-        <strong>Conclusão metodológica:</strong> partir diretamente de <code>ANPP_DM = uGPP × 0,50 × 2,30</code> (e derivar
+        <strong>Conclusão metodológica:</strong> partir diretamente de <code>ANPP_DM = uGPP × LUEmax (0,50) × BcF (2,30)</code> (e derivar
         <code>BNPP_C = ANPP_C × 0,45 / 0,55</code>) mantém consistência rigorosa com o dado agronômico brasileiro
-        (<code>14–16 t MS/ha/ano</code>), evita empilhar fatores empíricos e mecanísticos em duplicidade e permite recuperar o
+        (<code>14–16 t MS/ha/ano</code>), evita empilhar <code>CUE</code> em duplicidade sobre uma LUE líquida efetiva e permite recuperar o
         fechamento independente do carbono no solo (<code>SS₀₀</code> vs. <code>MapBiomas Solo</code> dentro de <code>−2%</code>)
         sem nenhum parâmetro livre adicional.
       </p>
@@ -375,10 +377,16 @@
               <td><strong>Isik et al. (2025)</strong>, <em>PeerJ</em> 13:e19774 (<a href="https://doi.org/10.7717/peerj.19774" target="_blank" rel="noopener">DOI</a>); asset GEE <code>projects/global-pasture-watch/assets/ggpp-30m/v1-1/ugpp_m</code> (unidades nativas: g C m⁻² ano⁻¹).</td>
             </tr>
             <tr>
-              <td><strong><code>LUE_EMP × DM_CONVERSION</code></strong></td>
-              <td class="ctr"><code>0,50 × 2,30</code></td>
+              <td><strong><code>LUEmax</code> (Eficiência Máxima de Uso da Luz)</strong></td>
+              <td class="ctr"><code>0,50</code> g C m⁻² dia⁻¹ MJ⁻¹</td>
               <td>v2 &amp; v3</td>
-              <td><strong>ATBD Pastagem MapBiomas / LAPIG</strong> — calibração empírica direta de <code>uGPP</code> para <code>ANPP_DM</code> (t MS ha⁻¹ ano⁻¹) em gramíneas C4 brasileiras (ver Seção 2).</td>
+              <td><strong>ATBD MapBiomas Col. 11 — Pastagens</strong> (Ferreira Jr., Matos &amp; Mesquita, 2026, <strong>Seções 9.1–9.2, p. 38</strong>, <a href="https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/Pasture-Appendix-ATBD-Collection-11-V1.pdf" target="_blank" rel="noopener">PDF</a>), adotado de <strong>Veloso et al. (2020)</strong> (<em>RSAS&amp;E</em> 17:100288) sobre o <code>uGPP</code> de Robinson et al. (2018) / Isik et al. (2025).</td>
+            </tr>
+            <tr>
+              <td><strong><code>BcF</code> (<em>Biomass Conversion Factor</em>)</strong></td>
+              <td class="ctr"><code>2,30</code> t MS/Mg C</td>
+              <td>v2 &amp; v3</td>
+              <td><strong>ATBD MapBiomas Col. 11 — Pastagens</strong> (<strong>Seção 9.2, p. 38</strong>; fator total <code>0,0115 = 0,01 × 0,50 × 2,30</code>), ajustado de 2,7 para 2,3 (43% C em <em>Brachiaria</em>) com base em <strong>Ma et al. (2018)</strong>, <strong>Zanini et al. (2021)</strong> e <strong>Sanquetta et al. (2022)</strong>.</td>
             </tr>
             <tr>
               <td><strong><code>C_FRAC</code> (Teor de C herbáceo)</strong></td>
@@ -733,8 +741,13 @@ python3 generate_presentation_figures.py</code></pre>
     <section id="referencias">
       <h2><span class="sec-num">8</span> Referências Científicas Verificadas e Auditadas</h2>
 
-      <h3>8.1. Núcleo Metodológico (IPCC, GPW, Alocação, Clima e Estabilização de Carbono)</h3>
+      <h3>8.1. Núcleo Metodológico (ATBD MapBiomas, IPCC, GPW, Alocação, Clima e Estabilização de Carbono)</h3>
       <ul class="ref-list">
+        <li><strong>Ferreira Jr., L., Matos, A. P. &amp; Mesquita, V. (2026).</strong> <em>MapBiomas Land Use and Land Cover — Algorithm Theoretical Basis Document (ATBD) — Collection 11 – Pasture Appendix</em>, 41 p. (Seções 9.1 e 9.2, pp. 37–38: <code>LUEmax = 0,50</code>, <code>BcF = 2,30</code>, fator <code>0,0115</code>). <a href="https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/Pasture-Appendix-ATBD-Collection-11-V1.pdf" target="_blank" rel="noopener">Pasture-Appendix-ATBD-Collection-11-V1.pdf</a></li>
+        <li><strong>Veloso, G. A., Ferreira, M. E., Ferreira Jr., L. G. &amp; Silva, B. B. (2020).</strong> Modelling gross primary productivity in tropical savanna pasturelands for livestock intensification in Brazil (<code>LUEmax = 0,50 g C m⁻² dia⁻¹ MJ⁻¹</code>). <em>Remote Sensing Applications: Society and Environment</em>, 17, 100288. <a href="https://doi.org/10.1016/j.rsase.2020.100288" target="_blank" rel="noopener">doi.org/10.1016/j.rsase.2020.100288</a></li>
+        <li><strong>Robinson, N. P. et al. (2018).</strong> Terrestrial primary production for the conterminous United States derived from Landsat 30 m and MODIS 250 m. <em>Remote Sensing in Ecology and Conservation</em>, 4(3), 264–280. <a href="https://doi.org/10.1002/rse2.74" target="_blank" rel="noopener">doi.org/10.1002/rse2.74</a></li>
+        <li><strong>Sanquetta, C. R., Bastos, A. S., Sanquetta, M. N. I., et al. (2022).</strong> Assessing the carbon stock of cultivated pastures in Rondônia, southwestern Brazilian Amazon (base do <code>BcF = 2,30</code> no ATBD Col. 11). <em>Anais da Academia Brasileira de Ciências</em>, 94(4). <a href="https://doi.org/10.1590/0001-3765202220210262" target="_blank" rel="noopener">doi.org/10.1590/0001-3765202220210262</a></li>
+        <li><strong>Zanini, A. M., Mayrinck, R. C., Vieira, S. A., Camargo, P. B. &amp; Rodrigues, R. R. (2021).</strong> The effect of ecological restoration methods on carbon stocks in the Brazilian Atlantic Forest (base do <code>BcF = 2,30</code> no ATBD Col. 11). <em>Forest Ecology and Management</em>, 481, 118734. <a href="https://doi.org/10.1016/j.foreco.2020.118734" target="_blank" rel="noopener">doi.org/10.1016/j.foreco.2020.118734</a></li>
         <li><strong>IPCC (2019).</strong> <em>2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories</em>, Vol. 4 (AFOLU): Cap. 5 (Seção 5.2.3.1, Eqs. 5.0a–5.0h, Tabelas 5.5A–5.5C, p. 5.15/5.24, Anexo 5A.3 Tabela 5A.3.1 p. 5.67), Cap. 6 (Tabela 6.4), Cap. 10 (Tabela 10.2) &amp; Cap. 11 (Tabela 11.1A). <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html" target="_blank" rel="noopener">ipcc-nggip.iges.or.jp/public/2019rf/vol4.html</a></li>
         <li><strong>Isik, M. S., Parente, L., Consoli, D., Sloat, L., Mesquita, V. V., Ferreira, L. G., et al. (2025).</strong> Light use efficiency (LUE) based bimonthly gross primary productivity (GPP) for global grasslands at 30 m spatial resolution (2000–2022). <em>PeerJ</em>, 13:e19774. <a href="https://doi.org/10.7717/peerj.19774" target="_blank" rel="noopener">doi.org/10.7717/peerj.19774</a></li>
         <li><strong>Ma, S. et al. (2018).</strong> Variations and determinants of carbon content in plants: a global synthesis (Tabela 1: herbáceas). <em>Biogeosciences</em>, 15, 693–702. <a href="https://doi.org/10.5194/bg-15-693-2018" target="_blank" rel="noopener">doi.org/10.5194/bg-15-693-2018</a></li>

@@ -37,8 +37,9 @@
  *    - Global Pasture Watch 30-m uncalibrated GPP (ugpp_m):
  *      Isik et al. (2025) PeerJ 13:e19774:
  *      https://doi.org/10.7717/peerj.19774
- *    - MapBiomas / LAPIG Pasture Productivity Calibration (Brazilian C4 Urochloa/Megathyrsus benchmark):
- *      ANPP_DM (t DM ha^-1 yr^-1) = uGPP (Mg C ha^-1 yr^-1) * 0.50 * 2.30
+ *    - MapBiomas Collection 11 Pasture Appendix ATBD (Ferreira Jr., Matos & Mesquita, 2026,
+ *      Sections 9.1-9.2, pp. 37-38; https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/Pasture-Appendix-ATBD-Collection-11-V1.pdf):
+ *      ANPP_DM (t DM ha^-1 yr^-1) = uGPP (Mg C ha^-1 yr^-1) * LUEmax (0.50, Veloso et al. 2020) * BcF (2.30, Ma et al. 2018; Zanini et al. 2021; Sanquetta et al. 2022)
  *    - Herbaceous Carbon Concentration (C_FRAC = 0.43 t C / t DM):
  *      Ma et al. (2018) Biogeosciences 15, 693-702 (global herbaceous synthesis: stem 42.4%,
  *      root 42.5%, leaf 44.7%, mean ~43.2%; IPCC 2019 Eq. 5.0h default = 0.42):
@@ -99,8 +100,8 @@ var source = 'lapig';
 // ----------------------------------------------------------------------------------------------
 
 // Aboveground productivity & herbaceous carbon content
-var LUE_EMP = 0.50;                   // LAPIG/MapBiomas ATBD empirical scaling
-var DM_CONVERSION = 2.30;             // Dry matter conversion factor (~43% C)
+var LUE_EMP = 0.50;                   // LUEmax = 0.50 applied to GPW uGPP (effective net aboveground LUE, MapBiomas/LAPIG)
+var DM_CONVERSION = 2.30;             // BcF = 2.30 (Biomass Conversion Factor, C -> dry matter, ~1 / 0.435)
 var C_FRAC = 0.43;                    // Ma et al. (2018) herbaceous C fraction (t C / t DM)
 
 // Flux-consistent belowground allocation & 0-30 cm vertical distribution

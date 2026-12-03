@@ -10,7 +10,7 @@ Modelagem espacialmente explícita em **Google Earth Engine (30 m)** dos estoque
 
 | Produto | Script GEE | Modelo / Base Científica | Bandas Exportadas (16-bit, `× 100`) |
 | :--- | :--- | :--- | :--- |
-| **Biomassa Vegetal Viva (`v2`)** | [`export_pasture_carbon_stocks_v2.js`](export_pasture_carbon_stocks_v2.js) | GPW `uGPP` + calibração ATBD MapBiomas/LAPIG + Hui & Jackson (2006) + Scurlock et al. (2002) + Gill & Jackson (2000) via ERA5-Land `0,1°` | `uint16` (`scale_factor = 0.01`): `c_stock_total`, `c_stock_aboveground`, `c_stock_belowground`, `anpp_dm`, `anpp_c`, `bnpp_c`, `tau_root` |
+| **Biomassa Vegetal Viva (`v2`)** | [`export_pasture_carbon_stocks_v2.js`](export_pasture_carbon_stocks_v2.js) | GPW `uGPP` + `LUEmax = 0,50` + `BcF = 2,30` (MapBiomas/LAPIG) + Hui & Jackson (2006) + Scurlock et al. (2002) + Gill & Jackson (2000) via ERA5-Land `0,1°` | `uint16` (`scale_factor = 0.01`): `c_stock_total`, `c_stock_aboveground`, `c_stock_belowground`, `anpp_dm`, `anpp_c`, `bnpp_c`, `tau_root` |
 | **SOC Dinâmico `0–30 cm` (`v3`)** | [`export_pasture_soc_series.js`](export_pasture_soc_series.js) | **IPCC (2019 Refinement) Tier 2** 3-Pool (`Active`, `Slow`, `Passive`, Century) + MapBiomas Solo Col. 3 + Jackson et al. (1996) + Rasse et al. (2005) | `int16` (`scale_factor = 0.01`): `soc`, `delta_soc`, `delta_soc_pasture`, `soc_active`, `soc_slow`, `soc_passive`, `c_input` |
 
 Os dois compartimentos são **acoplados pela conservação de fluxo** ($C_{\text{bg}} \cdot k_{\text{root}} = \text{BNPP}_C$) e não possuem dupla contagem. Para obter o carbono total do ecossistema em um ano $t$:
@@ -25,13 +25,13 @@ var cTotal = bio.select('c_stock_total').add(soc.select('soc'));
 
 ## Por que o `CUE` não é aplicado como fator multiplicador separado?
 
-O produto *Global Pasture Watch* (`ugpp_m`, Isik et al., 2025) fornece o GPP não calibrado (*uncalibrated GPP*, antes da multiplicação por $\text{LUE}_{\max}$). Na formulação adotada pelo ATBD MapBiomas/LAPIG para gramíneas tropicais C4 (*Urochloa* / *Megathyrsus*):
+O produto *Global Pasture Watch* (`ugpp_m`, Isik et al., 2025; baseado em Robinson et al., 2018) fornece o GPP não calibrado (*uncalibrated GPP*, antes da multiplicação por $\text{LUE}_{\max}$). No **[ATBD de Pastagens da Coleção 11](https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/Pasture-Appendix-ATBD-Collection-11-V1.pdf)** (Ferreira Jr., Matos & Mesquita, 2026, **Seções 9.1 e 9.2, pp. 37–38**), a produtividade anual de matéria seca em pastagens brasileiras é definida oficialmente por:
 
-$$\text{ANPP}_{\text{DM}} = \text{uGPP} \times 0{,}01 \times 0{,}50 \times 2{,}30$$
+$$\text{ANPP}_{\text{DM}} = \text{uGPP} \times 0{,}01 \times \underbrace{0{,}50}_{\text{LUE}_{\max}\text{ (Veloso 2020)}} \times \underbrace{2{,}30}_{\text{BcF (43\% C)}} = \text{uGPP} \times 0{,}0115$$
 
-o fator empírico **`0,50 × 2,30`** já foi calibrado diretamente contra a **produtividade aérea observada em campo (`14–16 t MS/ha/ano`)**, absorvendo implicitamente o termo composto $\text{LUE}_{\max,\text{C4}}^{\text{efetivo}} \times \text{CUE} \times (1 - f_{\text{BNPP}}) / f_C$.
+aplicando **`LUEmax = 0,50 g C m⁻² dia⁻¹ MJ⁻¹`** (*Veloso et al., 2020*) e **`BcF = 2,30`** (*Biomass Conversion Factor*, conversão de carbono para massa seca baseada em 43% de C em *Brachiaria*, *Ma et al., 2018; Zanini et al., 2021; Sanquetta et al., 2022*). Como o resultado já é calibrado diretamente contra a **produtividade aérea observada em campo (`14–16 t MS/ha/ano`)**, `LUEmax = 0,50` atua operacionalmente como LUE líquida aérea efetiva — absorvendo implicitamente $\text{CUE} \times (1 - f_{\text{BNPP}})$ sobre um $\text{LUE}_{\max,\text{C4}}^{\text{bruto}}$ mais elevado.
 
-Aplicar um fator adicional de `CUE` (`0,47`) e `(1 - f_root)` sobre essa calibração (como ocorria na versão exploratória [`export_pasture_carbon_stocks.js`](export_pasture_carbon_stocks.js)) causa **dupla penalização (−82%)**, derrubando a produtividade aérea para `1,86–2,49 t MS/ha/ano` e o estoque aéreo para `0,21 Mg C/ha`. Veja a análise detalhada na Seção 2 de [`docs/index.html`](docs/index.html).
+Aplicar um fator adicional de `CUE` (`0,47`) e `(1 - f_root)` sobre `LUEmax = 0,50` (como ocorria na versão exploratória [`export_pasture_carbon_stocks.js`](export_pasture_carbon_stocks.js)) causa **dupla penalização (−82%)**, derrubando a produtividade aérea para `1,86–2,49 t MS/ha/ano` e o estoque aéreo para `0,21 Mg C/ha`, além de quebrar a compatibilidade com o Módulo de Biomassa do ATBD Col. 11. Veja a análise detalhada na Seção 2 de [`docs/index.html`](docs/index.html).
 
 ---
 
