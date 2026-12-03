@@ -23,9 +23,10 @@
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#arquitetura">Arquitetura</a>
         <a href="#cue">Nota sobre CUE</a>
-        <a href="#biomassa">Biomassa Viva (v2)</a>
-        <a href="#soc">SOC 0–30 cm (v3)</a>
-        <a href="#validacoes">Validações &amp; Benchmarks</a>
+        <a href="#biomassa">Biomassa (v2)</a>
+        <a href="#soc">SOC (v3)</a>
+        <a href="#parametros">Parâmetros &amp; Fontes</a>
+        <a href="#validacoes">Validações &amp; Amostras</a>
         <a href="#engenharia">Engenharia GEE</a>
         <a href="#referencias">Referências</a>
       </nav>
@@ -346,16 +347,130 @@
       </div>
     </section>
 
-    <!-- 5. Validações e Benchmarks -->
-    <section id="validacoes">
-      <h2><span class="sec-num">5</span> Análises, Benchmarks e Validações Multi-Escala</h2>
+    <!-- 5. Matriz de Rastreabilidade Paramétrica -->
+    <section id="parametros">
+      <h2><span class="sec-num">5</span> Rastreabilidade Integral de Parâmetros &amp; Fontes Primárias</h2>
       <p>
-        Todos os resultados abaixo foram re-executados diretamente no Google Earth Engine sobre a versão final sincronizada
-        (projeção nativa <code>0,1°</code> do ERA5-Land + preenchimento costeiro + máscara <code>carbon_2000 &gt; 0</code>) e são
-        100% reprodutíveis pelos scripts Python deste repositório.
+        Todo parâmetro, equação de resposta climática/edáfica e fator de conversão implementado nos scripts
+        <code>export_pasture_carbon_stocks_v2.js</code> e <code>export_pasture_soc_series.js</code> possui lastro
+        verificável em literatura revisada por pares ou em equações/tabelas oficiais do <strong>IPCC (2019 Refinement)</strong>,
+        com indicação explícita da tabela, equação ou página de origem:
       </p>
 
-      <h3>5.1. Série Dinâmica, Contrafactual de Degradação e Heterogeneidade Intra-Piquete (30 m)</h3>
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Parâmetro / Equação</th>
+              <th class="ctr">Valor Adotado</th>
+              <th>Escopo</th>
+              <th>Fonte Primária Exata (Tabela, Equação, Página / Asset)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>uGPP</code> (Entrada 30 m)</strong></td>
+              <td class="ctr"><code>× 0,01</code> → Mg C/ha/ano</td>
+              <td>v2 &amp; v3</td>
+              <td><strong>Isik et al. (2025)</strong>, <em>PeerJ</em> 13:e19774 (<a href="https://doi.org/10.7717/peerj.19774" target="_blank" rel="noopener">DOI</a>); asset GEE <code>projects/global-pasture-watch/assets/ggpp-30m/v1-1/ugpp_m</code> (unidades nativas: g C m⁻² ano⁻¹).</td>
+            </tr>
+            <tr>
+              <td><strong><code>LUE_EMP × DM_CONVERSION</code></strong></td>
+              <td class="ctr"><code>0,50 × 2,30</code></td>
+              <td>v2 &amp; v3</td>
+              <td><strong>ATBD Pastagem MapBiomas / LAPIG</strong> — calibração empírica direta de <code>uGPP</code> para <code>ANPP_DM</code> (t MS ha⁻¹ ano⁻¹) em gramíneas C4 brasileiras (ver Seção 2).</td>
+            </tr>
+            <tr>
+              <td><strong><code>C_FRAC</code> (Teor de C herbáceo)</strong></td>
+              <td class="ctr"><code>0,43</code> t C/t MS</td>
+              <td>v2 &amp; v3</td>
+              <td><strong>Ma et al. (2018)</strong>, <em>Biogeosciences</em> 15, 693–702, <strong>Tabela 1</strong> (<a href="https://doi.org/10.5194/bg-15-693-2018" target="_blank" rel="noopener">DOI</a>): herbáceas — caules 42,41%, folhas 44,73%, raízes 42,5% (média ~43,2%; IPCC 2019 Eq. 5.0h default = 0,42).</td>
+            </tr>
+            <tr>
+              <td><strong><code>F_BNPP</code> (Partição BNPP/NPP)</strong></td>
+              <td class="ctr"><code>0,45</code> (razão <code>0,8182</code>)</td>
+              <td>v2 &amp; v3</td>
+              <td><strong>Hui &amp; Jackson (2006)</strong>, <em>New Phytol.</em> 169(1):85–93 (<a href="https://doi.org/10.1111/j.1469-8137.2005.01569.x" target="_blank" rel="noopener">DOI</a>): pastagens/savanas úmidas ~0,40–0,50; coerente com <strong>IPCC (2019)</strong> Vol. 4, Cap. 11, <strong>Tabela 11.1A</strong> (<em>Perennial Grasses</em> <code>RS = 0,80</code>).</td>
+            </tr>
+            <tr>
+              <td><strong><code>TAU_AB</code> (Residência aérea)</strong></td>
+              <td class="ctr"><code>0,35</code> ano</td>
+              <td>v2</td>
+              <td><strong>Scurlock, Johnson &amp; Olson (2002)</strong>, <em>Global Change Biology</em> 8(8):736–753, <strong>Tabela 3</strong> (31 sítios globais, incl. tropicais; <a href="https://doi.org/10.1046/j.1365-2486.2002.00512.x" target="_blank" rel="noopener">DOI</a>): ANPP = 2–5× biomassa pico → <code>AGB/ANPP ∈ [0,20; 0,50] ano</code>.</td>
+            </tr>
+            <tr>
+              <td><strong><code>k_root(MAT)</code> &amp; <code>tau_root</code></strong></td>
+              <td class="ctr"><code>0,2884·e^(0,046·MAT)</code></td>
+              <td>v2</td>
+              <td><strong>Gill &amp; Jackson (2000)</strong>, <em>New Phytol.</em> 147(1):13–31, <strong>Fig. 2b</strong> (<a href="https://doi.org/10.1046/j.1469-8137.2000.00681.x" target="_blank" rel="noopener">DOI</a>, $Q_{10}=1,6$, $r^2=0,48$) &amp; <strong>Gill et al. (2002)</strong>, <em>GEB</em> 11:79–86 (<a href="https://doi.org/10.1046/j.1466-822X.2001.00267.x" target="_blank" rel="noopener">DOI</a>); <code>MAT</code> de <strong>ERA5-Land</strong> (Muñoz-Sabater et al., 2021).</td>
+            </tr>
+            <tr>
+              <td><strong><code>BETA_ROOT</code> → <code>F_ROOT_30CM</code></strong></td>
+              <td class="ctr"><code>0,972</code> → <code>0,5734</code></td>
+              <td>v3</td>
+              <td><strong>Jackson et al. (1996)</strong>, <em>Oecologia</em> 108:389–411, <strong>Tabela 1, p. 392</strong> (<a href="https://doi.org/10.1007/BF00333714" target="_blank" rel="noopener">DOI</a>): <em>Tropical grassland/savanna</em> $\beta = 0,972$ ($R^2=0,95$, $n=57$) $\Rightarrow Y_{30} = 1 - 0,972^{30} = 0,5734$.</td>
+            </tr>
+            <tr>
+              <td><strong><code>G_EFF</code> (Eficiência de pastejo)</strong></td>
+              <td class="ctr"><code>0,45</code> (55% liteira)</td>
+              <td>v3</td>
+              <td><strong>Boddey et al. (2004)</strong>, <em>Nutr. Cycl. Agroecosyst.</em> 68:225–241 (<a href="https://doi.org/10.1023/B:FRES.0000019465.28099.4d" target="_blank" rel="noopener">DOI</a>) &amp; <strong>Soussana et al. (2010)</strong>, <em>Animal</em> 4(3):334–350 (<a href="https://doi.org/10.1017/S1751731109990784" target="_blank" rel="noopener">DOI</a>).</td>
+            </tr>
+            <tr>
+              <td><strong><code>D_MD</code> (Digestibilidade bovina)</strong></td>
+              <td class="ctr"><code>0,55</code> (45% fezes)</td>
+              <td>v3</td>
+              <td><strong>IPCC (2006 / 2019 Refinement)</strong>, Vol. 4, Cap. 10, <strong>Tabela 10.2</strong> (digestibilidade de forragem tropical para gado em pastejo: DE% ≈ 55%).</td>
+            </tr>
+            <tr>
+              <td><strong><code>F_SURFACE_INC</code> (Estabilização raiz vs. superfície)</strong></td>
+              <td class="ctr"><code>1 / 2,40 = 0,4167</code></td>
+              <td>v3</td>
+              <td><strong>Rasse, Rumpel &amp; Dignac (2005)</strong>, <em>Plant and Soil</em> 269:341–356, <strong>Tabela 1 (Parte I — <em>in situ</em>), p. 343</strong> (<a href="https://doi.org/10.1007/s11104-004-0907-y" target="_blank" rel="noopener">DOI</a>): fator médio raiz/parte aérea = <code>2,40</code>; corroborado por <strong>Jackson et al. (2017)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Cinética 3-Pool &amp; Clima (<code>tfac</code>, <code>wfac</code>, <code>k</code>, <code>f1..f8</code>)</strong></td>
+              <td class="ctr"><code>till_fac = 1,0</code>;<br/><code>k = 7,4 / 0,209 / 0,00689</code></td>
+              <td>v3</td>
+              <td><strong>IPCC (2019 Refinement)</strong>, Vol. 4, Cap. 5, Seção 5.2.3.1, <strong>Equações 5.0a–5.0h</strong>, <strong>Tabela 5.5A</strong> (parâmetros globais calibrados Tier 2), <strong>Passo 1</strong> (<em>run-in</em> 5 anos, p. 5.24 nota 7) e <strong>Anexo 5A.3 Tabela 5A.3.1</strong> (p. 5.67); derivado de <strong>Parton et al. (1987)</strong> &amp; <strong>Ogle et al. (2012)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Qualidade bioquímica (Lignina &amp; N)</strong></td>
+              <td class="ctr">Planta: <code>L=0,049; N=0,0126</code><br/>Esterco: <code>C:N=19; L=0,09</code></td>
+              <td>v3</td>
+              <td><strong>IPCC (2019 Refinement)</strong>, Vol. 4, Cap. 5, <strong>Tabela 5.5B</strong> (<em>Perennial Grasses</em>, g/g MS) e <strong>Tabela 5.5C</strong> (<em>Beef Cattle Manure</em>, <code>N = 0,023 g/g MS</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Textura (<code>sand</code>) &amp; Linha de Base <code>SOC_2000</code></strong></td>
+              <td class="ctr">Média 0–10, 10–20, 20–30 cm</td>
+              <td>v3</td>
+              <td><strong>MapBiomas Solo Col. 3</strong> (30 m): <code>mapbiomas_brazil_collection3_soil_sand_fraction_v1</code> e <code>mapbiomas_brazil_collection3_soil_carbon_v1</code>; alocação do carbono mineral protegido no pool <code>Passive</code> segundo <strong>Roscoe &amp; Buurman (2003)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Validações e Benchmarks -->
+    <section id="validacoes">
+      <h2><span class="sec-num">6</span> Análises, Benchmarks e Rastreabilidade das Amostras de Validação</h2>
+
+      <div class="callout info">
+        <span class="callout-title">Transparência Rigorosa: Distinção entre Amostras Sintéticas/Estratificadas no GEE e Coletas Primárias de Campo</span>
+        Para evitar qualquer ambiguidade metodológica, as análises abaixo separam explicitamente <strong>4 conjuntos independentes de validação</strong>:
+        (<strong>Base A</strong>) ponto de controle agronômico de Goiânia + buffer 150 m;
+        (<strong>Base B</strong>) <code>N = 399</code> pixels sorteados no GEE (<em>não são coletas de campo</em>; avaliam consistência biofísica multi-bioma e cruzamento independente contra MapBiomas Qualidade Col. 9);
+        (<strong>Base C</strong>) <code>29</code> perfis primários publicados da rede LAPIG/UFG + Embrapa; e
+        (<strong>Base D</strong>) <code>N = 1.686</code> pontos reais de campanhas oficiais de campo do LAPIG (cortes de forragem, laboratório de solo e notas de degradação).
+      </div>
+
+      <h3>6.1. Base A — Ponto de Controle Agronômico de Goiânia (<code>−49,271476°, −16,602731°</code>) &amp; Buffer 150 m</h3>
+      <p>
+        <strong>Origem e protocolo (<code>check_carbon_values.py</code> &amp; <code>simulate_soc_series.py</code>):</strong> pastagem cultivada manejada no Cerrado
+        (<code>classe == 15</code> contínua de 2000 a 2025 no MapBiomas Col. 11), com produtividade aérea agronômica conhecida de <code>14–16 t MS/ha/ano</code>.
+        Além do pixel central (30 m), extrai-se a distribuição de todos os <code>N = 101</code> pixels classe 15 em um raio de 150 m e aplica-se um teste contrafactual
+        sintético (redução de <code>−60%</code> na <code>ANPP</code> após 2005) para verificar sensibilidade à degradação severa contínua.
+      </p>
       <figure class="sci-fig">
         <img src="assets/figuras/fig2_serie_temporal_goiania_contrafactual.png" alt="Série temporal Goiânia 2000-2025, contrafactual e heterogeneidade intra-piquete" />
         <figcaption>
@@ -367,10 +482,17 @@
         </figcaption>
       </figure>
 
-      <h3>5.2. Validação Multi-Bioma (<code>N = 399</code> Pixels) &amp; Qualidade da Pastagem MapBiomas Col. 9 (<code>N = 365</code>)</h3>
+      <h3>6.2. Base B — Amostragem Espacial no GEE (<code>N = 399</code> Pixels) &amp; Qualidade da Pastagem Col. 9 (<code>N = 365</code>)</h3>
       <p>
-        Amostragem aleatória estratificada no GEE (<code>seed = 42</code>, 8 sub-regiões pecuárias em pastagens persistentes classe 15 em 2000, 2010, 2020 e 2025)
-        e cruzamento independente contra o mapa de qualidade/degradação das pastagens do MapBiomas Col. 9 (<code>pasture_quality_2023</code>, nunca usado como entrada):
+        <strong>Natureza e protocolo exato (<code>simulate_soc_series.py</code>):</strong> <em>não se trata de coleta de campo de solo</em>.
+        Os pixels foram sorteados de forma 100% reprodutível no GEE (<code>ee.Image.sample(scale=100, numPixels=1200, seed=42).limit(50)</code>, com extração em <code>30 m</code> via <code>reduceRegions</code>)
+        sobre máscara de pastagem persistente (<code>classe == 15</code> no MapBiomas Col. 11 simultaneamente em <code>2000, 2010, 2020 e 2025</code>) em <strong>8 janelas pecuárias explícitas</strong>:
+        RO <code>[−63,5; −11,8; −61,0; −9,5]</code> (<code>50</code>), PA <code>[−51,0; −8,5; −48,5; −6,0]</code> (<code>50</code>),
+        GO <code>[−50,5; −17,5; −48,0; −15,0]</code> (<code>50</code>), MT <code>[−55,5; −16,5; −53,0; −14,0]</code> (<code>50</code>),
+        MS <code>[−54,5; −21,5; −52,0; −19,0]</code> (<code>50</code>), MG/RJ/SP <code>[−46,0; −23,0; −42,0; −19,5]</code> (<code>50</code>),
+        BA/ES <code>[−40,8; −18,5; −39,2; −15,5]</code> (<code>49</code>) e Pantanal cl. 15 <code>[−57,8; −21,0; −54,8; −16,2]</code> (<code>50</code>).
+        Os mesmos pixels foram cruzados com o asset independente <code>projects/mapbiomas-public/assets/brazil/lulc/collection9/mapbiomas_collection90_pasture_quality_v1</code>
+        (banda <code>pasture_quality_2023</code>, <code>N = 365</code> classificados — nunca usada na modelagem).
       </p>
 
       <div class="table-wrap">
@@ -408,12 +530,17 @@
         </figcaption>
       </figure>
 
-      <h3>5.3. Benchmark Primário em Campo (<code>0–30 cm</code>: Rede LAPIG + Embrapa) &amp; Fracionamento de Pools</h3>
+      <h3>6.3. Base C — Benchmark Primário de Perfis em Campo (<code>29</code> Sítios: Rede LAPIG + Embrapa)</h3>
       <p>
-        Consolidado em <code>field_benchmark_lapig_embrapa.csv</code> e validado por <code>validate_field_benchmark.py</code>
-        (29 sítios primários georreferenciados: 10 perfis originais LAPIG BHRV-GO de Silva 2019, polos experimentais Embrapa Cerrados/Pecuária Sudeste/Agrobiologia/Pantanal,
-        Mata Atlântica Itabela-BA, Amazônia Paragominas-PA e 4 estações diagnósticas ONDA-CBC na Caatinga):
+        <strong>Origem, protocolo de extração e critérios explícitos (<code>validate_field_benchmark.py</code> &amp; <code>field_benchmark_lapig_embrapa.csv</code>):</strong>
+        os 29 registros foram compilados diretamente de fontes primárias (teses, artigos revisados por pares e boletins Embrapa) e divididos em quatro grupos estritamente separados:
       </p>
+      <ul>
+        <li><strong>Grupo A (<code>BHRV_01..10</code>, <code>n = 10</code>, <code>0–30 cm</code>):</strong> 10 perfis originais de campo em <em>U. brizantha</em> na Bacia Hidrográfica do Rio Vermelho (GO), com GPS de 6 casas decimais extraídos do <strong>Apêndice IV da tese de doutorado de Janete Rêgo Silva (2019, IESA/LAPIG-UFG)</strong> — todos os 10/10 confirmados como <code>classe == 15</code> no pixel exato de 30 m em 2016.</li>
+        <li><strong>Grupo B (<code>n = 9</code>, <code>0–30 cm</code>):</strong> polos experimentais Embrapa e coautores nos 4 biomas-alvo. Quando a coordenada é de GPS exato em pixel classe 15 (<code>EMP_MS</code>, <code>PAN_PC27</code>), extrai-se o <code>pixel_30m</code>; quando a coordenada refere-se à estação experimental ou cai em borda de talhão (<code>coord_type = station</code>), extrai-se a média dos pixels mascarados <code>classe == 15</code> em raio de 250 m ou 2.000 m no ano da coleta. Nos 4 sítios de Cardoso et al. (2010, Pantanal, marcados <code>0–30*</code>), o estoque <code>0–30 cm</code> foi interpolado linearmente entre as camadas publicadas <code>0–20 cm</code> e <code>0–40 cm</code>.</li>
+        <li><strong>Transparência sobre o outlier <code>BHRV_04</code> (Dois Córregos, <code>95,79 Mg C/ha</code>):</strong> a tabela de métricas abaixo reporta explicitamente os resultados <strong>com todos os pontos (<code>n = 10</code> e <code>n = 19</code>)</strong> e <strong>sem o outlier analítico <code>BHRV_04</code></strong> (camada 10–20 cm com <code>3,55% C</code> em Cambissolo com 27% argila, <code>n = 9</code> e <code>n = 18</code>).</li>
+        <li><strong>Grupos C (<code>n = 6</code>, <code>0–20 / 0–40 cm</code>) e D (<code>n = 4</code>, Caatinga <code>0–20 cm</code>):</strong> <strong>excluídos</strong> das métricas <code>0–30 cm</code> para evitar mistura de profundidades; mantidos no CSV e na tabela auditável abaixo como referência regional e diagnóstico da exclusão da Caatinga.</li>
+      </ul>
 
       <div class="table-wrap">
         <table>
@@ -431,14 +558,68 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="highlight-row"><td>LAPIG BHRV-GO (excl. outlier 95,8)</td><td><strong>v3 Dinâmico (2016)</strong></td><td class="num">9</td><td class="num">39,9 (36,4)</td><td class="num">40,1 (36,5)</td><td class="num"><strong>+0,3</strong></td><td class="num"><strong>8,7</strong></td><td class="num"><strong>11,4</strong></td><td class="num"><strong>+0,64</strong></td></tr>
-            <tr><td>LAPIG BHRV-GO (excl. outlier 95,8)</td><td>MapBiomas Solo Col. 3</td><td class="num">9</td><td class="num">39,9 (36,4)</td><td class="num">40,6 (37,0)</td><td class="num">+0,7</td><td class="num">9,0</td><td class="num">11,5</td><td class="num">+0,62</td></tr>
-            <tr class="highlight-row"><td>4 Biomas Unificados (excl. outlier)</td><td><strong>v3 Dinâmico</strong></td><td class="num">18</td><td class="num">39,2 (37,2)</td><td class="num">40,7 (36,5)</td><td class="num"><strong>+1,5</strong></td><td class="num"><strong>9,6</strong></td><td class="num"><strong>11,5</strong></td><td class="num"><strong>+0,74</strong></td></tr>
-            <tr><td>4 Biomas Unificados (excl. outlier)</td><td>SS₀₀ Biofísico Puro (s/ MB)</td><td class="num">18</td><td class="num">39,2 (37,2)</td><td class="num">38,1 (33,3)</td><td class="num">−1,2</td><td class="num">11,5</td><td class="num">14,9</td><td class="num">+0,52</td></tr>
-            <tr><td>4 Biomas Unificados (excl. outlier)</td><td>MapBiomas Solo Col. 3</td><td class="num">18</td><td class="num">39,2 (37,2)</td><td class="num">41,0 (37,0)</td><td class="num">+1,8</td><td class="num">9,8</td><td class="num">11,6</td><td class="num">+0,73</td></tr>
+            <tr><td>LAPIG BHRV-GO (<em>todos os 10, incl. outlier</em>)</td><td>v3 Dinâmico (2016)</td><td class="num">10</td><td class="num">45,5 (38,1)</td><td class="num">40,4 (37,1)</td><td class="num">−5,1</td><td class="num">13,2</td><td class="num">20,1</td><td class="num">+0,47</td></tr>
+            <tr class="highlight-row"><td>LAPIG BHRV-GO (excl. outlier <code>BHRV_04</code> = 95,8)</td><td><strong>v3 Dinâmico (2016)</strong></td><td class="num">9</td><td class="num">39,9 (36,4)</td><td class="num">40,1 (36,5)</td><td class="num"><strong>+0,3</strong></td><td class="num"><strong>8,7</strong></td><td class="num"><strong>11,4</strong></td><td class="num"><strong>+0,64</strong></td></tr>
+            <tr><td>LAPIG BHRV-GO (excl. outlier <code>BHRV_04</code>)</td><td>MapBiomas Solo Col. 3</td><td class="num">9</td><td class="num">39,9 (36,4)</td><td class="num">40,6 (37,0)</td><td class="num">+0,7</td><td class="num">9,0</td><td class="num">11,5</td><td class="num">+0,62</td></tr>
+            <tr><td>4 Biomas Unificados (<em>todos os 19, incl. outlier</em>)</td><td>v3 Dinâmico</td><td class="num">19</td><td class="num">42,2 (38,0)</td><td class="num">40,8 (36,5)</td><td class="num">−1,4</td><td class="num">11,9</td><td class="num">16,6</td><td class="num">+0,60</td></tr>
+            <tr class="highlight-row"><td>4 Biomas Unificados (excl. outlier <code>BHRV_04</code>)</td><td><strong>v3 Dinâmico</strong></td><td class="num">18</td><td class="num">39,2 (37,2)</td><td class="num">40,7 (36,5)</td><td class="num"><strong>+1,5</strong></td><td class="num"><strong>9,6</strong></td><td class="num"><strong>11,5</strong></td><td class="num"><strong>+0,74</strong></td></tr>
+            <tr><td>4 Biomas Unificados (excl. outlier <code>BHRV_04</code>)</td><td>SS₀₀ Biofísico Puro (s/ MB)</td><td class="num">18</td><td class="num">39,2 (37,2)</td><td class="num">38,1 (33,3)</td><td class="num">−1,2</td><td class="num">11,5</td><td class="num">14,9</td><td class="num">+0,52</td></tr>
+            <tr><td>4 Biomas Unificados (excl. outlier <code>BHRV_04</code>)</td><td>MapBiomas Solo Col. 3</td><td class="num">18</td><td class="num">39,2 (37,2)</td><td class="num">41,0 (37,0)</td><td class="num">+1,8</td><td class="num">9,8</td><td class="num">11,6</td><td class="num">+0,73</td></tr>
           </tbody>
         </table>
       </div>
+
+      <details class="audit-details">
+        <summary>Tabela Auditável Completa dos 29 Sítios Primários de Campo (<code>field_benchmark_lapig_embrapa.csv</code>)</summary>
+        <div class="table-wrap" style="margin:0;">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Sítio (Bioma)</th>
+                <th class="ctr">Lat, Lon</th>
+                <th class="ctr">Ano / Prof.</th>
+                <th class="ctr">Extração GEE</th>
+                <th class="num">Campo</th>
+                <th class="num">v3</th>
+                <th class="num">SS₀₀</th>
+                <th>Fonte Primária &amp; Notas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>BHRV_01</code></td><td>Faz. Forte, Goiás-GO (Cerrado)</td><td class="ctr">−16,007, −50,284</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">32,2</td><td class="num">32,4</td><td class="num">48,4</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (GPS exato; <em>U. brizantha</em> 30a)</td></tr>
+              <tr><td><code>BHRV_02</code></td><td>Sítio PAJ, Goiás-GO (Cerrado)</td><td class="ctr">−16,046, −50,347</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">36,0</td><td class="num">49,7</td><td class="num">74,4</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Argissolo Vermelho 14a)</td></tr>
+              <tr><td><code>BHRV_03</code></td><td>Vitória da União, Goiás-GO (Cerrado)</td><td class="ctr">−15,642, −50,229</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">75,2</td><td class="num">50,2</td><td class="num">43,2</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Cambissolo alto C 20a)</td></tr>
+              <tr><td><code>BHRV_04*</code></td><td>Dois Córregos*, Goiás-GO (Cerrado)</td><td class="ctr">−15,802, −50,371</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">95,8</td><td class="num">42,3</td><td class="num">38,3</td><td>Silva (2019) Apêndice IV — <em>outlier analítico (10–20 cm = 3,55% C)</em></td></tr>
+              <tr><td><code>BHRV_05</code></td><td>Faz. Jatobá, Goiás-GO (Cerrado)</td><td class="ctr">−15,613, −50,613</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">31,6</td><td class="num">35,7</td><td class="num">32,3</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (LVA 30a)</td></tr>
+              <tr><td><code>BHRV_06</code></td><td>Poço Fundo, Itapirapuã-GO (Cerrado)</td><td class="ctr">−15,832, −50,703</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">39,7</td><td class="num">36,5</td><td class="num">34,3</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Cambissolo 8a)</td></tr>
+              <tr><td><code>BHRV_07</code></td><td>Rainha do Asfalto, Jussara-GO (Cerrado)</td><td class="ctr">−15,896, −50,833</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">36,4</td><td class="num">37,7</td><td class="num">32,3</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Argissolo 14a)</td></tr>
+              <tr><td><code>BHRV_08</code></td><td>Ajuricaba, Aruanã-GO (Cerrado)</td><td class="ctr">−15,226, −51,041</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">18,0</td><td class="num">31,0</td><td class="num">28,7</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Neossolo plíntico 20a)</td></tr>
+              <tr><td><code>BHRV_09</code></td><td>Nova Esperança, Sta Fé-GO (Cerrado)</td><td class="ctr">−15,850, −51,062</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">43,7</td><td class="num">51,7</td><td class="num">32,6</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Latossolo Vermelho 22a)</td></tr>
+              <tr><td><code>BHRV_10</code></td><td>Faz. Marajó, Britânia-GO (Cerrado)</td><td class="ctr">−15,506, −51,232</td><td class="ctr">2016 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">46,2</td><td class="num">36,3</td><td class="num">31,1</td><td>Silva (2019) Tese LAPIG/UFG, Apêndice IV (Neossolo Quartzarênico 20a)</td></tr>
+              <tr><td><code>EMP_DF</code></td><td>Embrapa Cerrados, Planaltina-DF (Cerrado)</td><td class="ctr">−15,583, −47,708</td><td class="ctr">2002 · 0–30</td><td class="ctr">buf 2 km cl.15</td><td class="num">70,6</td><td class="num">58,0</td><td class="num">53,0</td><td>Jantalia, Vilela &amp; Alves (2006) Embrapa BT11 (média S1F1=65,2; S1F2=75,9)</td></tr>
+              <tr><td><code>EMP_SC</code></td><td>Embrapa Pec. Sudeste, S. Carlos-SP (Cerrado)</td><td class="ctr">−22,017, −47,883</td><td class="ctr">2015 · 0–30</td><td class="ctr">buf 2 km cl.15</td><td class="num">50,3</td><td class="num">55,8</td><td class="num">45,1</td><td>Segnini et al. (2019) <em>Sci. Agric.</em> 76:33–40 (média DP/IHS/DHS/DMS)</td></tr>
+              <tr><td><code>EMP_MS</code></td><td>Bandeirantes-MS EP/MP (Cerrado)</td><td class="ctr">−19,725, −54,371</td><td class="ctr">2022 · 0–30</td><td class="ctr">pixel 30 m</td><td class="num">38,0</td><td class="num">50,9</td><td class="num">34,0</td><td>Leite, Fontana, Alves et al. (2025) <em>Catena</em> 249:108670 (EP=35; MP=41)</td></tr>
+              <tr><td><code>MA_BA</code></td><td>Itabela-BA ESSUL/CEPLAC (M. Atlântica)</td><td class="ctr">−16,650, −39,500</td><td class="ctr">2003 · 0–30</td><td class="ctr">buf 2 km cl.15</td><td class="num">53,8</td><td class="num">36,5</td><td class="num">43,8</td><td>Costa et al. (2009) <em>RBCS</em> 33:1137 / Tarré &amp; Alves (2001) (P18ad/P18a/P9a)</td></tr>
+              <tr><td><code>AMZ_PA</code></td><td>Paragominas-PA Faz. Bosque (Amazônia)</td><td class="ctr">−3,083, −47,400</td><td class="ctr">2000 · 0–30</td><td class="ctr">buf 2 km cl.15</td><td class="num">50,0</td><td class="num">51,7</td><td class="num">54,6</td><td>Geraldes (1993) / Bernoux et al. (1999) <em>Sci. Agric.</em> 56:777 (P4a/P10a/P15a)</td></tr>
+              <tr><td><code>PAN_PC27</code></td><td>Nhecolândia-MS PC27 (Pantanal)</td><td class="ctr">−18,583, −55,848</td><td class="ctr">2006 · 0–30*</td><td class="ctr">pixel 30 m</td><td class="num">35,0</td><td class="num">29,9</td><td class="num">25,5</td><td>Cardoso et al. (2010) <em>PAB</em> 45:1028 — interp. 0–20 (28,3) e 0–40 (41,6)</td></tr>
+              <tr><td><code>PAN_PC26</code></td><td>Nhecolândia-MS PC26 (Pantanal)</td><td class="ctr">−18,553, −55,811</td><td class="ctr">2006 · 0–30*</td><td class="ctr">buf 250 m cl.15</td><td class="num">16,2</td><td class="num">29,3</td><td class="num">23,3</td><td>Cardoso et al. (2010) <em>PAB</em> 45:1028 — interp. 0–20 (13,8) e 0–40 (18,6)</td></tr>
+              <tr><td><code>PAN_PC11</code></td><td>Nhecolândia-MS PC11 (Pantanal)</td><td class="ctr">−18,999, −56,636</td><td class="ctr">2006 · 0–30*</td><td class="ctr">buf 2 km cl.15</td><td class="num">18,5</td><td class="num">29,4</td><td class="num">23,8</td><td>Cardoso et al. (2010) <em>PAB</em> 45:1028 — interp. 0–20 (15,1) e 0–40 (22,0)</td></tr>
+              <tr><td><code>PAN_PN</code></td><td>Nhecolândia Nhumirim PN (Pantanal)</td><td class="ctr">−18,978, −56,617</td><td class="ctr">2006 · 0–30*</td><td class="ctr">buf 2 km cl.15</td><td class="num">14,5</td><td class="num">29,8</td><td class="num">24,6</td><td>Cardoso et al. (2010) <em>PAB</em> 45:1028 — pasto nativo (PNv19 vedada=21,5)</td></tr>
+              <tr><td><code>EMP_RV</code></td><td>Rio Verde-GO (Cerrado — ref. 0–40)</td><td class="ctr">−17,783, −51,917</td><td class="ctr">2011 · 0–40</td><td class="ctr">buf 3 km cl.15</td><td class="num">68,8</td><td class="num">42,8</td><td class="num">37,4</td><td>Corbeels &amp; Marchão (2016) <em>Sci. Rep.</em> 6:21450 (0–40 cm; fora da métrica 0–30)</td></tr>
+              <tr><td><code>EMP_CG</code></td><td>Embrapa Gado de Corte, C. Grande-MS</td><td class="ctr">−20,443, −54,718</td><td class="ctr">2004 · 0–20</td><td class="ctr">buf 3 km cl.15</td><td class="num">53,5</td><td class="num">51,0</td><td class="num">37,1</td><td>Salton (2005) / Vilela et al. (2011) <em>PAB</em> 46:1127 (0–20 cm; fora da métrica 0–30)</td></tr>
+              <tr><td><code>EMP_DOU</code></td><td>Embrapa Agrop. Oeste, Dourados-MS</td><td class="ctr">−22,276, −54,815</td><td class="ctr">2004 · 0–20</td><td class="ctr">buf 3 km cl.15</td><td class="num">50,1</td><td class="num">54,3</td><td class="num">39,4</td><td>Salton (2005) / Vilela et al. (2011) <em>PAB</em> 46:1127 (0–20 cm; fora da métrica 0–30)</td></tr>
+              <tr><td><code>EMP_MAR</code></td><td>Fundação MS, Maracaju-MS</td><td class="ctr">−21,614, −55,168</td><td class="ctr">2004 · 0–20</td><td class="ctr">buf 3 km cl.15</td><td class="num">65,8</td><td class="num">51,5</td><td class="num">37,6</td><td>Salton (2005) / Vilela et al. (2011) <em>PAB</em> 46:1127 (0–20 cm; fora da métrica 0–30)</td></tr>
+              <tr><td><code>PAN_RAN</code></td><td>Faz. Rancharia, Corumbá-MS (Pantanal)</td><td class="ctr">−18,567, −55,800</td><td class="ctr">2000 · 0–20</td><td class="ctr">buf 2 km cl.15</td><td class="num">16,2</td><td class="num">28,9</td><td class="num">21,7</td><td>Fernandes &amp; Cerri (1999 <em>PAB</em> / 2007 Embrapa BP74; 0–20 cm)</td></tr>
+              <tr><td><code>MA_PE</code></td><td>Itambé-PE IPA (Mata Atlântica)</td><td class="ctr">−7,417, −35,100</td><td class="ctr">2010 · 0–20</td><td class="ctr">buf 2 km cl.15</td><td class="num">33,0</td><td class="num">56,6</td><td class="num">50,1</td><td>Martins (2015) Tese UFPE (rede Pinto/Menezes; 0–20 cm)</td></tr>
+              <tr><td><code>CAA_SBU</code></td><td>São Bento do Una-PE (Caatinga — diag.)</td><td class="ctr">−8,527, −36,460</td><td class="ctr">2022 · 0–20</td><td class="ctr">buf 2 km cl.15</td><td class="num">30,0</td><td class="num">33,4</td><td class="num">72,5</td><td>Souza, Menezes et al. (2025) <em>J. Arid Env.</em> 229:105401 (diagnóstico fora do domínio)</td></tr>
+              <tr><td><code>CAA_ARC</code></td><td>Arcoverde-PE (Caatinga — diag.)</td><td class="ctr">−8,421, −37,061</td><td class="ctr">2022 · 0–20</td><td class="ctr">buf 2 km cl.15</td><td class="num">62,0</td><td class="num">35,5</td><td class="num">75,6</td><td>Souza, Menezes et al. (2025) <em>J. Arid Env.</em> 229:105401 (diagnóstico fora do domínio)</td></tr>
+              <tr><td><code>CAA_SER</code></td><td>Sertânia-PE (Caatinga — diag.)</td><td class="ctr">−8,064, −37,225</td><td class="ctr">2022 · 0–20</td><td class="ctr">buf 2 km cl.15</td><td class="num">32,0</td><td class="num">33,2</td><td class="num">66,7</td><td>Souza, Menezes et al. (2025) <em>J. Arid Env.</em> 229:105401 (diagnóstico fora do domínio)</td></tr>
+              <tr><td><code>CAA_ARA</code></td><td>Araripina-PE (Caatinga — diag.)</td><td class="ctr">−7,459, −40,416</td><td class="ctr">2022 · 0–20</td><td class="ctr">buf 2 km cl.15</td><td class="num">39,0</td><td class="num">30,8</td><td class="num">54,9</td><td>Souza, Menezes et al. (2025) <em>J. Arid Env.</em> 229:105401 (diagnóstico fora do domínio)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       <figure class="sci-fig">
         <img src="assets/figuras/fig4_validacao_campo_lapig_embrapa_0_30cm.png" alt="Validação em campo LAPIG e Embrapa 0-30 cm e partição de 3 pools" />
@@ -446,17 +627,21 @@
           <strong>Figura 4 — Perfis Primários 0–30 cm (LAPIG + Embrapa) e Validação da Partição dos 3 Pools.</strong>
           (A) Correlação <code>r = +0,74</code> (<code>RMSE = 11,5 Mg C/ha</code>, <code>Bias = +1,5</code>) de Paragominas-PA ao Pantanal arenoso.
           (B) A fração simulada nos três compartimentos no Cerrado (Ativo ~1,1%, Lento ~12,1%, Passivo ~86,8%) converge diretamente com o
-          fracionamento físico/biológico de laboratório em Ferreira, Bustamante &amp; Pinto (2016) e Leite, Alves et al. (2025).
+          fracionamento físico/biológico de laboratório em Ferreira, Bustamante &amp; Pinto (2016) e Leite, Fontana, Alves et al. (2025).
         </figcaption>
       </figure>
 
-      <h3>5.4. Validação em Massa (30 m): Campanhas Oficiais LAPIG (<code>N = 1.686</code> Pontos)</h3>
+      <h3>6.4. Base D — Campanhas Oficiais de Campo LAPIG (<code>N = 1.686</code> Pontos a 30 m)</h3>
       <p>
-        Executada por <code>validate_lapig_field_2022.py</code> sobre os shapefiles oficiais de campo em <code>Pontos_Campo_Lapig/</code>
-        (Goiás 2022 <code>N = 460</code>, Mato Grosso 2022 <code>N = 330</code>, Portal da Amazônia 2022 <code>N = 206</code> e Parada 2017–2018 <code>N = 690</code>):
+        <strong>Origem dos shapefiles e protocolo de harmonização (<code>validate_lapig_field_2022.py</code> &amp; <code>Pontos_Campo_Lapig/</code>):</strong>
+        extração direta no pixel exato de 30 m sobre quatro campanhas oficiais do LAPIG/UFG arquivadas neste repositório:
+        <code>brasil_pontos_campo_goias_2022.zip</code> (<code>N = 460</code>, Mar–Abr/2022: <code>136</code> cortes de biomassa <code>mskgha</code> + <code>115</code> análises de solo em laboratório),
+        <code>brasil_pontos_campo_mato_grosso_2022.zip</code> (<code>N = 330</code>),
+        <code>brasil_pontos_campo_portal_amazonia_2022.zip</code> (<code>N = 206</code>) e
+        <code>brasil_pontos_campo_parada.zip</code> (<code>N = 690</code>, 2017–2018; <code>427</code> confirmados classe 15 nos biomas C4).
       </p>
       <ul>
-        <li><strong>Laboratório de solo (115 amostras reais em GO 2022, 100% classe 15):</strong> correlacionado diretamente ao <code>C_org %</code> medido em laboratório (sem premissa de densidade do solo), o equilíbrio biofísico puro <code>SS₀₀</code> atinge <strong><code>r = +0,50</code></strong> — mais que o dobro do MapBiomas Solo Col. 3 (<code>r = +0,21</code>), reduzindo o <code>MAE</code> em <code>−25%</code> (<code>12,9</code> vs. <code>17,1 Mg C/ha</code>).</li>
+        <li><strong>Laboratório de solo (115 amostras reais em GO 2022, 100% classe 15):</strong> a correlação principal (<strong><code>SS₀₀ r = +0,50</code></strong> vs. MapBiomas Solo <code>r = +0,21</code>) é computada <strong>diretamente contra <code>C_org % = MO% / 1,724</code> (fator de Van Bemmelen), sem nenhuma premissa de densidade</strong>. Para a comparação auxiliar de viés em estoque (<code>38,0 Mg C/ha</code>), a densidade aparente foi estimada pela função de pedotransferência brasileira de <strong>Benites et al. (2007, <em>Geoderma</em> 139:90–97)</strong> (<code>BD = 1,56 − 0,0005·argila(g/kg) − 0,010·OC(g/kg)</code>, limitada a <code>[1,05; 1,65]</code>) na camada <code>0–20 cm</code> e harmonizada para <code>0–30 cm</code> pela razão empírica <code>× 1,30</code> derivada dos perfis <code>0–20 / 0–30 cm</code> de Silva (2019), reduzindo o <code>MAE</code> em <code>−25%</code> (<code>12,9</code> vs. <code>17,1 Mg C/ha</code>).</li>
         <li><strong>Gradiente de degradação biológica em 943 pontos classe 15 (2022):</strong> no Cerrado (<code>n = 516</code>), <code>dSOC₂₅</code> cai monotonicamente de <code>+0,16</code> (Excelente, <code>43%</code> neg.) → <code>+0,06</code> (Boa) → <code>−0,44</code> (Moderada, <code>63%</code> neg.) → <strong><code>−0,75 Mg C/ha</code></strong> (Severa Biológica / Solo Exposto, <strong><code>74%</code> perdendo C</strong>; <code>73%</code> na Amazônia e <strong><code>82%</code></strong> com <code>−0,91 Mg C/ha</code> em <em>Pasto com solo exposto</em> na campanha nacional Parada 2017–2018).</li>
         <li><strong>Separação ecológica emergente (Classe 3 vs. Classe 5):</strong> degradação <em>biológica</em> (solo exposto) derruba a MO de laboratório (<code>2,42% → 1,36%</code>) e o COS simulado, enquanto degradação <em>agrícola</em> (invasoras/pasto sujo) reduz a forragem consumível mas mantém fotossíntese e preserva o carbono do solo (<code>MO = 1,91%</code>, <code>dSOC₂₅ = +0,09</code> a <code>+0,14</code>).</li>
       </ul>
@@ -470,7 +655,10 @@
         </figcaption>
       </figure>
 
-      <h3>5.5. Convergência Estrutural com MapBiomas Col. 7 (<code>CENTURY 4.5</code>, 1 km)</h3>
+      <h3>6.5. Convergência Estrutural com MapBiomas Col. 7 (<code>CENTURY 4.5</code>, 1 km)</h3>
+      <p>
+        Comparação externa contra a modelagem de pastagens do MapBiomas Col. 7 (<strong>Santos, Pinto, Silva, Parente, Mesquita &amp; Ferreira, 2023</strong>, <em>Land</em> 12:60; <strong>Santos et al., 2024</strong>, <em>J. Environ. Manage.</em> 355:120473; síntese WWF-MS 2021 em <code>0–20 cm</code> harmonizada para <code>0–30 cm</code> por <code>× 1,30</code>) e taxas de recuperação de <strong>Cerri et al. (2004/2007)</strong> e <strong>Hunter, Pinto &amp; Santos (2026)</strong>:
+      </p>
       <figure class="sci-fig">
         <img src="assets/figuras/fig6_convergencia_col7_century_vs_col11_v3.png" alt="Convergência entre MapBiomas Coleção 7 CENTURY e Coleção 11 v3" />
         <figcaption>
@@ -481,9 +669,9 @@
       </figure>
     </section>
 
-    <!-- 6. Engenharia GEE, Domínio e Uso -->
+    <!-- 7. Engenharia GEE, Domínio e Uso -->
     <section id="engenharia">
-      <h2><span class="sec-num">6</span> Engenharia no GEE, Domínio de Validade &amp; Como Usar</h2>
+      <h2><span class="sec-num">7</span> Engenharia no GEE, Domínio de Validade &amp; Como Usar</h2>
 
       <div class="card-grid">
         <div class="card card-accent-blue">
@@ -541,28 +729,53 @@ python3 validate_lapig_field_2022.py
 python3 generate_presentation_figures.py</code></pre>
     </section>
 
-    <!-- 7. Referências -->
+    <!-- 8. Referências -->
     <section id="referencias">
-      <h2><span class="sec-num">7</span> Referências Científicas Verificadas</h2>
+      <h2><span class="sec-num">8</span> Referências Científicas Verificadas e Auditadas</h2>
+
+      <h3>8.1. Núcleo Metodológico (IPCC, GPW, Alocação, Clima e Estabilização de Carbono)</h3>
       <ul class="ref-list">
-        <li><strong>IPCC (2019).</strong> <em>2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories</em>, Vol. 4 (AFOLU), Ch. 5 (Eqs. 5.0a–5.0h, Tables 5.5a–5.5c), Ch. 6 (Table 6.4), Ch. 10 (Table 10.2) &amp; Ch. 11 (Table 11.1a). <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html" target="_blank" rel="noopener">ipcc-nggip.iges.or.jp/public/2019rf/vol4.html</a></li>
-        <li><strong>Isik, M. S. et al. (2025).</strong> Global Pasture Watch 30-m uncalibrated GPP (<code>ugpp_m</code>). <em>PeerJ</em>, 13:e19774. <a href="https://doi.org/10.7717/peerj.19774" target="_blank" rel="noopener">doi.org/10.7717/peerj.19774</a></li>
-        <li><strong>Ma, S. et al. (2018).</strong> Variations and determinants of carbon content in plants: a global synthesis. <em>Biogeosciences</em>, 15, 693–702. <a href="https://doi.org/10.5194/bg-15-693-2018" target="_blank" rel="noopener">doi.org/10.5194/bg-15-693-2018</a></li>
-        <li><strong>Hui, D. &amp; Jackson, R. B. (2006).</strong> Geographical and interannual variability in biomass partitioning in grassland ecosystems. <em>New Phytologist</em>, 169(1), 85–93. <a href="https://doi.org/10.1111/j.1469-8137.2005.01569.x" target="_blank" rel="noopener">doi.org/10.1111/j.1469-8137.2005.01569.x</a></li>
-        <li><strong>Scurlock, J. M. O., Johnson, K. &amp; Olson, R. J. (2002).</strong> Estimating net primary productivity from grassland biomass dynamics measurements. <em>Global Change Biology</em>, 8(8), 736–753. <a href="https://doi.org/10.1046/j.1365-2486.2002.00512.x" target="_blank" rel="noopener">doi.org/10.1046/j.1365-2486.2002.00512.x</a></li>
-        <li><strong>Gill, R. A. &amp; Jackson, R. B. (2000).</strong> Global patterns of root turnover for terrestrial ecosystems. <em>New Phytologist</em>, 147, 13–31. <a href="https://doi.org/10.1046/j.1469-8137.2000.00681.x" target="_blank" rel="noopener">doi.org/10.1046/j.1469-8137.2000.00681.x</a></li>
-        <li><strong>Gill, R. A. et al. (2002).</strong> Using simple environmental variables to estimate below-ground productivity in grasslands. <em>Global Ecology and Biogeography</em>, 11, 79–86. <a href="https://doi.org/10.1046/j.1466-822X.2001.00267.x" target="_blank" rel="noopener">doi.org/10.1046/j.1466-822X.2001.00267.x</a></li>
-        <li><strong>Jackson, R. B. et al. (1996).</strong> A global analysis of root distributions for terrestrial biomes. <em>Oecologia</em>, 108, 389–411. <a href="https://doi.org/10.1007/BF00333714" target="_blank" rel="noopener">doi.org/10.1007/BF00333714</a></li>
-        <li><strong>Rasse, D. P., Rumpel, C. &amp; Dignac, M.-F. (2005).</strong> Is soil carbon mostly root carbon? Mechanisms for a specific stabilisation. <em>Plant and Soil</em>, 269(1–2), 341–356. <a href="https://doi.org/10.1007/s11104-004-0907-y" target="_blank" rel="noopener">doi.org/10.1007/s11104-004-0907-y</a></li>
+        <li><strong>IPCC (2019).</strong> <em>2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories</em>, Vol. 4 (AFOLU): Cap. 5 (Seção 5.2.3.1, Eqs. 5.0a–5.0h, Tabelas 5.5A–5.5C, p. 5.15/5.24, Anexo 5A.3 Tabela 5A.3.1 p. 5.67), Cap. 6 (Tabela 6.4), Cap. 10 (Tabela 10.2) &amp; Cap. 11 (Tabela 11.1A). <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html" target="_blank" rel="noopener">ipcc-nggip.iges.or.jp/public/2019rf/vol4.html</a></li>
+        <li><strong>Isik, M. S., Parente, L., Consoli, D., Sloat, L., Mesquita, V. V., Ferreira, L. G., et al. (2025).</strong> Light use efficiency (LUE) based bimonthly gross primary productivity (GPP) for global grasslands at 30 m spatial resolution (2000–2022). <em>PeerJ</em>, 13:e19774. <a href="https://doi.org/10.7717/peerj.19774" target="_blank" rel="noopener">doi.org/10.7717/peerj.19774</a></li>
+        <li><strong>Ma, S. et al. (2018).</strong> Variations and determinants of carbon content in plants: a global synthesis (Tabela 1: herbáceas). <em>Biogeosciences</em>, 15, 693–702. <a href="https://doi.org/10.5194/bg-15-693-2018" target="_blank" rel="noopener">doi.org/10.5194/bg-15-693-2018</a></li>
+        <li><strong>Hui, D. &amp; Jackson, R. B. (2006).</strong> Geographical and interannual variability in biomass partitioning in grassland ecosystems: a synthesis of field data. <em>New Phytologist</em>, 169(1), 85–93. <a href="https://doi.org/10.1111/j.1469-8137.2005.01569.x" target="_blank" rel="noopener">doi.org/10.1111/j.1469-8137.2005.01569.x</a></li>
+        <li><strong>Mokany, K., Raison, R. J. &amp; Prokushkin, A. S. (2006).</strong> Critical analysis of root:shoot ratios in terrestrial biomes (Tabela 2). <em>Global Change Biology</em>, 12(1), 84–96. <a href="https://doi.org/10.1111/j.1365-2486.2005.001043.x" target="_blank" rel="noopener">doi.org/10.1111/j.1365-2486.2005.001043.x</a></li>
+        <li><strong>Scurlock, J. M. O., Johnson, K. &amp; Olson, R. J. (2002).</strong> Estimating net primary productivity from grassland biomass dynamics measurements (Tabela 3). <em>Global Change Biology</em>, 8(8), 736–753. <a href="https://doi.org/10.1046/j.1365-2486.2002.00512.x" target="_blank" rel="noopener">doi.org/10.1046/j.1365-2486.2002.00512.x</a></li>
+        <li><strong>Gill, R. A. &amp; Jackson, R. B. (2000).</strong> Global patterns of root turnover for terrestrial ecosystems (Fig. 2b). <em>New Phytologist</em>, 147(1), 13–31. <a href="https://doi.org/10.1046/j.1469-8137.2000.00681.x" target="_blank" rel="noopener">doi.org/10.1046/j.1469-8137.2000.00681.x</a></li>
+        <li><strong>Gill, R. A., Kelly, R. H., Parton, W. J., et al. (2002).</strong> Using simple environmental variables to estimate below-ground productivity in grasslands. <em>Global Ecology and Biogeography</em>, 11(1), 79–86. <a href="https://doi.org/10.1046/j.1466-822X.2001.00267.x" target="_blank" rel="noopener">doi.org/10.1046/j.1466-822X.2001.00267.x</a></li>
+        <li><strong>Jackson, R. B. et al. (1996).</strong> A global analysis of root distributions for terrestrial biomes (Tabela 1, p. 392). <em>Oecologia</em>, 108(3), 389–411. <a href="https://doi.org/10.1007/BF00333714" target="_blank" rel="noopener">doi.org/10.1007/BF00333714</a></li>
+        <li><strong>Rasse, D. P., Rumpel, C. &amp; Dignac, M.-F. (2005).</strong> Is soil carbon mostly root carbon? Mechanisms for a specific stabilisation (Tabela 1 Parte I, p. 343). <em>Plant and Soil</em>, 269(1–2), 341–356. <a href="https://doi.org/10.1007/s11104-004-0907-y" target="_blank" rel="noopener">doi.org/10.1007/s11104-004-0907-y</a></li>
         <li><strong>Jackson, R. B. et al. (2017).</strong> The ecology of soil carbon: pools, vulnerabilities, and biotic and abiotic controls. <em>Annual Review of Ecology, Evolution, and Systematics</em>, 48, 419–445. <a href="https://doi.org/10.1146/annurev-ecolsys-112414-054234" target="_blank" rel="noopener">doi.org/10.1146/annurev-ecolsys-112414-054234</a></li>
         <li><strong>Parton, W. J. et al. (1987).</strong> Analysis of factors controlling soil organic matter levels in Great Plains grasslands. <em>Soil Sci. Soc. Am. J.</em>, 51(5), 1173–1179. <a href="https://doi.org/10.2136/sssaj1987.03615995005100050015x" target="_blank" rel="noopener">doi.org/10.2136/sssaj1987.03615995005100050015x</a></li>
         <li><strong>Ogle, S. M., Swan, A. &amp; Paustian, K. (2012).</strong> No-till management impacts on crop productivity, carbon input and soil carbon sequestration. <em>Agriculture, Ecosystems &amp; Environment</em>, 149, 37–49. <a href="https://doi.org/10.1016/j.agee.2011.10.010" target="_blank" rel="noopener">doi.org/10.1016/j.agee.2011.10.010</a></li>
         <li><strong>Muñoz-Sabater, J. et al. (2021).</strong> ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. <em>Earth System Science Data</em>, 13, 4349–4383. <a href="https://doi.org/10.5194/essd-13-4349-2021" target="_blank" rel="noopener">doi.org/10.5194/essd-13-4349-2021</a></li>
-        <li><strong>Boddey, R. M. et al. (2004).</strong> Cycling of nitrogen in <em>Brachiaria</em> pastures. <em>Nutrient Cycling in Agroecosystems</em>, 68, 223–233. <a href="https://doi.org/10.1023/B:FRES.0000019465.28099.4d" target="_blank" rel="noopener">doi.org/10.1023/B:FRES.0000019465.28099.4d</a></li>
+        <li><strong>Boddey, R. M. et al. (2004).</strong> Nitrogen cycling in <em>Brachiaria</em> pastures: the key to understanding the process of pasture decline. <em>Nutrient Cycling in Agroecosystems</em>, 68, 225–241. <a href="https://doi.org/10.1023/B:FRES.0000019465.28099.4d" target="_blank" rel="noopener">doi.org/10.1023/B:FRES.0000019465.28099.4d</a></li>
         <li><strong>Soussana, J. F., Tallec, T. &amp; Blanfort, V. (2010).</strong> Mitigating the greenhouse gas balance of ruminant production systems through carbon sequestration in grasslands. <em>Animal</em>, 4(3), 334–350. <a href="https://doi.org/10.1017/S1751731109990784" target="_blank" rel="noopener">doi.org/10.1017/S1751731109990784</a></li>
-        <li><strong>Roscoe, R. &amp; Buurman, P. (2003).</strong> Tillage effects on soil organic matter in density fractions of a Cerrado Oxisol. <em>Soil &amp; Tillage Research</em>, 70, 107–119. <a href="https://doi.org/10.1016/S0167-1987(02)00160-5" target="_blank" rel="noopener">doi.org/10.1016/S0167-1987(02)00160-5</a></li>
+        <li><strong>Roscoe, R. &amp; Buurman, P. (2003).</strong> Tillage effects on soil organic matter in density fractions of a Cerrado Oxisol. <em>Soil &amp; Tillage Research</em>, 70(2), 107–119. <a href="https://doi.org/10.1016/S0167-1987(02)00160-5" target="_blank" rel="noopener">doi.org/10.1016/S0167-1987(02)00160-5</a></li>
+        <li><strong>Benites, V. M., Machado, P. L. O. A., Fidalgo, E. C. C., Coelho, M. R. &amp; Madari, B. E. (2007).</strong> Pedotransfer functions for estimating soil bulk density from existing soil survey reports in Brazil. <em>Geoderma</em>, 139(1–2), 90–97. <a href="https://doi.org/10.1016/j.geoderma.2007.01.005" target="_blank" rel="noopener">doi.org/10.1016/j.geoderma.2007.01.005</a></li>
+      </ul>
+
+      <h3>8.2. Fontes Primárias de Validação em Campo, Fracionamento e Convergência (Brasil)</h3>
+      <ul class="ref-list">
+        <li><strong>Silva, J. R. (2019).</strong> <em>Dinâmica do carbono em solos sob áreas de pastagens no bioma Cerrado</em> (Apêndice IV: 10 perfis GPS BHRV-GO, 0–30 cm). Tese (Doutorado em Geografia), IESA/LAPIG — UFG.</li>
+        <li><strong>Santos, C. O., Pinto, A. S., Silva, J. R., Parente, L. L., Mesquita, V. V., Santos, M. P. &amp; Ferreira, L. G. (2023).</strong> Monitoring of Carbon Stocks in Pastures in the Savannas of Brazil through Ecosystem Modeling on a Regional Scale. <em>Land</em>, 12(1), 60. <a href="https://doi.org/10.3390/land12010060" target="_blank" rel="noopener">doi.org/10.3390/land12010060</a></li>
+        <li><strong>Santos, C. O., Pinto, A. S., Santos, M. P., Alves, B. J. R., Ramos Neto, M. B. &amp; Ferreira, L. G. (2024).</strong> Livestock intensification and environmental sustainability: An analysis based on pasture management scenarios in the Brazilian savanna. <em>J. Environ. Manage.</em>, 355, 120473. <a href="https://doi.org/10.1016/j.jenvman.2024.120473" target="_blank" rel="noopener">doi.org/10.1016/j.jenvman.2024.120473</a></li>
+        <li><strong>Leite, F. F. G. D., Fontana, A., Nóbrega, G. N., Santos, F. M., Alves, B. J. R., Silveira, J. G., Cordeiro, R. C., Cerri, C. E. P., Santos, O. A. F. &amp; Rodrigues, R. A. R. (2025).</strong> Land use change effect on organic matter dynamics and soil carbon sequestration in the Brazilian Cerrado (Bandeirantes-MS, 0–30 cm, POM/MAOM). <em>Catena</em>, 249, 108670. <a href="https://doi.org/10.1016/j.catena.2024.108670" target="_blank" rel="noopener">doi.org/10.1016/j.catena.2024.108670</a></li>
+        <li><strong>Segnini, A., Xavier, A. A. P., Oliveira, P. P. A., Milori, D. M. B. P., et al. (2019).</strong> Soil carbon stock and humification in pastures under different levels of intensification in Brazil (São Carlos-SP, 0–30 cm). <em>Scientia Agricola</em>, 76(1), 33–40. <a href="https://doi.org/10.1590/1678-992X-2017-0131" target="_blank" rel="noopener">doi.org/10.1590/1678-992X-2017-0131</a></li>
+        <li><strong>Jantalia, C. P., Vilela, L., Alves, B. J. R., Boddey, R. M. &amp; Urquiaga, S. (2006).</strong> Influência de pastagens e sistemas de produção de grãos no estoque de C e N em Latossolo no Cerrado (Planaltina-DF, 0–30 cm). <em>Embrapa Agrobiologia / Cerrados — Boletim Técnico 11</em>.</li>
+        <li><strong>Ferreira, E. A. B., Bustamante, M. M. C., Pinto, A. S., et al. (2016).</strong> Soil organic matter fractions under <em>Urochloa</em> pastures in the Cerrado (Planaltina-DF; BIO-C, POM-C e Residual). <em>Embrapa Cerrados / UnB</em>.</li>
+        <li><strong>Cardoso, E. L., Silva, M. L. N., Silva, C. A., Curi, N. &amp; Freitas, D. A. F. (2010).</strong> Estoques de carbono e nitrogênio em solo sob florestas nativas e pastagens no bioma Pantanal (Nhecolândia-MS, 0–20 e 0–40 cm). <em>Pesq. Agropec. Bras.</em>, 45(9), 1028–1035. <a href="https://doi.org/10.1590/S0100-204X2010000900013" target="_blank" rel="noopener">doi.org/10.1590/S0100-204X2010000900013</a></li>
+        <li><strong>Fernandes, F. A., Cerri, C. C. &amp; Fernandes, A. H. B. M. (1999 / 2007).</strong> Alterações na matéria orgânica de um podzol hidromórfico no Pantanal (<em>PAB</em>, 34:1943–1951, <a href="https://doi.org/10.1590/S0100-204X1999001000022" target="_blank" rel="noopener">doi.org/10.1590/S0100-204X1999001000022</a>; <em>Embrapa Pantanal BP 74</em>).</li>
+        <li><strong>Freitas, D. A. F., Silva, M. L. N., Cardoso, E. L., et al. (2024).</strong> Carbon and nitrogen stocks in soil under native pastures in the Pantanal wetland biome, Brazil. <em>Agronomy</em>, 14(9), 1994. <a href="https://doi.org/10.3390/agronomy14091994" target="_blank" rel="noopener">doi.org/10.3390/agronomy14091994</a></li>
+        <li><strong>Costa, O. V. et al. (2009).</strong> Estoque de carbono do solo sob pastagem em área de tabuleiro costeiro no sul da Bahia (Itabela-BA, 0–30 cm). <em>Rev. Bras. Ciênc. Solo</em>, 33(5), 1137–1145. <a href="https://doi.org/10.1590/S0100-06832009000500007" target="_blank" rel="noopener">doi.org/10.1590/S0100-06832009000500007</a></li>
+        <li><strong>Bernoux, M. et al. (1999).</strong> Carbono e nitrogênio em solo de uma cronossequência de floresta tropical–pastagem de Paragominas-PA (0–30 cm). <em>Scientia Agricola</em>, 56(4), 777–783. <a href="https://doi.org/10.1590/S0103-90161999000400003" target="_blank" rel="noopener">doi.org/10.1590/S0103-90161999000400003</a></li>
+        <li><strong>Corbeels, M., Marchão, R. L., Siqueira Neto, M., et al. (2016).</strong> Evidence of limited carbon sequestration in soils under no-tillage systems in the Cerrado of Brazil (Rio Verde-GO, 0–40 cm). <em>Scientific Reports</em>, 6, 21450. <a href="https://doi.org/10.1038/srep21450" target="_blank" rel="noopener">doi.org/10.1038/srep21450</a></li>
+        <li><strong>Vilela, L., Martha Júnior, G. B., Macedo, M. C. M., Marchão, R. L., et al. (2011).</strong> Sistemas de integração lavoura-pecuária na região do Cerrado (Campo Grande, Dourados e Maracaju-MS, 0–20 cm, com dados de Salton 2005). <em>Pesq. Agropec. Bras.</em>, 46(10), 1127–1138. <a href="https://doi.org/10.1590/S0100-204X2011001000003" target="_blank" rel="noopener">doi.org/10.1590/S0100-204X2011001000003</a></li>
+        <li><strong>Souza, P. A. S., Fracetto, F. J. C., Menezes, R. S. C., et al. (2025).</strong> Microbial biomass, carbon and nitrogen stocks across land uses and soil types in the Brazilian tropical dry forest region (4 estações ONDA-CBC Caatinga-PE, 0–20 cm). <em>Journal of Arid Environments</em>, 229, 105401. <a href="https://doi.org/10.1016/j.jaridenv.2025.105401" target="_blank" rel="noopener">doi.org/10.1016/j.jaridenv.2025.105401</a></li>
         <li><strong>Assad, E. D. et al. (2013).</strong> Changes in soil carbon stocks in Brazil due to land use: paired site comparisons and a regional pasture soil survey. <em>Biogeosciences</em>, 10, 6141–6160. <a href="https://doi.org/10.5194/bg-10-6141-2013" target="_blank" rel="noopener">doi.org/10.5194/bg-10-6141-2013</a></li>
-        <li><strong>Ferreira, E. A. B., Bustamante, M. M. C. &amp; Pinto, A. S. (2016); Silva, J. R. (2019, LAPIG/UFG); Cardoso et al. (2010, Embrapa Pantanal); Segnini et al. (2019); Leite, Alves et al. (2025, Catena 249:108670).</strong> Fontes primárias dos perfis de campo e fracionamento consolidados em <code>field_benchmark_lapig_embrapa.csv</code>.</li>
+        <li><strong>Maia, S. M. F., Ogle, S. M., Cerri, C. E. P. &amp; Cerri, C. C. (2009).</strong> Effect of grassland management on soil carbon sequestration in Rondônia and Mato Grosso states, Brazil. <em>Geoderma</em>, 149(1–2), 84–91. <a href="https://doi.org/10.1016/j.geoderma.2008.11.023" target="_blank" rel="noopener">doi.org/10.1016/j.geoderma.2008.11.023</a></li>
+        <li><strong>Cerri, C. E. P. et al. (2004 / 2007).</strong> Modeling changes in SOM in Amazon forest to pasture conversion (<em>Global Change Biology</em>, 10:815–832, <a href="https://doi.org/10.1111/j.1529-8817.2003.00759.x" target="_blank" rel="noopener">doi.org/10.1111/j.1529-8817.2003.00759.x</a>); Simulating SOC changes in 11 Amazon chronosequences (<em>Agric. Ecosyst. Environ.</em>, 122:46–57, <a href="https://doi.org/10.1016/j.agee.2007.01.007" target="_blank" rel="noopener">doi.org/10.1016/j.agee.2007.01.007</a>).</li>
+        <li><strong>Hunter, M. O., Pinto, A. S., Santos, C. O., Santos, M. P., et al. (2026 — Preprint).</strong> Future Land Use Scenarios for Pasture in the Brazilian Cerrado: Agriculture, Livestock and Regeneration. <em>Research Square</em>. <a href="https://doi.org/10.21203/rs.3.rs-8396771/v1" target="_blank" rel="noopener">doi.org/10.21203/rs.3.rs-8396771/v1</a></li>
       </ul>
     </section>
 

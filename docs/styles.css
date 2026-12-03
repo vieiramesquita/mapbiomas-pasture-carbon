@@ -388,6 +388,48 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
+table.compact-table {
+  font-size: 0.81rem;
+}
+
+table.compact-table thead th,
+table.compact-table tbody td {
+  padding: 0.48rem 0.65rem;
+}
+
+details.audit-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.15rem;
+  margin: 1.15rem 0 1.65rem;
+  box-shadow: var(--shadow-sm);
+}
+
+details.audit-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--forest);
+  font-size: 0.95rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+details.audit-details summary::after {
+  content: "▾ Expandir / Recolher";
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+details.audit-details[open] summary {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
 tr.highlight-row {
   background: var(--green-soft) !important;
   font-weight: 600;

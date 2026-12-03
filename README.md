@@ -35,13 +35,15 @@ Aplicar um fator adicional de `CUE` (`0,47`) e `(1 - f_root)` sobre essa calibra
 
 ---
 
-## Principais Resultados de Validação (Reprodutíveis no GEE)
+## Principais Resultados & Rastreabilidade das Amostras de Validação
 
-- **Perfis primários em campo (`0–30 cm`, LAPIG BHRV-GO + Embrapa, `n = 18`):** `v3` atinge **`r = +0,74`**, `Bias = +1,5`, `MAE = 9,6`, `RMSE = 11,5 Mg C/ha` (superando o MapBiomas Solo Col. 3: `r = +0,73`, `RMSE = 11,6`), com partição de pools (`Ativo ~1,1%`, `Lento ~12,1%`, `Passivo ~86,8%`) coincidente com fracionamento em laboratório (*Ferreira & Pinto, 2016*; *Leite & Alves, 2025*).
-- **Laboratório de solo LAPIG GO 2022 (`115` amostras reais, 100% classe 15):** o equilíbrio biofísico puro `SS₀₀` (sem ancoragem em mapas de solo) atinge **`r = +0,50`** diretamente contra `C_org %` de laboratório (vs. `r = +0,21` do MapBiomas Solo Col. 3), reduzindo o `MAE` em `−25%`.
-- **Degradação em campo (`943` pontos classe 15 em 2022 + `690` pontos Parada 2017–2018):** gradiente monotônico de perda em solo exposto (**`74%`** perdendo C no Cerrado, **`73%`** na Amazônia e **`82%`** em Parada 2017–2018), separando naturalmente degradação biológica (solo exposto) de agrícola (invasoras).
-- **Validação multi-bioma (`N = 399` pixels persistentes nos 4 biomas-alvo C4):** `SS₀₀ = 41,7` vs. `SOC₀₀ = 42,7 Mg C/ha` (**`−2%`**), drift global do pool Passivo virtualmente nulo (`ΔP = −0,12 Mg C/ha`), e gradiente emergente contra MapBiomas Col. 9 Qualidade da Pastagem (`57% → 44% → 19%` perdendo C).
-- **Convergência com MapBiomas Col. 7 (`CENTURY 4.5`, 1 km):** amplitude relativa de degradação **`+25,8%`** (Col. 7) vs. **`+24,9%`** (`v3 SS₀₀`) e taxas de recuperação de **`0,19–0,29 Mg C/ha/ano`**.
+Todas as fontes paramétricas (Tabela, Equação, Página e DOI) e os protocolos exatos das 4 bases de validação estão detalhados na Seção 5 e Seção 6 de **[docs/index.html](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/#parametros)**, distinguindo explicitamente amostras no GEE de coletas primárias de campo:
+
+- **Base A — Controle agronômico de Goiânia (`-49.271476, -16.602731`) & buffer 150 m (`N = 101` pixels 30 m):** pastagem cultivada classe 15 (`2000–2025`, `14–16 t MS/ha/ano`) para diagnóstico `v1 → v2` e teste contrafactual (`−60% ANPP` pós-2005 → `−8,20 Mg C/ha`).
+- **Base B — Amostragem espacial no GEE (`N = 399` pixels persistentes, `seed = 42` — *não são coletas de campo*):** sorteio estratificado em 8 caixas pecuárias nos 4 biomas-alvo C4 (`simulate_soc_series.py`): fechamento biofísico **`SS₀₀ = 41,7` vs. `SOC₀₀ = 42,7 Mg C/ha` (`−2%`)**, `ΔP = −0,12 Mg C/ha`, e gradiente emergente contra `pasture_quality_2023` (MapBiomas Col. 9, `N = 365`: `57% → 44% → 19%` perdendo C).
+- **Base C — Perfis primários publicados em campo (`29` sítios em `field_benchmark_lapig_embrapa.csv`):** 10 perfis GPS exatos de *Silva (2019, Tese LAPIG/UFG, Apêndice IV)* + 9 polos Embrapa/coautores `0–30 cm` (*Jantalia 2006 BT11*, *Segnini 2019*, *Leite, Fontana et al. 2025 Catena 249:108670*, *Costa 2009*, *Bernoux 1999*, *Cardoso 2010 PAB 45:1028* com interpolação explícita `0–30*` entre `0–20` e `0–40 cm`) + 6 polos `0–20/0–40 cm` e 4 estações diagnósticas Caatinga (*Souza, Menezes et al. 2025 J. Arid Env. 229:105401*, excluídos da métrica `0–30 cm`). Em `0–30 cm`: **`r = +0,74`**, `Bias = +1,5`, `RMSE = 11,5 Mg C/ha` (`n = 18`, excl. outlier analítico `BHRV_04 = 95,8`; com todos os 19: `r = +0,60`, `Bias = −1,4`).
+- **Base D — Campanhas oficiais de campo LAPIG (`N = 1.686` pontos em `Pontos_Campo_Lapig/*.zip`):** 136 cortes de forragem GO 2022 (`2,00` vs. `1,58 Mg C/ha`), 115 amostras de solo em laboratório (`SS₀₀ r = +0,50` diretamente contra `C_org % = MO% / 1,724` sem premissa de densidade vs. `r = +0,21` do MapBiomas Solo; harmonização auxiliar `0–30 cm` via *Benites et al. 2007 Geoderma 139:90–97* × `1,30`) e 943 pontos de degradação classe 15 (`74%` perdendo C em solo exposto no Cerrado, `73%` na Amazônia e `82%` em Parada 2017–2018).
+- **Convergência com MapBiomas Col. 7 (`CENTURY 4.5`, 1 km — *Santos et al. 2023 Land 12:60; 2024*):** amplitude relativa de degradação **`+25,8%`** (Col. 7) vs. **`+24,9%`** (`v3 SS₀₀`) e taxas de recuperação de **`0,19–0,29 Mg C/ha/ano`**.
 
 ![Validação em campo LAPIG e Embrapa 0–30 cm](docs/assets/figuras/fig4_validacao_campo_lapig_embrapa_0_30cm.png)
 
