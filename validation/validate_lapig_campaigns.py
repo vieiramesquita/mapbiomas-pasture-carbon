@@ -23,9 +23,9 @@ import pandas as pd
 
 from simulate_soc_series import init_ee, build_gee_soc_v3, LUE_EMP, DM_CONVERSION, C_FRAC
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(BASE_DIR, "Pontos_Campo_Lapig")
-OUT_CSV = os.path.join(BASE_DIR, "lapig_field_2022_gee_validation.csv")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(REPO_ROOT, "data", "raw_field_campaigns")
+OUT_CSV = os.path.join(REPO_ROOT, "data", "benchmarks", "lapig_field_2022_gee_validation.csv")
 
 
 def load_zip_gdf(fname):

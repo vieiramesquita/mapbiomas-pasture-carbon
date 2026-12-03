@@ -17,13 +17,14 @@ build_pptx_presentation.py
 APRESENTACAO_CARBONO_PASTAGENS_MAPBIOMAS_C11.md
 /figuras/
 
-# Redundant unzipped shapefile extracts (scripts read directly from Pontos_Campo_Lapig/*.zip)
-Pontos_Campo_Lapig/*.shp
-Pontos_Campo_Lapig/*.dbf
-Pontos_Campo_Lapig/*.shx
-Pontos_Campo_Lapig/*.prj
-Pontos_Campo_Lapig/*.cpg
-Pontos_Campo_Lapig/*.qix
+# Legacy local unzipped shapefile extracts (tracked .zip archives live in data/raw_field_campaigns/)
+Pontos_Campo_Lapig/
+data/raw_field_campaigns/*.shp
+data/raw_field_campaigns/*.dbf
+data/raw_field_campaigns/*.shx
+data/raw_field_campaigns/*.prj
+data/raw_field_campaigns/*.cpg
+data/raw_field_campaigns/*.qix
 
 # Unpublished manuscripts & bibliographies
 paper/

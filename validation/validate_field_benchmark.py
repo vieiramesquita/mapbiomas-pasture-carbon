@@ -189,7 +189,8 @@ def main():
                   f"Pred={m['m_prd']:5.1f} (med {m['med_prd']:4.1f}) | Bias={m['bias']:+5.1f} | "
                   f"MAE={m['mae']:4.1f} | RMSE={m['rmse']:4.1f} | r={m['r']:+.2f}")
 
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "field_benchmark_lapig_embrapa.csv")
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    csv_path = os.path.join(repo_root, "data", "benchmarks", "field_benchmark_lapig_embrapa.csv")
     fieldnames = list(rows[0].keys())
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)

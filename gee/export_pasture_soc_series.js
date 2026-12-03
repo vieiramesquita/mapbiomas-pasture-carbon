@@ -12,7 +12,7 @@
  *     are explicitly outside this primary C4 tropical calibration domain and require dedicated
  *     regional parameterization.
  *
- * Key v3 scientific corrections over v2 (see README.md & docs/index.html):
+ * Key v3 scientific corrections over v2 (see README.md & docs/metodologia.html):
  *   1. Flux-consistent belowground C input: replaced standing-stock R_S=1.60*k_root with
  *      BNPP_C = ANPP_C * (0.45/0.55) * F_ROOT_30CM (Hui & Jackson 2006; IPCC Table 11.1a RS=0.80).
  *   2. Root-vs-shoot mineral soil stabilization: applied F_SURFACE_INC = 1/2.4 (0.4167) to

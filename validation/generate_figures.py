@@ -13,8 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_DIR = os.path.join(BASE_DIR, "docs", "assets", "figuras")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(REPO_ROOT, "docs", "assets", "figures")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Clean modern scientific styling
@@ -54,8 +54,8 @@ PAL = {
     "gray": "#94A3B8",
 }
 
-df_bench = pd.read_csv(os.path.join(BASE_DIR, "field_benchmark_lapig_embrapa.csv"))
-df_lapig = pd.read_csv(os.path.join(BASE_DIR, "lapig_field_2022_gee_validation.csv"))
+df_bench = pd.read_csv(os.path.join(REPO_ROOT, "data", "benchmarks", "field_benchmark_lapig_embrapa.csv"))
+df_lapig = pd.read_csv(os.path.join(REPO_ROOT, "data", "benchmarks", "lapig_field_2022_gee_validation.csv"))
 
 
 # =============================================================================
