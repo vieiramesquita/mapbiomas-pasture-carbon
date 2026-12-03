@@ -100,8 +100,8 @@ var source = 'lapig';
 // ----------------------------------------------------------------------------------------------
 
 // Aboveground productivity & herbaceous carbon content
-var LUE_EMP = 0.50;                   // LUEmax = 0.50 applied to GPW uGPP (effective net aboveground LUE, MapBiomas/LAPIG)
-var DM_CONVERSION = 2.30;             // BcF = 2.30 (Biomass Conversion Factor, C -> dry matter, ~1 / 0.435)
+var LUE_EMP = 0.50;                   // LUEmax = 0.50 g C/m²/day/MJ (Veloso et al. 2020; MapBiomas Col. 11 ATBD Sec. 9.1-9.2 p. 38)
+var DM_CONVERSION = 2.30;             // BcF = 2.30 (Biomass Conversion Factor, 43% C, Ma et al. 2018; Zanini et al. 2021; Sanquetta et al. 2022)
 var C_FRAC = 0.43;                    // Ma et al. (2018) herbaceous C fraction (t C / t DM)
 
 // Flux-consistent belowground allocation & 0-30 cm vertical distribution
