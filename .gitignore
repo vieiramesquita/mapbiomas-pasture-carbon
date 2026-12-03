@@ -1,0 +1,51 @@
+# Agent memory, internal decision logs, and local workflow artifacts
+PROJECT_DECISIONS.md
+PROJECT_MEMORY.md
+HANDOFF_*.md
+*.handoff.md
+.agents/
+_agents/
+.claude/
+.cursor/
+skills/
+SKILL.md
+
+# Local slide deck / internal presentation drafts & duplicate local figure cache
+# (canonical figures are tracked once in docs/assets/figuras/)
+build_pptx_presentation.py
+*.pptx
+APRESENTACAO_CARBONO_PASTAGENS_MAPBIOMAS_C11.md
+/figuras/
+
+# Redundant unzipped shapefile extracts (scripts read directly from Pontos_Campo_Lapig/*.zip)
+Pontos_Campo_Lapig/*.shp
+Pontos_Campo_Lapig/*.dbf
+Pontos_Campo_Lapig/*.shx
+Pontos_Campo_Lapig/*.prj
+Pontos_Campo_Lapig/*.cpg
+Pontos_Campo_Lapig/*.qix
+
+# Unpublished manuscripts & bibliographies
+paper/
+paper_*.zip
+*.tex
+*.bib
+
+# Credentials & secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.pkcs12
+service_account*.json
+credentials.json
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
