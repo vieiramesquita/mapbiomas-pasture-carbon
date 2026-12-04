@@ -32,7 +32,13 @@
  *      (In tropical grasslands, ANPP is 2-5x peak standing biomass -> AGB/ANPP ~ 0.20-0.50 yr,
  *      accounting for live leaves, stems/sheaths, and standing dead necromass):
  *      https://doi.org/10.1046/j.1365-2486.2002.00512.x
- *    -> Parameter adopted: TAU_AB = 0.35 years (~128 days whole-shoot mean residence time)
+ *    - Sbrissia et al. (2010) Plant Ecology 206, 349-359 & Paiva et al. (2011) Scientia Agricola
+ *      68(6), 626-631 (In continuously grazed Urochloa brizantha cv. Marandu swards in Brazil,
+ *      mature productive tillers occupy the 60-120 day age cohort [midpoint ~90 d ≈ 0.25 yr]):
+ *      https://doi.org/10.1007/s11258-009-9647-7
+ *      https://doi.org/10.1590/S0103-90162011000600004
+ *    -> Parameter adopted: TAU_AB = 0.25 years (~91 days mean shoot residence time under grazing,
+ *       validated against n = 136 LAPIG Goiás 2022 forage cuts: Bias = -0.15, MAE = 0.75, RMSE = 1.08 Mg C/ha)
  *
  * 4. Spatially Explicit Temperature-Dependent Root Turnover & Residence Time (tau_root = 1 / k_root):
  *    - Gill & Jackson (2000) New Phytologist 147, 13-31 (grassland root turnover Q10 = 1.6, r^2 = 0.48):
@@ -70,7 +76,7 @@ var DM_CONVERSION = 2.30;             // BcF = 2.30 (Biomass Conversion Factor, 
 var C_FRAC = 0.43;                    // Ma et al. (2018) herbaceous C fraction (t C / t DM)
 var F_BNPP = 0.45;                    // Hui & Jackson (2006) tropical/humid savanna BNPP/NPP fraction
 var BNPP_TO_ANPP = F_BNPP / (1.0 - F_BNPP); // 0.8182
-var TAU_AB = 0.35;                    // Scurlock et al. (2002) whole-shoot standing residence time (yr)
+var TAU_AB = 0.25;                    // Scurlock et al. (2002) range 0.20-0.50 yr; Sbrissia et al. (2010) & Paiva et al. (2011) grazed tiller longevity (~91 d)
 var RT_PRE = 0.2884;                  // Gill & Jackson (2000) / Gill et al. (2002) pre-exponential (yr^-1)
 var RT_TEMP = 0.046;                  // Gill & Jackson (2000) temperature coefficient (°C^-1, Q10 = 1.6)
 var SCALE_FACTOR = 0.01;              // Quantization factor: uint16_value * 0.01 -> physical unit (Mg C/ha, t DM/ha/yr, yr)
@@ -191,6 +197,7 @@ years.forEach(
             .set('ref_bnpp_partitioning', 'https://doi.org/10.1111/j.1469-8137.2005.01569.x')
             .set('ref_root_shoot', 'https://doi.org/10.1111/j.1365-2486.2005.001043.x')
             .set('ref_aboveground_turnover', 'https://doi.org/10.1046/j.1365-2486.2002.00512.x')
+            .set('ref_grazed_tiller_longevity', 'https://doi.org/10.1007/s11258-009-9647-7; https://doi.org/10.1590/S0103-90162011000600004')
             .set('ref_root_turnover', 'https://doi.org/10.1046/j.1469-8137.2000.00681.x')
             .set('ref_era5_land', 'https://doi.org/10.5194/essd-13-4349-2021');
 

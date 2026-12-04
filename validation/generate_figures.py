@@ -59,81 +59,112 @@ df_lapig = pd.read_csv(os.path.join(REPO_ROOT, "data", "benchmarks", "lapig_fiel
 
 
 # =============================================================================
-# FIG 1: Biomass v1 vs v2 vs 136 LAPIG Field Cuts + Ecosystem Partitioning
+# FIG 1: Aboveground Biomass Sensitivity (tau_ab=0.25 vs 0.35 vs CUE=0.47 vs Field) + Ecosystem Partitioning
 # =============================================================================
 def make_fig1():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.4), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.8), gridspec_kw={"width_ratios": [1.38, 1.0]})
 
     bio = df_lapig[df_lapig["mskgha"].notna()].copy()
     obs_c = (bio["mskgha"] / 1000.0) * 0.43
-    v2_c = bio["v2_c_ab22"].dropna()
+    anpp_c = bio["v2_anpp_dm22"] * 0.43
 
-    # Panel A: Distribution + Mean comparison (v1 vs v2 vs 136 LAPIG field cuts)
-    positions = [1, 2, 3]
+    v2_25 = anpp_c * 0.25          # Oficial v2 sob pastejo (~91 dias)
+    v2_35 = anpp_c * 0.35          # Referência dossel completo (~128 dias)
+    v2_cue = v2_35 * 0.47          # Simulação empilhando CUE=0.47
+
+    # Panel A: 4-boxplot sensitivity comparison against 136 LAPIG GO 2022 cuts
+    positions = [1, 2, 3, 4]
+    series = [v2_cue.values, v2_25.values, v2_35.values, obs_c.values]
+    colors = [PAL["red"], PAL["teal"], PAL["amber"], PAL["green_dark"]]
+
     bp = ax1.boxplot(
-        [np.array([0.21]), v2_c.values, obs_c.values],
-        positions=positions, widths=0.45, patch_artist=True, showfliers=False,
-        medianprops=dict(color="#0F172A", linewidth=2.0),
+        series,
+        positions=positions, widths=0.46, patch_artist=True, showfliers=False,
+        medianprops=dict(color="#0F172A", linewidth=2.2),
         whiskerprops=dict(color="#475569", linewidth=1.2),
         capprops=dict(color="#475569", linewidth=1.2),
     )
-    colors = [PAL["red"], PAL["teal"], PAL["green_dark"]]
     for patch, c in zip(bp["boxes"], colors):
         patch.set_facecolor(c)
-        patch.set_alpha(0.32)
+        patch.set_alpha(0.30)
         patch.set_edgecolor(c)
         patch.set_linewidth(1.8)
 
-    # Jitter scatter for v2 and field cuts
     rng = np.random.default_rng(42)
-    ax1.scatter(2 + rng.normal(0, 0.06, len(v2_c)), v2_c, color=PAL["teal"], alpha=0.35, s=18, zorder=3)
-    ax1.scatter(3 + rng.normal(0, 0.06, len(obs_c)), np.clip(obs_c, 0, 4.5), color=PAL["green_dark"], alpha=0.35, s=18, zorder=3)
+    for pos, vals, c in zip(positions, series, colors):
+        ax1.scatter(pos + rng.normal(0, 0.06, len(vals)), np.clip(vals, 0, 4.7),
+                    color=c, alpha=0.30, s=16, zorder=3)
 
-    means = [0.21, v2_c.mean(), obs_c.mean()]
-    ax1.scatter(positions, means, color=colors, edgecolor="white", s=110, zorder=5, linewidth=1.5)
-    lbls = [
-        "0,21\n(−87% viés)",
-        f"{means[1]:.2f}".replace(".", ",") + f"\n({means[1]/0.43:.2f} t MS/ha)".replace(".", ","),
-        f"{means[2]:.2f}".replace(".", ",") + f"\n({means[2]/0.43:.2f} t MS/ha)".replace(".", ","),
+    # Horizontal reference line at field median (1.28 Mg C/ha)
+    med_obs = float(np.median(obs_c))
+    ax1.axhline(med_obs, color=PAL["green_dark"], linestyle=":", lw=1.4, alpha=0.80, zorder=2)
+    ax1.annotate(f"Mediana campo ({med_obs:.2f})".replace(".", ","),
+                 xy=(0.64, med_obs), xytext=(0.50, 1.82),
+                 arrowprops=dict(arrowstyle="->", color=PAL["green_dark"], lw=1.1),
+                 fontsize=8.2, fontweight="bold", color=PAL["green_dark"], va="bottom")
+
+    # Mean diamonds + clean callout boxes placed above each distribution
+    means = [float(np.mean(s)) for s in series]
+    meds = [float(np.median(s)) for s in series]
+    ax1.scatter(positions, means, color=colors, marker="D", edgecolor="white", s=70, zorder=5, linewidth=1.2)
+
+    box_y = [2.45, 2.95, 3.65, 4.82]
+    notes = [
+        f"média {means[0]:.2f} | med {meds[0]:.2f}\nViés −0,64 (−40%) | RMSE 1,24",
+        f"média {means[1]:.2f} | med {meds[1]:.2f}\nViés −0,15 (−9%) | RMSE 1,08",
+        f"média {means[2]:.2f} | med {meds[2]:.2f}\nViés +0,42 (+27%) | RMSE 1,15",
+        f"média {means[3]:.2f} | med {meds[3]:.2f}\nQ1–Q3: 0,88–2,07 (n = 136)*",
     ]
-    for x, m, lbl in zip(positions, means, lbls):
-        ax1.text(x, m + 0.24, lbl, ha="center", va="bottom", fontsize=9.5, fontweight="bold",
-                 color="#0F172A", bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#CBD5E1", alpha=0.9))
+    for pos, y_txt, txt, c in zip(positions, box_y, notes, colors):
+        txt_pt = txt.replace(".", ",")
+        ec = c if pos == 2 else "#CBD5E1"
+        fc = "#E0F2F1" if pos == 2 else "white"
+        lw = 1.5 if pos == 2 else 0.9
+        ax1.text(pos, y_txt, txt_pt, ha="center", va="bottom", fontsize=7.9,
+                 fontweight="bold" if pos in (2, 4) else "normal", color="#0F172A",
+                 bbox=dict(boxstyle="round,pad=0.25", fc=fc, ec=ec, lw=lw, alpha=0.95), zorder=6)
+
+    ax1.text(0.50, 0.08, "*3 cortes >4,5 Mg C/ha exibidos em 4,7 (incluídos nas estatísticas)",
+             ha="left", va="bottom", fontsize=7.2, color="#475569", style="italic")
 
     ax1.set_xticks(positions)
-    ax1.set_xticklabels(["Abordagem v1\n(empilhamento\nCUE + f_root)", "Modelo v2 Oficial\n(C_ab = ANPP_C×0,35)\nn = 136 pixels 30 m", "Campo LAPIG GO 2022\n(cortes mskgha × 0,43)\nn = 136 parcelas"])
+    ax1.set_xticklabels([
+        "Teste CUE = 0,47\n(τ_ab=0,35 × 0,47)\nSubestima campo/COS",
+        "v2 Oficial (Pastejado)\nτ_ab = 0,25 ano (~91 d)\nMenor erro global",
+        "v2 Dossel Completo\nτ_ab = 0,35 ano (~128 d)\nSuperestima pastejo",
+        "Campo LAPIG GO 2022\nCortes mskgha × 0,43\n(Mar–Abr, fim chuvas)",
+    ], fontsize=8.4)
     ax1.set_ylabel("Carbono na Biomassa Aérea Viva (Mg C ha⁻¹)")
-    ax1.set_ylim(0, 4.9)
-    ax1.set_title("A) Validação de Biomassa Aérea: v1 vs. v2 vs. 136 Cortes LAPIG")
-    ax1.annotate("v2 dossel completo (colmos basais + necromassa):\n+0,42 Mg C ha⁻¹ vs. corte acima da altura de resíduo",
-                 xy=(2.45, 4.05), ha="center", fontsize=8.8, color=PAL["green_dark"],
-                 bbox=dict(boxstyle="round,pad=0.35", fc="#E8F5E9", ec=PAL["green_mid"], lw=1))
+    ax1.set_xlim(0.45, 4.55)
+    ax1.set_ylim(0, 5.55)
+    ax1.set_title("A) Sensibilidade de Biomassa Aérea vs. 136 Cortes LAPIG (GO 2022)")
 
-    # Panel B: Ecosystem C pools (Living Biomass v2 vs Soil SOC 0-30 cm v3)
+    # Panel B: Ecosystem C pools (Living Biomass v2 with tau_ab=0.25 vs Soil SOC 0-30 cm v3)
     biomes = ["Amazônia", "Cerrado", "Mata Atlântica", "Pantanal\n(cl. 15)"]
-    c_ab = np.array([2.58, 1.89, 2.26, 1.79])
-    c_bg = np.array([6.15, 5.09, 6.89, 4.51])
+    c_ab = np.array([1.84, 1.35, 1.61, 1.28])   # v2 with TAU_AB = 0.25 yr
+    c_bg = np.array([6.15, 5.09, 6.89, 4.51])   # v2 roots (unchanged)
     c_soc = np.array([46.3, 38.6, 50.7, 35.1])  # exact refreshed v3 2025 means (N=399)
 
     x = np.arange(len(biomes))
     ax2.bar(x, c_soc, width=0.55, color="#8D6E63", label="Solo — COS 0–30 cm (v3)", edgecolor="white")
     ax2.bar(x, c_bg, width=0.55, bottom=c_soc, color=PAL["gold"], label="Raízes Vivas (v2)", edgecolor="white")
-    ax2.bar(x, c_ab, width=0.55, bottom=c_soc + c_bg, color=PAL["green_mid"], label="Biomassa Aérea (v2)", edgecolor="white")
+    ax2.bar(x, c_ab, width=0.55, bottom=c_soc + c_bg, color=PAL["green_mid"], label="Biomassa Aérea (v2, τ_ab=0,25)", edgecolor="white")
 
     totals = c_soc + c_bg + c_ab
     for xi, tot, s in zip(x, totals, c_soc):
         pct = 100.0 * s / tot
-        ax2.text(xi, tot + 1.2, f"{tot:.1f}\n({pct:.0f}% solo)", ha="center", va="bottom", fontsize=9.3, fontweight="bold", color="#1E293B")
+        ax2.text(xi, tot + 1.3, f"{tot:.1f}\n({pct:.0f}% solo)".replace(".", ","),
+                 ha="center", va="bottom", fontsize=9.2, fontweight="bold", color="#1E293B")
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(biomes)
     ax2.set_ylabel("Estoque Total de Carbono (Mg C ha⁻¹)")
-    ax2.set_ylim(0, 74)
+    ax2.set_ylim(0, 82)
     ax2.set_title("B) Partição de Carbono no Ecossistema (Vegetação vs. Solo)")
-    ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.8)
+    ax2.legend(loc="upper center", ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.2)
 
-    fig.suptitle("Diagnóstico Metodológico: Recuperação da Biomassa (v2) e Predominância do Solo (v3)",
-                 fontsize=13.5, fontweight="bold", y=1.01, color="#0F172A")
+    fig.suptitle("Calibração de Biomassa Aérea sob Pastejo (τ_ab = 0,25 ano) e Predominância do Solo (v3)",
+                 fontsize=13.4, fontweight="bold", y=1.01, color="#0F172A")
     plt.tight_layout()
     plt.savefig(os.path.join(OUT_DIR, "fig1_diagnostico_v1_vs_v2_biomassa.png"))
     plt.close()

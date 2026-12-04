@@ -16,7 +16,7 @@ DM_CONVERSION = 2.30
 C_FRAC = 0.43                  # Ma et al. (2018)
 F_BNPP = 0.45                  # Hui & Jackson (2006)
 BNPP_TO_ANPP = F_BNPP / (1.0 - F_BNPP)
-TAU_AB = 0.35                  # Scurlock et al. (2002)
+TAU_AB = 0.25                  # Scurlock et al. (2002); Sbrissia et al. (2010); Paiva et al. (2011) (~91 d)
 RT_PRE = 0.2884                # Gill & Jackson (2000)
 RT_TEMP = 0.046                # Gill & Jackson (2000)
 

@@ -55,8 +55,8 @@ def build_validation_stack():
     anpp_dm22 = ugpp22.multiply(LUE_EMP * DM_CONVERSION).toFloat()
     anpp_c22 = anpp_dm22.multiply(C_FRAC).toFloat()
     bnpp_c22 = anpp_c22.multiply(0.45 / 0.55).toFloat()
-    # TAU_AB = 0.35 yr (Scurlock et al. 2002; whole-shoot standing biomass including basal stems & standing dead)
-    v2_c_ab22 = anpp_c22.multiply(0.35).toFloat()
+    # TAU_AB = 0.25 yr (~91 d; Scurlock et al. 2002 range 0.20-0.50 yr; Sbrissia et al. 2010 & Paiva et al. 2011 grazed U. brizantha)
+    v2_c_ab22 = anpp_c22.multiply(0.25).toFloat()
     # MAT 2022 (native 0.1 deg ERA5-Land + coastal focal fill + bilinear) -> Gill & Jackson (2000) tau_root
     mat22_raw = era5_monthly.filterDate("2022-01-01", "2023-01-01").select("temperature_2m").mean().subtract(273.15).setDefaultProjection(era5_proj)
     mat22 = mat22_raw.unmask(mat22_raw.focalMean(2, "square", "pixels")).setDefaultProjection(era5_proj).resample("bilinear").toFloat()

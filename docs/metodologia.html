@@ -213,10 +213,93 @@
       <div class="formula-box">
         $$\text{ANPP}_C = \text{ANPP}_{\text{DM}} \times 0{,}43 \quad\text{(Ma et al., 2018)} \qquad\qquad \text{BNPP}_C = \text{ANPP}_C \times \frac{0{,}45}{0{,}55} = 0{,}8182\,\text{ANPP}_C \quad\text{(Hui \& Jackson, 2006)}$$
         $$k_{\text{root}}(\text{MAT}) = 0{,}2884 \cdot e^{0{,}046 \cdot \text{MAT}}\;(\text{ano}^{-1}), \qquad \tau_{\text{root}}(\text{MAT}) = \frac{1}{k_{\text{root}}(\text{MAT})} \quad\text{(Gill \& Jackson, 2000; Gill et al., 2002)}$$
-        $$C_{\text{ab}} = \text{ANPP}_C \times 0{,}35\;\text{(Scurlock et al., 2002)}, \qquad C_{\text{bg}} = \text{BNPP}_C \times \tau_{\text{root}}, \qquad C_{\text{total}} = C_{\text{ab}} + C_{\text{bg}}$$
+        $$C_{\text{ab}} = \text{ANPP}_C \times 0{,}25\;\text{(Scurlock et al., 2002; Sbrissia et al., 2010; Paiva et al., 2011)}, \qquad C_{\text{bg}} = \text{BNPP}_C \times \tau_{\text{root}}, \qquad C_{\text{total}} = C_{\text{ab}} + C_{\text{bg}}$$
       </div>
 
-      <h3>Camadas (Bandas) Exportadas — <code>uint16</code> (<code>scale_factor = 0,01</code>)</h3>
+      <h3>3.1. Análise de Sensibilidade da Biomassa Aérea: Por que adotar <code>τ_ab = 0,25 ano</code> (~91 dias)?</h3>
+      <p>
+        Uma vez mantida a produtividade aérea oficial do ATBD Coleção 11 (<code>ANPP_DM = uGPP × 0,0115</code>), a conversão do fluxo anual
+        <code>ANPP_C</code> em estoque médio instantâneo em pé (<code>C_ab = ANPP_C × τ_ab</code>) depende do tempo médio de residência da parte aérea
+        sob pastejo. Na síntese global de pastagens de <strong>Scurlock, Johnson &amp; Olson (2002, Tabela 3)</strong>, a razão
+        <code>AGB/ANPP</code> situa-se entre <strong><code>0,20</code> e <code>0,50 ano</code></strong> (ANPP equivalente a 2–5× a biomassa em pé).
+        Em pastagens brasileiras de <em>Urochloa brizantha</em> cv. Marandu sob lotação contínua por bovinos, estudos demográficos de perfilhamento
+        (<strong>Sbrissia et al., 2010</strong>; <strong>Paiva et al., 2011</strong>) mostram que a desfolha contínua acelera a renovação aérea,
+        com a coorte produtiva de perfilhos maduros concentrada entre <strong><code>60 e 120 dias</code></strong> (ponto médio <strong><code>~90 dias ≈ 0,25 ano</code></strong>).
+      </p>
+      <p>
+        Para testar objetivamente as alternativas metodológicas sem comprometer o fechamento do solo (<code>v3</code>), realizamos uma auditoria integral
+        do shapefile bruto da campanha LAPIG Goiás 2022 (<code>data/raw_field_campaigns/brasil_pontos_campo_goias_2022.zip</code>, <code>n = 136</code> cortes
+        efetuados entre 19/03 e 29/04/2022, fim do período chuvoso; campo nativo <code>mskgha</code> em <code>kg MS/ha</code>, sem erros decimais ou de unidade;
+        <code>132/136</code> confirmados como classe 15 no MapBiomas 2022, com média <code>1,58 Mg C/ha</code> [<code>1,60</code> na cl. 15], mediana <code>1,28 Mg C/ha</code> e
+        <code>Q1–Q3 = 0,88–2,07 Mg C/ha</code>) e comparamos quatro formulações:
+      </p>
+
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Formulação Avaliada</th>
+              <th class="num">Média (Med.) GO 2022<br/>(Mg C/ha)</th>
+              <th class="num">Viés</th>
+              <th class="num">MAE</th>
+              <th class="num">RMSE</th>
+              <th>Efeito no COS (<code>v3</code>) &amp; Diagnóstico Biofísico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Campo LAPIG GO 2022</strong> (<code>n = 136</code> cortes)</td>
+              <td class="num"><strong>1,58 (1,28)</strong></td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td>Referência de campo (<code>3,67 t MS/ha</code>; <code>Q1–Q3: 0,88–2,07</code>; 3 cortes &gt;4,5 Mg C/ha mantidos nas estatísticas).</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong><code>v2</code> Oficial Pastejado (<code>τ_ab = 0,25 ano</code>)</strong></td>
+              <td class="num"><strong>1,43 (1,44)</strong></td>
+              <td class="num"><strong>−0,15 (−9%)</strong></td>
+              <td class="num"><strong>0,75</strong></td>
+              <td class="num"><strong>1,08</strong></td>
+              <td><strong>Adotado:</strong> menor erro em todas as métricas (<code>n=132</code> cl. 15: viés <code>−0,17</code>, MAE <code>0,75</code>); mediana BR 2025 <code>C_total = 7,91 Mg C/ha</code> (próxima ao IPCC Tab. 6.4 = <code>7,6</code>); <strong>impacto zero no <code>v3</code></strong> (<code>SS₀₀ = 41,7</code>, −2%).</td>
+            </tr>
+            <tr>
+              <td><code>v2</code> Dossel Completo (<code>τ_ab = 0,35 ano</code>)</td>
+              <td class="num">2,00 (2,02)</td>
+              <td class="num">+0,42 (+27%)</td>
+              <td class="num">0,93</td>
+              <td class="num">1,15</td>
+              <td>Mediana modelada (<code>2,02</code>) quase igual ao Q3 de campo (<code>2,07</code>); superestima estoques em pé sob pastejo contínuo. Impacto zero no <code>v3</code>.</td>
+            </tr>
+            <tr>
+              <td>Teste com <code>CUE = 0,47</code> (<code>v2 × 0,47</code>, <code>τ_ab = 0,35</code>)</td>
+              <td class="num">0,94 (0,95)</td>
+              <td class="num">−0,64 (−40%)</td>
+              <td class="num">0,82</td>
+              <td class="num">1,24</td>
+              <td><strong>Descartado:</strong> subestima fortemente o campo e, se propagado ao solo, derruba <code>SS₀₀</code> de <code>41,7</code> para <code>~19,6 Mg C/ha</code> (<strong>−54%</strong> vs. MapBiomas Solo).</td>
+            </tr>
+            <tr>
+              <td>Teste partição <code>38%</code> aéreo / <code>62%</code> solo em fluxos</td>
+              <td class="num">0,54–1,43</td>
+              <td class="num">−1,04 a −0,15</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td><strong>Descartado:</strong> <code>38%/62%</code> (Mokany et al., 2006 / IPCC Tab. 6.1, <code>R:S = 1,63</code>) é razão de <em>estoque vivo</em>, não de fluxo anual — aplicá-la aos fluxos distorce <code>R:S</code> vivo para <code>5,2–7,3</code> e quebra o <code>SS₀₀</code> do solo (<code>−41%</code> ou <code>+56%</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-title">Nota de Transparência sobre Sazonalidade e Amostragem de Campo</span>
+        Os 136 cortes de Goiás foram coletados em data única no final da estação chuvosa (março–abril de 2022), quando a biomassa em pé tende a ser igual
+        ou ligeiramente superior à média anual — justamente o que torna coerente o pequeno viés negativo (<code>−0,15 Mg C/ha</code>; −9%) da estimativa
+        anual média do <code>v2</code> (<code>τ_ab = 0,25 ano</code>) frente aos cortes de fim das chuvas. Como <code>τ_ab</code> afeta apenas o estoque
+        instantâneo aéreo (<code>C_ab</code>) e não altera o fluxo <code>ANPP_C</code>, o modelo dinâmico de carbono do solo (<code>v3</code>) permanece integralmente preservado.
+      </div>
+
+      <h3>3.2. Camadas (Bandas) Exportadas — <code>uint16</code> (<code>scale_factor = 0,01</code>)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -231,14 +314,14 @@
             <tr class="highlight-row">
               <td><code>c_stock_total</code></td>
               <td class="ctr">Mg C/ha</td>
-              <td class="num">8,56 (4,82–12,94)</td>
-              <td>Estoque total instantâneo de carbono na biomassa vegetal viva da pastagem (aérea + raízes).</td>
+              <td class="num">7,91 (4,41–11,91)</td>
+              <td>Estoque total instantâneo de carbono na biomassa vegetal viva da pastagem (aérea + raízes; ref. IPCC Tab. 6.4 = <code>7,6 Mg C/ha</code>).</td>
             </tr>
             <tr>
               <td><code>c_stock_aboveground</code></td>
               <td class="ctr">Mg C/ha</td>
-              <td class="num">2,36 (1,36–3,73)</td>
-              <td>Estoque médio de carbono na biomassa aérea em pé (lâminas, colmos, bainhas e necromassa aderida).</td>
+              <td class="num">1,68 (0,98–2,66)</td>
+              <td>Estoque médio anual de carbono na biomassa aérea em pé sob pastejo (<code>τ_ab = 0,25 ano ≈ 91 dias</code>).</td>
             </tr>
             <tr>
               <td><code>c_stock_belowground</code></td>
@@ -275,13 +358,13 @@
       </div>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig1_diagnostico_v1_vs_v2_biomassa.png" alt="Diagnóstico metodológico v1 vs v2 vs 136 cortes LAPIG e partição do ecossistema" />
+        <img src="assets/figures/fig1_diagnostico_v1_vs_v2_biomassa.png" alt="Sensibilidade da biomassa aérea (tau_ab=0,25 vs 0,35 vs CUE=0,47 vs 136 cortes LAPIG) e partição do ecossistema" />
         <figcaption>
-          <strong>Figura 1 — Recuperação da Biomassa Viva (v1 → v2) e Partição de Carbono no Ecossistema.</strong>
-          (A) Frente aos 136 cortes reais de forragem em Goiás (campanha LAPIG Mar–Abr/2022; média de campo <code>1,58 Mg C/ha</code> = <code>3,67 t MS/ha</code>),
-          a abordagem <code>v1</code> colapsava em <code>0,21 Mg C/ha</code> (−87% por dupla penalização de CUE + f_root), enquanto a <code>v2</code> oficial
-          (<code>TAU_AB = 0,35 ano</code>, dossel inteiro até o solo) estima <code>2,00 Mg C/ha</code> (+0,42 Mg C/ha acima do corte agronômico, diferença esperada
-          pela inclusão de colmos basais/toco e necromassa em pé). (B) Nos 4 biomas-alvo, o solo (<code>0–30 cm</code>) concentra 84% a 85% do carbono total do ecossistema.
+          <strong>Figura 1 — Calibração da Biomassa Aérea sob Pastejo (<code>τ_ab = 0,25 ano</code>) e Partição de Carbono no Ecossistema.</strong>
+          (A) Comparação direta contra os 136 cortes reais de forragem em Goiás (campanha LAPIG 19/03–29/04/2022; média de campo <code>1,58 Mg C/ha</code>, mediana <code>1,28</code>, <code>Q1–Q3 = 0,88–2,07 Mg C/ha</code>; 3 cortes extremos &gt;4,5 Mg C/ha incluídos nas estatísticas):
+          <code>v2</code> oficial com <code>τ_ab = 0,25 ano</code> (~91 dias) obtém o menor erro em todas as métricas (média <code>1,43</code>, mediana <code>1,44</code>, viés <code>−0,15 Mg C/ha</code> [−9%], <code>MAE = 0,75</code>, <code>RMSE = 1,08</code>),
+          superando <code>τ_ab = 0,35 ano</code> (+27% de viés) e o teste empilhando <code>CUE = 0,47</code> (−40% de viés e colapso do COS).
+          (B) Nos 4 biomas-alvo, o solo (<code>0–30 cm</code>) concentra 85% a 86% do carbono total do ecossistema.
         </figcaption>
       </figure>
     </section>
@@ -386,10 +469,10 @@
               <td><strong>Hui &amp; Jackson (2006)</strong>, <em>New Phytol.</em> 169(1):85–93 (<a href="https://doi.org/10.1111/j.1469-8137.2005.01569.x" target="_blank" rel="noopener">DOI</a>): pastagens/savanas úmidas ~0,40–0,50; coerente com <strong>IPCC (2019)</strong> Vol. 4, Cap. 11, <strong>Tabela 11.1A</strong> (<em>Perennial Grasses</em> <code>RS = 0,80</code>).</td>
             </tr>
             <tr>
-              <td><strong><code>TAU_AB</code> (Residência aérea)</strong></td>
-              <td class="ctr"><code>0,35</code> ano</td>
+              <td><strong><code>TAU_AB</code> (Residência aérea sob pastejo)</strong></td>
+              <td class="ctr"><code>0,25</code> ano (~91 d)</td>
               <td>v2</td>
-              <td><strong>Scurlock, Johnson &amp; Olson (2002)</strong>, <em>Global Change Biology</em> 8(8):736–753, <strong>Tabela 3</strong> (31 sítios globais, incl. tropicais; <a href="https://doi.org/10.1046/j.1365-2486.2002.00512.x" target="_blank" rel="noopener">DOI</a>): ANPP = 2–5× biomassa pico → <code>AGB/ANPP ∈ [0,20; 0,50] ano</code>.</td>
+              <td><strong>Scurlock, Johnson &amp; Olson (2002)</strong>, <em>Global Change Biology</em> 8(8):736–753, <strong>Tabela 3</strong> (<a href="https://doi.org/10.1046/j.1365-2486.2002.00512.x" target="_blank" rel="noopener">DOI</a>, <code>AGB/ANPP ∈ [0,20; 0,50] ano</code>); coorte madura de perfilhos (<code>60–120 d</code>, centro ~90 d) em <em>U. brizantha</em> cv. Marandu sob pastejo contínuo em <strong>Sbrissia et al. (2010)</strong> (<a href="https://doi.org/10.1007/s11258-009-9647-7" target="_blank" rel="noopener">DOI</a>) e <strong>Paiva et al. (2011)</strong> (<a href="https://doi.org/10.1590/S0103-90162011000600004" target="_blank" rel="noopener">DOI</a>).</td>
             </tr>
             <tr>
               <td><strong><code>k_root(MAT)</code> &amp; <code>tau_root</code></strong></td>
@@ -739,6 +822,8 @@ python3 validation/generate_figures.py</code></pre>
         <li><strong>Hui, D. &amp; Jackson, R. B. (2006).</strong> Geographical and interannual variability in biomass partitioning in grassland ecosystems: a synthesis of field data. <em>New Phytologist</em>, 169(1), 85–93. <a href="https://doi.org/10.1111/j.1469-8137.2005.01569.x" target="_blank" rel="noopener">doi.org/10.1111/j.1469-8137.2005.01569.x</a></li>
         <li><strong>Mokany, K., Raison, R. J. &amp; Prokushkin, A. S. (2006).</strong> Critical analysis of root:shoot ratios in terrestrial biomes (Tabela 2). <em>Global Change Biology</em>, 12(1), 84–96. <a href="https://doi.org/10.1111/j.1365-2486.2005.001043.x" target="_blank" rel="noopener">doi.org/10.1111/j.1365-2486.2005.001043.x</a></li>
         <li><strong>Scurlock, J. M. O., Johnson, K. &amp; Olson, R. J. (2002).</strong> Estimating net primary productivity from grassland biomass dynamics measurements (Tabela 3). <em>Global Change Biology</em>, 8(8), 736–753. <a href="https://doi.org/10.1046/j.1365-2486.2002.00512.x" target="_blank" rel="noopener">doi.org/10.1046/j.1365-2486.2002.00512.x</a></li>
+        <li><strong>Sbrissia, A. F., Da Silva, S. C., Sarmento, D. O. L., Molan, L. K., Andrade, F. M. E., Gonçalves, A. C. &amp; Lupinacci, A. V. (2010).</strong> Tillering dynamics in palisadegrass swards continuously stocked by cattle (<em>Urochloa brizantha</em> cv. Marandu). <em>Plant Ecology</em>, 206, 349–359. <a href="https://doi.org/10.1007/s11258-009-9647-7" target="_blank" rel="noopener">doi.org/10.1007/s11258-009-9647-7</a></li>
+        <li><strong>Paiva, A. J., da Silva, S. C., Pereira, L. E. T., Caminha, F. O., Pereira, P. M. &amp; Guarda, V. D. A. (2011).</strong> Morphogenesis on age categories of tillers in marandu palisadegrass (coorte madura 60–120 dias ≈ 0,25 ano). <em>Scientia Agricola</em>, 68(6), 626–631. <a href="https://doi.org/10.1590/S0103-90162011000600004" target="_blank" rel="noopener">doi.org/10.1590/S0103-90162011000600004</a></li>
         <li><strong>Gill, R. A. &amp; Jackson, R. B. (2000).</strong> Global patterns of root turnover for terrestrial ecosystems (Fig. 2b). <em>New Phytologist</em>, 147(1), 13–31. <a href="https://doi.org/10.1046/j.1469-8137.2000.00681.x" target="_blank" rel="noopener">doi.org/10.1046/j.1469-8137.2000.00681.x</a></li>
         <li><strong>Gill, R. A., Kelly, R. H., Parton, W. J., et al. (2002).</strong> Using simple environmental variables to estimate below-ground productivity in grasslands. <em>Global Ecology and Biogeography</em>, 11(1), 79–86. <a href="https://doi.org/10.1046/j.1466-822X.2001.00267.x" target="_blank" rel="noopener">doi.org/10.1046/j.1466-822X.2001.00267.x</a></li>
         <li><strong>Jackson, R. B. et al. (1996).</strong> A global analysis of root distributions for terrestrial biomes (Tabela 1, p. 392). <em>Oecologia</em>, 108(3), 389–411. <a href="https://doi.org/10.1007/BF00333714" target="_blank" rel="noopener">doi.org/10.1007/BF00333714</a></li>

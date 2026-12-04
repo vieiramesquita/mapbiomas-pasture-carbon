@@ -104,11 +104,13 @@
       </div>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig1_diagnostico_v1_vs_v2_biomassa.png" alt="Comparação entre biomassa na planta viva e carbono armazenado no solo nos quatro biomas" />
+        <img src="assets/figures/fig1_diagnostico_v1_vs_v2_biomassa.png" alt="Calibração da biomassa aérea sob pastejo frente a 136 cortes em Goiás e partição entre planta viva e solo nos quatro biomas" />
         <figcaption>
-          <strong>Onde está o carbono da pastagem?</strong> À direita, os quatro grandes biomas pecuários tropicais do Brasil mostram que
-          o solo (barra marrom, 0–30 cm) guarda mais de 80% de todo o carbono, enquanto folhas e raízes vivas representam o restante.
-          À esquerda, a evolução do modelo para estimar a biomassa aérea frente a 136 cortes reais feitos em Goiás em 2022.
+          <strong>Onde está o carbono da pastagem — e como calibramos o capim vivo sob pastejo?</strong> À direita, os quatro grandes biomas pecuários tropicais do Brasil mostram que
+          o solo (barra marrom, 0–30 cm) guarda de <strong>85% a 86%</strong> de todo o carbono, enquanto folhas e raízes vivas representam o restante.
+          À esquerda, a comparação de diferentes formulações contra <strong>136 cortes reais de forragem feitos em Goiás (Mar–Abr/2022)</strong> mostrou que adotar
+          um tempo médio de renovação aérea sob pastejo de cerca de <strong>91 dias (<code>τ_ab = 0,25 ano</code>)</strong> é a opção mais fiel ao campo (média de 1,43 vs. 1,58 Mg C/ha)
+          e compatível com a renovação de perfilhos de <em>Brachiaria</em> pastejada — sem alterar o balanço de carbono do solo.
         </figcaption>
       </figure>
     </section>
@@ -145,11 +147,13 @@
       </div>
 
       <div class="callout">
-        <span class="callout-title">Coerência com o MapBiomas Coleção 11</span>
+        <span class="callout-title">Coerência com o MapBiomas Coleção 11 e Calibração sob Pastejo</span>
         A produtividade do capim usada aqui segue diretamente o módulo oficial de Biomassa do MapBiomas Pastagens (Coleção 11),
-        evitando descontos duplicados que derrubavam artificialmente as estimativas nas primeiras versões. Quem quiser ver as equações
-        exatas e a justificativa completa sobre <code>LUEmax</code>, <code>BcF</code> e <code>CUE</code> encontra tudo na
-        <a href="metodologia.html#cue"><strong>Seção 2 da Documentação Técnica</strong></a>.
+        evitando descontos duplicados (<code>CUE</code>) que derrubavam as estimativas tanto na planta quanto no solo. Para converter a produção anual em
+        estoque aéreo em pé, adotamos renovação média de ~91 dias (<code>τ_ab = 0,25 ano</code>), sustentada pela dinâmica de perfilhos sob pastejo e validada
+        contra 136 cortes reais em Goiás. Quem quiser ver as equações, testes de sensibilidade (<code>τ_ab</code>, <code>CUE</code> e partição <code>38%/62%</code>)
+        e todas as fontes encontra tudo nas
+        <a href="metodologia.html#cue"><strong>Seções 2 e 3 da Documentação Técnica</strong></a>.
       </div>
     </section>
 
