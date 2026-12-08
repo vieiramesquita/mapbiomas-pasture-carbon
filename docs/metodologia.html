@@ -40,8 +40,9 @@
       <div class="hero-eyebrow">Google Earth Engine (GEE) · 30 m · Série Anual 2000–2025 · gee/export_pasture_carbon_stocks_v2.js</div>
       <h1>Documentação Técnica — Estoque de Carbono na Biomassa Vegetal Viva de Pastagens (<code>v2</code>)</h1>
       <p class="hero-subtitle">
-        Formulação biofísica completa, justificativa paramétrica rastreável (Tabela, Equação, Página e <em>Digital Object Identifier</em> — DOI),
-        análise de sensibilidade sob pastejo, glossário integral de siglas e validação reprodutível para o produto de
+        Formulação biofísica completa, justificativa paramétrica rastreável (Tabela, Equação, Página e <em>Digital Object Identifier</em> (DOI)),
+        análise de sensibilidade sob pastejo, glossário integral de siglas e validação reprodutível desenvolvida pelo
+        <strong>Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)</strong> para o produto de
         <strong>Carbono na Biomassa Vegetal Viva (<code>v2</code>)</strong> em pastagens tropicais de gramíneas <strong>C4</strong>
         (<em>Urochloa</em> / <em>Megathyrsus</em>) no Brasil.
       </p>
@@ -49,19 +50,19 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-value">30 m · 26 anos</div>
-          <div class="kpi-label">Série anual 2000–2025 (MapBiomas Col. 11 + Global Pasture Watch + ERA5-Land 0,1°)</div>
+          <div class="kpi-label">Série anual 2000–2025 (MapBiomas Coleção 11 + <em>Global Pasture Watch</em> (GPW) + ERA5-Land 0,1°)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">7,97 Mg C/ha</div>
-          <div class="kpi-label">Mediana nacional 2025 de C vivo total (ref. IPCC Tabela 6.4 = 7,6 Mg C/ha)</div>
+          <div class="kpi-label">Mediana nacional 2025 em megagramas de carbono por hectare (ref. Painel Intergovernamental sobre Mudanças Climáticas (IPCC), Tabela 6.4 = 7,6)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">τ_ab = 0,25 ano</div>
-          <div class="kpi-label">~91 dias sob pastejo: Viés −0,14 (−8,7%), Erro Médio Absoluto 0,76 e RMSE 1,08 vs. 136 cortes GO</div>
+          <div class="kpi-label">~91 dias sob pastejo: Viés −0,14 (−8,7%), Erro Médio Absoluto (MAE) 0,76 e Raiz do Erro Quadrático Médio (RMSE) 1,08 vs. 136 cortes em Goiás</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">uint16 (×100)</div>
-          <div class="kpi-label">Inteiros sem sinal de 16 bits (fator de escala = 0,01): ~75–85% menos cota no GEE</div>
+          <div class="kpi-value">16 bits (×100)</div>
+          <div class="kpi-label">Inteiros sem sinal de 16 bits (<code>uint16</code>; fator de escala = 0,01): ~75–85% menos cota no GEE</div>
         </div>
       </div>
     </div>
@@ -92,19 +93,26 @@
         <div class="pipe-step">
           <span class="pipe-tag">Entrada 30 m</span>
           <h4>Global Pasture Watch (GPW)</h4>
-          <p>Série anual de produtividade primária bruta não calibrada (<code>ugpp_m</code>, Isik et al., 2025), convertida de <code>g C/m²/ano</code> para <code>Mg C/ha/ano</code> (×0,01).</p>
+          <p>Série anual de Produtividade Primária Bruta não calibrada (<code>uGPP</code>, camada <code>ugpp_m</code>, Isik et al., 2025), convertida de <code>g C/m²/ano</code> para <code>Mg C/ha/ano</code> (×0,01).</p>
         </div>
         <div class="pipe-step">
           <span class="pipe-tag">Clima 0,1°</span>
-          <h4>ERA5-Land (ECMWF)</h4>
-          <p>Temperatura média anual do ar (<code>MAT</code>, °C) do Centro Europeu de Previsões Meteorológicas de Médio Prazo, com projeção nativa 0,1°, preenchimento costeiro e reamostragem bilinear.</p>
+          <h4>Reanálise ERA5-Land</h4>
+          <p>Temperatura Média Anual do ar (<code>MAT</code>, °C) do Centro Europeu de Previsões Meteorológicas de Médio Prazo (ECMWF), com projeção nativa 0,1°, preenchimento costeiro e reamostragem bilinear.</p>
         </div>
         <div class="pipe-step">
           <span class="pipe-tag">Saída 30 m</span>
           <h4>Asset GEE (<code>v2</code>)</h4>
-          <p>7 bandas físicas quantizadas em inteiros sem sinal de 16 bits (<code>uint16 × 100</code>, <code>scale_factor = 0,01</code>) com metadados e DOIs.</p>
+          <p>7 bandas físicas quantizadas em <code>uint16 × 100</code> (<code>scale_factor = 0,01</code>) com metadados e DOIs.</p>
         </div>
       </div>
+
+      <p>
+        O modelo calcula sequencialmente a <strong>Produtividade Primária Líquida Aérea em Matéria Seca (<code>ANPP_DM</code>)</strong> em toneladas de matéria seca por hectare por ano (<code>t MS/ha/ano</code>)
+        e em carbono (<code>ANPP_C</code>), usando a <strong>Eficiência Máxima de Uso da Luz (<code>LUEmax</code>)</strong> e o <strong>Fator de Conversão em Biomassa (<code>BcF</code>)</strong>;
+        em seguida deriva a <strong>Produtividade Primária Líquida Subterrânea (<code>BNPP_C</code>)</strong> pela fração subterrânea da Produtividade Primária Líquida (<code>F_BNPP = BNPP/NPP = 0,45</code>),
+        a taxa anual de renovação (<code>k_root</code>) e o tempo médio de residência das raízes (<code>τ_root</code>) em função da <code>MAT</code>, e o tempo médio de residência da parte aérea sob pastejo (<code>τ_ab</code>):
+      </p>
 
       <div class="formula-box">
         <strong>Equações integrais de <code>gee/export_pasture_carbon_stocks_v2.js</code>:</strong>
@@ -113,12 +121,6 @@
         $$k_{\text{root}}(\text{MAT}) = 0{,}2884 \cdot e^{0{,}046 \cdot \text{MAT}}\;(\text{ano}^{-1}), \qquad \tau_{\text{root}}(\text{MAT}) = \frac{1}{k_{\text{root}}(\text{MAT})} \quad\text{(Gill \& Jackson, 2000; Gill et al., 2002)}$$
         $$C_{\text{ab}} = \text{ANPP}_C \times \underbrace{0{,}25}_{\tau_{\text{ab}}\;(\approx 91\text{ dias})}, \qquad C_{\text{bg}} = \text{BNPP}_C \times \tau_{\text{root}}(\text{MAT}), \qquad C_{\text{total}} = C_{\text{ab}} + C_{\text{bg}}$$
       </div>
-      <p>
-        Onde: <code>ANPP_DM</code> e <code>ANPP_C</code> são a <em>Produtividade Primária Líquida Aérea</em> em toneladas de matéria seca (<code>t MS/ha/ano</code>) e em carbono (<code>Mg C/ha/ano</code>);
-        <code>BNPP_C</code> é a <em>Produtividade Primária Líquida Subterrânea</em> (raízes, fração <code>F_BNPP = 0,45</code> da produtividade líquida total);
-        <code>k_root</code> e <code>τ_root</code> são a taxa anual de renovação e o tempo médio de residência das raízes finas em função da temperatura média anual do ar (<code>MAT</code>);
-        e <code>τ_ab</code> é o tempo médio de residência da biomassa aérea em pé sob pastejo.
-      </p>
     </section>
 
     <!-- 2. Alinhamento ao ATBD Col. 11 & Pastagem Controle -->
@@ -127,20 +129,19 @@
 
       <div class="callout info">
         <span class="callout-title">Adoção Direta da Equação Oficial do Documento de Base Teórica do Algoritmo (ATBD) — Coleção 11 (Seções 9.1–9.2, pp. 37–38)</span>
-        No <strong>ATBD (<em>Algorithm Theoretical Basis Document</em>) de Pastagens da Coleção 11</strong> (Ferreira Jr., Matos &amp; Mesquita, 2026, Seções 9.1 e 9.2, pp. 37–38),
-        a conversão da <strong>Produtividade Primária Bruta não calibrada (<code>uGPP</code>)</strong> do <em>Global Pasture Watch</em> (<code>g C m⁻² ano⁻¹</code>) em produtividade anual de massa seca aérea
+        No <strong><em>Algorithm Theoretical Basis Document</em> (ATBD) de Pastagens da Coleção 11</strong> (Ferreira Jr., Matos &amp; Mesquita, 2026, Seções 9.1 e 9.2, pp. 37–38),
+        a conversão da <code>uGPP</code> do GPW (<code>g C m⁻² ano⁻¹</code>) em produtividade anual de massa seca aérea
         (<code>t MS ha⁻¹ ano⁻¹</code>) utiliza oficialmente <strong><code>0,0115 = 0,01 × 0,50 × 2,30</code></strong> — aplicando
-        a <strong>Eficiência Máxima de Uso da Luz (<code>LUEmax = 0,50 g C m⁻² dia⁻¹ MJ⁻¹</code></strong>, Veloso et al., 2020) e o
-        <strong>Fator de Conversão de Carbono em Biomassa Seca (<code>BcF = 2,30</code></strong>, correspondente a ~43% de carbono segundo Ma et al., 2018; Zanini et al., 2021; Sanquetta et al., 2022).
+        <code>LUEmax = 0,50 g C m⁻² dia⁻¹ MJ⁻¹</code> (Veloso et al., 2020) e <code>BcF = 2,30</code> (correspondente a ~43% de carbono segundo Ma et al., 2018; Zanini et al., 2021; Sanquetta et al., 2022).
       </div>
 
       <p>
-        No produto <em>Global Pasture Watch</em> (<code>ugpp_m</code>, Isik et al., 2025; baseado em Robinson et al., 2018),
-        o prefixo <code>u</code> designa <em>uncalibrated GPP</em>: a produtividade modelada a partir da <strong>Radiação Fotossinteticamente Ativa (PAR)</strong>
-        derivada do sensor <strong>CERES</strong> (<em>Clouds and the Earth's Radiant Energy System</em>), da <strong>Fração da Radiação Fotossinteticamente Ativa Absorvida (fAPAR)</strong>
+        No produto GPW (<code>ugpp_m</code>, Isik et al., 2025; baseado em Robinson et al., 2018),
+        o prefixo <code>u</code> designa <em>uncalibrated</em> Produtividade Primária Bruta (<code>GPP</code>): a produtividade modelada a partir da <strong>Radiação Fotossinteticamente Ativa (PAR)</strong>
+        derivada do sensor <strong><em>Clouds and the Earth's Radiant Energy System</em> (CERES)</strong>, da <strong>Fração da Radiação Fotossinteticamente Ativa Absorvida (fAPAR)</strong>
         por imagens Landsat e de escalares climáticos, antes da multiplicação por $\text{LUE}_{\max}$.
-        A verificação na pastagem controle de Goiânia-GO (<code>−49,2715°, −16,6027°</code>, referência agronômica de <code>14–16 t MS/ha/ano</code>) confirma que a equação
-        oficial do ATBD entrega diretamente a magnitude real de produtividade aérea (<code>11,05–14,81 t MS/ha/ano</code>) e estoques vivos totais coerentes com o benchmark do IPCC Tabela 6.4 (<code>7,6 Mg C/ha</code>):
+        A verificação na pastagem controle de Goiânia, Goiás (<code>−49,2715°, −16,6027°</code>, referência agronômica de <code>14–16 t MS/ha/ano</code>) confirma que a equação
+        oficial do ATBD entrega diretamente a magnitude real de produtividade aérea (<code>11,05–14,81 t MS/ha/ano</code>) e estoques vivos totais coerentes com a referência do IPCC Tabela 6.4 (<code>7,6 Mg C/ha</code>):
       </p>
 
       <div class="table-wrap">
@@ -176,8 +177,8 @@
       <p>
         A conversão do fluxo anual aéreo (<code>ANPP_C</code>) em estoque médio instantâneo em pé (<code>C_ab = ANPP_C × τ_ab</code>) depende do
         tempo médio de residência da parte aérea sob pastejo. Na síntese global de pastagens de <strong>Scurlock, Johnson &amp; Olson (2002, Tabela 3)</strong>,
-        a razão entre biomassa aérea em pé e produtividade anual (<code>AGB/ANPP</code>, onde <code>AGB</code> = <em>Aboveground Biomass</em>)
-        situa-se entre <strong><code>0,20</code> e <code>0,50 ano</code></strong> (ANPP = 2–5× biomassa pico).
+        a razão entre <strong>Biomassa Aérea em pé (<code>AGB</code>)</strong> e Produtividade Primária Líquida Aérea (<code>ANPP</code>)
+        situa-se entre <strong><code>0,20</code> e <code>0,50 ano</code></strong> (<code>ANPP</code> = 2–5× biomassa pico).
         Em pastagens brasileiras de <em>Urochloa brizantha</em> cv. Marandu sob lotação contínua por bovinos, estudos de demografia de perfilhos
         (<strong>Sbrissia et al., 2010</strong>; <strong>Paiva et al., 2011</strong>) demonstram que a desfolha contínua acelera a renovação do dossel,
         concentrando a coorte produtiva de perfilhos maduros entre <strong><code>60 e 120 dias</code></strong> (ponto médio <strong><code>~90 dias ≈ 0,25 ano</code></strong>).
@@ -279,7 +280,7 @@
       <h2><span class="sec-num">4</span> Rastreabilidade Integral de Parâmetros &amp; Fontes Primárias</h2>
       <p>
         Todos os parâmetros de <code>gee/export_pasture_carbon_stocks_v2.js</code> possuem referência primária revisada por pares,
-        com indicação exata de seção, tabela, figura ou página e <strong>DOI</strong> (<em>Digital Object Identifier</em>) verificado:
+        com indicação exata de seção, tabela, figura ou página e DOI verificado:
       </p>
 
       <div class="table-wrap">
@@ -479,7 +480,7 @@ python3 validation/check_control_point.py
 # 2. Validação em 136 cortes LAPIG GO 2022 + estatísticas 2025 por bioma/Brasil
 python3 validation/validate_biomass_v2.py
 
-# 3. Regeneração das 4 figuras em alta resolução (300 DPI) em docs/assets/figures/
+# 3. Regeneração das 4 figuras em alta resolução (300 pontos por polegada (DPI)) em docs/assets/figures/
 python3 validation/generate_figures_v2.py</code></pre>
     </section>
 
@@ -516,7 +517,7 @@ python3 validation/generate_figures_v2.py</code></pre>
             <tr><td><strong><code>GEE</code></strong></td><td><em>Google Earth Engine</em> — plataforma de processamento geoespacial em nuvem.</td></tr>
             <tr><td><strong><code>GPP</code> / <code>uGPP</code></strong></td><td><em>Gross Primary Productivity</em> (Produtividade Primária Bruta) e <em>Uncalibrated GPP</em> (camada <code>ugpp_m</code> do GPW antes da multiplicação por <code>LUEmax</code>).</td></tr>
             <tr><td><strong><code>GPW</code></strong></td><td><em>Global Pasture Watch</em> — iniciativa global de mapeamento e produtividade de pastagens em 30 m.</td></tr>
-            <tr><td><strong><code>IPCC</code></strong></td><td><em>Intergovernmental Panel on Climate Change</em> — Painel Intergovernamental sobre Mudanças Climáticas da ONU.</td></tr>
+            <tr><td><strong><code>IPCC</code></strong></td><td><em>Intergovernmental Panel on Climate Change</em> — Painel Intergovernamental sobre Mudanças Climáticas da Organização das Nações Unidas (ONU).</td></tr>
             <tr><td><strong><code>k_root</code> / <code>τ_root</code></strong></td><td>Taxa anual de renovação/mortalidade (<code>ano⁻¹</code>) e tempo médio de residência (<code>anos</code>, <code>1 / k_root</code>) das raízes finas.</td></tr>
             <tr><td><strong><code>LAPIG / UFG</code></strong></td><td>Laboratório de Processamento de Imagens e Geoprocessamento / Universidade Federal de Goiás.</td></tr>
             <tr><td><strong><code>LUEmax</code></strong></td><td><em>Maximum Light Use Efficiency</em> — Eficiência Máxima de Uso da Luz (<code>0,50 g C m⁻² dia⁻¹ MJ⁻¹</code> no ATBD Coleção 11).</td></tr>
@@ -555,7 +556,7 @@ python3 validation/generate_figures_v2.py</code></pre>
         <li><strong>Gill, R. A. &amp; Jackson, R. B. (2000).</strong> Global patterns of root turnover for terrestrial ecosystems (Fig. 2b). <em>New Phytologist</em>, 147(1), 13–31. <a href="https://doi.org/10.1046/j.1469-8137.2000.00681.x" target="_blank" rel="noopener">doi.org/10.1046/j.1469-8137.2000.00681.x</a></li>
         <li><strong>Gill, R. A., Kelly, R. H., Parton, W. J., et al. (2002).</strong> Using simple environmental variables to estimate below-ground productivity in grasslands. <em>Global Ecology and Biogeography</em>, 11(1), 79–86. <a href="https://doi.org/10.1046/j.1466-822X.2001.00267.x" target="_blank" rel="noopener">doi.org/10.1046/j.1466-822X.2001.00267.x</a></li>
         <li><strong>Muñoz-Sabater, J. et al. (2021).</strong> ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. <em>Earth System Science Data</em>, 13, 4349–4383. <a href="https://doi.org/10.5194/essd-13-4349-2021" target="_blank" rel="noopener">doi.org/10.5194/essd-13-4349-2021</a></li>
-        <li><strong>IPCC (2006 / 2019 Refinement).</strong> <em>Guidelines for National Greenhouse Gas Inventories</em>, Vol. 4 (AFOLU), Cap. 6 — <em>Grassland</em> (Tabela 6.1 &amp; Tabela 6.4). <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html" target="_blank" rel="noopener">ipcc-nggip.iges.or.jp/public/2019rf/vol4.html</a></li>
+        <li><strong>IPCC (2006 / 2019 Refinement).</strong> <em>Guidelines for National Greenhouse Gas Inventories</em>, Vol. 4 — Agricultura, Florestas e Outros Usos da Terra (AFOLU), Cap. 6 — <em>Grassland</em> (Tabela 6.1 &amp; Tabela 6.4). <a href="https://www.ipcc-nggip.iges.or.jp/public/2019rf/vol4.html" target="_blank" rel="noopener">ipcc-nggip.iges.or.jp/public/2019rf/vol4.html</a></li>
       </ul>
     </section>
 

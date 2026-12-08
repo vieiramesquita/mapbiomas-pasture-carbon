@@ -17,7 +17,7 @@
     <div class="topbar-inner">
       <a class="brand" href="#topo">
         <span>Carbono em Pastagens (v2)</span>
-        <span class="brand-badge">MapBiomas Col. 11 · LAPIG/UFG</span>
+        <span class="brand-badge">MapBiomas Coleção 11</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#o-que-e">O que mede</a>
@@ -37,9 +37,10 @@
       <div class="hero-eyebrow">Biomassa Vegetal Viva (Versão 2) · 2000–2025 · Resolução de 30 metros · Código Aberto</div>
       <h1>Quanto carbono está guardado na biomassa viva das pastagens brasileiras?</h1>
       <p class="hero-subtitle">
-        Combinando mapas de pastagem do <strong>MapBiomas Coleção 11</strong>, dados de crescimento forrageiro por satélite
-        (<em>Global Pasture Watch</em>) e temperatura do ar (reanálise climática <strong>ERA5-Land</strong>), estimamos ano a ano
-        no detalhe de <code>30 m × 30 m</code> o <strong>estoque instantâneo de carbono na planta viva</strong> — separando a
+        Desenvolvido pelo <strong>Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)</strong>
+        no âmbito do <strong>MapBiomas Coleção 11</strong>, combinando mapas anuais de pastagem, produtividade por satélite do
+        <em>Global Pasture Watch</em> (GPW) e temperatura do ar da reanálise climática <strong>ERA5-Land</strong> para estimar, no detalhe de
+        <code>30 m × 30 m</code>, o <strong>estoque instantâneo de carbono na planta viva</strong> — separando a
         <strong>parte aérea em pé</strong> (folhas e colmos sob pastejo) das <strong>raízes vivas</strong>.
       </p>
 
@@ -52,7 +53,7 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-value">7,97 Mg C/ha</div>
-          <div class="kpi-label">Mediana nacional de carbono vivo em 2025 (= toneladas de C por hectare; referência do IPCC: 7,6)</div>
+          <div class="kpi-label">Mediana nacional de carbono vivo em 2025 (megagramas/toneladas de carbono por hectare; referência do Painel Intergovernamental sobre Mudanças Climáticas (IPCC): 7,6)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">~78% em raízes</div>
@@ -64,7 +65,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-value">30 m · 26 anos</div>
-          <div class="kpi-label">Série anual 2000–2025 em 7 camadas no Google Earth Engine (formato compacto de 16 bits × 100)</div>
+          <div class="kpi-label">Série anual 2000–2025 em 7 camadas no Google Earth Engine (GEE), em formato compacto de 16 bits (× 100)</div>
         </div>
       </div>
     </div>
@@ -131,12 +132,12 @@
         <div class="pipe-step">
           <span class="pipe-tag">Passo 2 · Produção Anual</span>
           <h4>Calcular o crescimento aéreo</h4>
-          <p>Converte a produtividade primária bruta não calibrada (<code>uGPP</code>) do <em>Global Pasture Watch</em> (GPW) em toneladas de matéria seca por hectare/ano (<code>t MS/ha/ano</code>) e carbono aéreo usando exatamente os parâmetros do ATBD Coleção 11 (eficiência máxima de uso da luz <code>LUEmax = 0,50</code>, fator de conversão em biomassa <code>BcF = 2,30</code> e 43% de carbono).</p>
+          <p>Converte a Produtividade Primária Bruta não calibrada (<code>uGPP</code>) do GPW em toneladas de matéria seca por hectare por ano (<code>t MS/ha/ano</code>) e carbono aéreo usando exatamente os parâmetros do ATBD Coleção 11: Eficiência Máxima de Uso da Luz (<code>LUEmax</code> = 0,50), Fator de Conversão em Biomassa (<code>BcF</code> = 2,30) e 43% de carbono.</p>
         </div>
         <div class="pipe-step">
           <span class="pipe-tag">Passo 3 · Partição &amp; Clima</span>
           <h4>Estimar raízes e renovação</h4>
-          <p>Calcula a produção anual de raízes (45% da produtividade líquida total da planta) e o tempo médio de permanência radicular (<code>τ_root</code>) em função da temperatura média anual do ar (reanálise <strong>ERA5-Land</strong>, resolução de <code>0,1°</code>).</p>
+          <p>Calcula a produção anual de raízes (45% da produtividade líquida total da planta) e o tempo médio de permanência radicular (<code>τ_root</code>) em função da Temperatura Média Anual do ar (<code>MAT</code>) da reanálise <strong>ERA5-Land</strong> (resolução de <code>0,1°</code>).</p>
         </div>
         <div class="pipe-step">
           <span class="pipe-tag">Passo 4 · Estoque Vivo</span>
@@ -166,11 +167,11 @@
         <img src="assets/figures/fig1_biomassa_v2_sensibilidade_campo.png" alt="Sensibilidade da biomassa aérea frente a 136 cortes LAPIG e estoque vivo por bioma em 2025" />
         <figcaption>
           <strong>Calibração sob pastejo e partição nos biomas brasileiros.</strong>
-          À esquerda, a comparação de diferentes opções contra 136 cortes reais em Goiás (março–abril de 2022; intervalo interquartil <code>Q1–Q3</code> de 25% a 75% dos cortes)
+          À esquerda, a comparação de diferentes opções contra 136 cortes reais em Goiás (março–abril de 2022; intervalo interquartil (<code>Q1–Q3</code>) de 25% a 75% dos cortes)
           mostra que adotar tempo médio de permanência aérea de <strong>~91 dias (<code>τ_ab = 0,25 ano</code>)</strong> é a formulação mais próxima do campo
-          (média <code>1,44</code> vs. <code>1,58 Mg C/ha</code>; menor erro quadrático médio, <code>RMSE = 1,08</code>).
+          (média <code>1,44</code> vs. <code>1,58 Mg C/ha</code>; menor Raiz do Erro Quadrático Médio (<code>RMSE</code>) = <code>1,08</code>).
           À direita, em 2025, os estoques vivos totais por bioma variam de <code>5,80</code> (Pantanal) a <code>9,41 Mg C/ha</code> (Amazônia),
-          com mediana nacional de <code>7,97 Mg C/ha</code> próxima à referência do <strong>Painel Intergovernamental sobre Mudanças Climáticas (IPCC, Tabela 6.4 = 7,6 Mg C/ha)</strong>.
+          com mediana nacional de <code>7,97 Mg C/ha</code> próxima à referência do IPCC (Tabela 6.4 = <code>7,6 Mg C/ha</code>).
         </figcaption>
       </figure>
 
@@ -289,8 +290,8 @@
             <tr><td><strong><code>ANPP</code> e <code>BNPP</code></strong></td><td><strong>Produtividade Primária Líquida Aérea</strong> (<em>Aboveground</em> — folhas e colmos) e <strong>Subterrânea</strong> (<em>Belowground</em> — raízes) produzidas em um ano.</td></tr>
             <tr><td><strong><code>C_ab</code>, <code>C_bg</code> e <code>C_total</code></strong></td><td>Estoques médios de carbono mantidos em pé na <strong>parte aérea</strong> (<code>aboveground</code>), nas <strong>raízes vivas</strong> (<code>belowground</code>) e na <strong>soma das duas</strong> (<code>total</code>).</td></tr>
             <tr><td><strong><code>τ_ab</code> e <code>τ_root</code></strong></td><td><strong>Tempo médio de residência</strong> (em anos) da biomassa aérea sob pastejo (<code>0,25 ano ≈ 91 dias</code>) e das raízes vivas (calculado pelo clima local).</td></tr>
-            <tr><td><strong><code>MAT</code> e <code>ERA5-Land</code></strong></td><td><strong>Temperatura Média Anual do ar</strong> (<em>Mean Annual Temperature</em>, em °C) obtida da base climática global <strong>ERA5-Land</strong> (do centro europeu ECMWF).</td></tr>
-            <tr><td><strong><code>IPCC</code></strong></td><td><strong>Painel Intergovernamental sobre Mudanças Climáticas</strong> (ONU) — referência internacional de inventários de carbono (Tabela 6.4 para pastagens).</td></tr>
+            <tr><td><strong><code>MAT</code> e <code>ERA5-Land</code></strong></td><td><strong>Temperatura Média Anual do ar</strong> (<em>Mean Annual Temperature</em>, em °C) obtida da base climática global <strong>ERA5-Land</strong>, do Centro Europeu de Previsões Meteorológicas de Médio Prazo (ECMWF).</td></tr>
+            <tr><td><strong><code>IPCC</code></strong></td><td><strong>Painel Intergovernamental sobre Mudanças Climáticas</strong> da Organização das Nações Unidas (ONU) — referência internacional de inventários de carbono (Tabela 6.4 para pastagens).</td></tr>
             <tr><td><strong><code>C3</code> e <code>C4</code></strong></td><td>Dois tipos de metabolismo fotossintético das plantas: <strong>C4</strong> predomina em gramíneas tropicais (como <em>Brachiaria</em>); <strong>C3</strong> ocorre em gramíneas de clima mais frio (como no Pampa).</td></tr>
             <tr><td><strong><code>Classe 15</code></strong></td><td>Código numérico da classe <strong>Pastagem</strong> na legenda oficial do MapBiomas.</td></tr>
             <tr><td><strong><code>RMSE</code> / <code>MAE</code> / <code>Q1–Q3</code></strong></td><td>Métricas estatísticas de validação: <strong>Raiz do Erro Quadrático Médio</strong> (<code>RMSE</code>), <strong>Erro Médio Absoluto</strong> (<code>MAE</code>) e <strong>intervalo interquartil</strong> (<code>Q1–Q3</code>: faixa que concentra os 50% centrais das parcelas de campo).</td></tr>
@@ -304,7 +305,7 @@
         <p>
           Na página técnica detalhamos todas as equações do modelo <code>v2</code>, o comparativo completo de sensibilidade
           (<code>τ_ab = 0,25</code> vs. <code>0,30</code> vs. <code>0,35</code> e partição <code>38%/62%</code>),
-          a rastreabilidade de cada parâmetro (Tabela, Página e identificador DOI), o glossário técnico integral e as boas práticas no Google Earth Engine.
+          a rastreabilidade de cada parâmetro (Tabela, Página e <em>Digital Object Identifier</em> (DOI)), o glossário técnico integral e as boas práticas no Google Earth Engine.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="metodologia.html">Abrir Documentação Técnica Completa →</a>
