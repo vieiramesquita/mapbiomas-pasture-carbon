@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carbono nas Pastagens Brasileiras — MapBiomas Col. 11 / LAPIG</title>
-  <meta name="description" content="Quanto carbono está guardado nas pastagens brasileiras? Conheça de forma clara os mapas anuais (2000–2025, 30 m) de vegetação viva e solo (0–30 cm) desenvolvidos no âmbito do MapBiomas / LAPIG-UFG." />
+  <title>Carbono na Biomassa Viva de Pastagens — MapBiomas Col. 11 / LAPIG (v2)</title>
+  <meta name="description" content="Quanto carbono está armazenado na biomassa vegetal viva (folhas, colmos e raízes) das pastagens brasileiras? Conheça a abordagem v2 (2000–2025, 30 m) desenvolvida no âmbito do MapBiomas / LAPIG-UFG." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -16,15 +16,15 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
-        <span>Carbono nas Pastagens</span>
+        <span>Carbono em Pastagens (v2)</span>
         <span class="brand-badge">MapBiomas Col. 11 · LAPIG</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#o-que-e">O que é</a>
+        <a href="#o-que-e">O que mede</a>
         <a href="#como-funciona">Como funciona</a>
-        <a href="#resultados">O que vimos no campo</a>
-        <a href="#onde-vale">Onde se aplica</a>
-        <a href="#mapas">Os mapas</a>
+        <a href="#campo">Validação em campo</a>
+        <a href="#biomas">Nos biomas</a>
+        <a href="#camadas">Camadas</a>
         <a class="nav-pill" href="metodologia.html">Documentação Técnica →</a>
       </nav>
     </div>
@@ -33,36 +33,37 @@
   <!-- Hero -->
   <section class="hero" id="topo">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Monitoramento Anual 2000–2025 · Resolução de 30 metros · Código Aberto</div>
-      <h1>Quanto carbono está guardado nas pastagens brasileiras — na planta e no solo?</h1>
+      <div class="hero-eyebrow">Biomassa Vegetal Viva (v2) · 2000–2025 · Resolução de 30 metros · Código Aberto</div>
+      <h1>Quanto carbono está guardado na biomassa viva das pastagens brasileiras?</h1>
       <p class="hero-subtitle">
-        Usando imagens de satélite, dados de clima e mapas de solo, estimamos ano a ano quanto carbono
-        existe nas pastagens do Brasil no nível de detalhe de um talhão (<code>30 m × 30 m</code>),
-        separando o que está no <strong>capim vivo</strong> do que realmente se acumula ou se perde no <strong>solo</strong>.
+        Combinando mapas de pastagem do MapBiomas Coleção 11, produtividade por satélite (Global Pasture Watch)
+        e temperatura do ar (ERA5-Land), estimamos ano a ano no detalhe de <code>30 m × 30 m</code> o
+        <strong>estoque instantâneo de carbono na planta viva</strong> — separando a <strong>parte aérea em pé</strong>
+        (folhas e colmos sob pastejo) das <strong>raízes vivas</strong>.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="#resultados">Ver principais descobertas</a>
-        <a class="btn btn-outline-light" href="metodologia.html">Área Técnica: Equações, Fontes &amp; Benchmarks →</a>
+        <a class="btn btn-primary" href="#campo">Ver validação em campo</a>
+        <a class="btn btn-outline-light" href="metodologia.html">Área Técnica: Equações, Sensibilidade &amp; DOIs →</a>
         <a class="btn btn-outline-light" href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">Repositório no GitHub</a>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-value">+80% no solo</div>
-          <div class="kpi-label">A maior parte do carbono de uma pastagem está nos primeiros 30 cm do solo, não nas folhas</div>
+          <div class="kpi-value">7,97 Mg C/ha</div>
+          <div class="kpi-label">Mediana nacional de carbono vivo em 2025 (próxima à referência IPCC Tab. 6.4 = 7,6 Mg C/ha)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">2000 a 2025</div>
-          <div class="kpi-label">26 anos acompanhados anualmente no detalhe de 30 × 30 metros em todo o Brasil</div>
+          <div class="kpi-value">~78% em raízes</div>
+          <div class="kpi-label">Na planta viva, a maior fração do carbono está no sistema radicular, renovado conforme a temperatura</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">1.686 pontos</div>
-          <div class="kpi-label">Validado com expedições de campo do LAPIG + 29 estudos da Embrapa e universidades</div>
+          <div class="kpi-value">136 cortes reais</div>
+          <div class="kpi-label">Parte aérea validada na campanha LAPIG Goiás 2022 (média 1,44 vs. 1,58 Mg C/ha; viés −9%)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">74% a 82%</div>
-          <div class="kpi-label">Dos pastos com solo exposto em campo apresentaram perda de carbono no modelo</div>
+          <div class="kpi-value">30 m · 26 anos</div>
+          <div class="kpi-label">Série anual 2000–2025 em 7 bandas no Google Earth Engine (exportação compacta uint16 × 100)</div>
         </div>
       </div>
     </div>
@@ -70,225 +71,191 @@
 
   <main>
 
-    <!-- 1. O que é -->
+    <!-- 1. O que mede -->
     <section id="o-que-e">
-      <h2><span class="sec-num">1</span> Por que separar o capim vivo do carbono no solo?</h2>
+      <h2><span class="sec-num">1</span> O que é o estoque de carbono na planta viva (<code>v2</code>)?</h2>
       <p>
-        Quando se fala em carbono em pastagens, um erro muito comum é olhar apenas para o capim verde que aparece na superfície.
-        Na prática, uma pastagem tem <strong>dois compartimentos muito diferentes</strong> — e tratá-los separadamente é o que
-        permite medir com realismo se uma área está ganhando ou perdendo carbono:
+        Uma pastagem tropical cresce continuamente durante o ano, mas boa parte do que cresce é consumida pelo gado
+        ou se renova naturalmente. Por isso, o produto <strong><code>v2</code> (<code>export_pasture_carbon_stocks_v2.js</code>)</strong>
+        distingue claramente a <strong>produção anual de forragem</strong> (fluxo) do <strong>estoque médio mantido em pé</strong>
+        na planta viva (parte aérea + raízes):
       </p>
 
       <div class="card-grid">
         <div class="card card-accent-green">
-          <h3>🌱 A Planta Viva (Folhas e Raízes)</h3>
+          <h3>🌿 Parte Aérea em Pé (<code>c_stock_aboveground</code>)</h3>
           <p>
-            É o carbono que está temporariamente no capim durante o ano — nas folhas, colmos e raízes vivas.
+            Representa o carbono presente nas folhas, colmos e bainhas mantidos acima do solo ao longo do ano sob pastejo.
           </p>
           <ul>
-            <li><strong>Renova-se rápido:</strong> as folhas são pastejadas ou secam em poucos meses; as raízes finas se renovam em cerca de 1 ano.</li>
-            <li><strong>Funciona como um "retrato do ano":</strong> cresce em anos chuvosos e bem manejados e encolhe em anos secos, mas <strong>não se acumula</strong> somando um ano em cima do outro.</li>
+            <li><strong>Renovação rápida (~91 dias):</strong> sob pastejo contínuo em <em>Brachiaria</em>, a parte aérea se renova cerca de quatro vezes ao ano (<code>τ_ab = 0,25 ano</code>).</li>
+            <li><strong>Mediana nacional (2025):</strong> <code>1,70 Mg C/ha</code> (faixa de <code>1,01</code> a <code>2,66 Mg C/ha</code>).</li>
           </ul>
         </div>
 
         <div class="card card-accent-teal">
-          <h3>🌍 O Solo — Camada de 0 a 30 cm</h3>
+          <h3>🌱 Raízes Vivas (<code>c_stock_belowground</code>)</h3>
           <p>
-            É a verdadeira <strong>poupança de carbono</strong> da pastagem, onde ficam guardados de <strong>80% a 90%</strong> de todo o carbono do ecossistema.
+            Representa o carbono armazenado no sistema radicular vivo da gramínea, que responde por <strong>77% a 81%</strong> de toda a biomassa viva da pastagem.
           </p>
           <ul>
-            <li><strong>Muda devagar, mas acumula ao longo dos anos:</strong> parte das raízes mortas, da palhada e do esterco do gado se transforma em matéria orgânica estável no solo.</li>
-            <li><strong>Responde ao manejo:</strong> pastos bem cuidados mantêm ou aumentam esse estoque; pastos degradados com solo exposto vão perdendo carbono ano após ano.</li>
+            <li><strong>Sensível ao clima local:</strong> em regiões mais amenas (como a Mata Atlântica), as raízes duram mais (~1,25 ano) e acumulam mais estoque; em regiões mais quentes (Amazônia/Pantanal), renovam-se em ~1,0 ano.</li>
+            <li><strong>Mediana nacional (2025):</strong> <code>6,22 Mg C/ha</code> (faixa de <code>3,53</code> a <code>9,28 Mg C/ha</code>).</li>
           </ul>
         </div>
       </div>
 
-      <figure class="sci-fig">
-        <img src="assets/figures/fig1_diagnostico_v1_vs_v2_biomassa.png" alt="Calibração da biomassa aérea sob pastejo frente a 136 cortes em Goiás e partição entre planta viva e solo nos quatro biomas" />
-        <figcaption>
-          <strong>Onde está o carbono da pastagem — e como calibramos o capim vivo sob pastejo?</strong> À direita, os quatro grandes biomas pecuários tropicais do Brasil mostram que
-          o solo (barra marrom, 0–30 cm) guarda de <strong>85% a 86%</strong> de todo o carbono, enquanto folhas e raízes vivas representam o restante.
-          À esquerda, a comparação de diferentes formulações contra <strong>136 cortes reais de forragem feitos em Goiás (Mar–Abr/2022)</strong> mostrou que adotar
-          um tempo médio de renovação aérea sob pastejo de cerca de <strong>91 dias (<code>τ_ab = 0,25 ano</code>)</strong> é a opção mais fiel ao campo (média de 1,43 vs. 1,58 Mg C/ha)
-          e compatível com a renovação de perfilhos de <em>Brachiaria</em> pastejada — sem alterar o balanço de carbono do solo.
-        </figcaption>
-      </figure>
+      <div class="callout warn">
+        <span class="callout-title">Atenção importante: estoque instantâneo não se soma ano a ano</span>
+        A biomassa vegetal viva funciona como um <strong>"retrato médio daquele ano"</strong>: aumenta em anos mais chuvosos ou de maior vigor
+        e recua em anos secos, mas <strong>não deve ser somada</strong> entre anos consecutivos como se fosse acúmulo cumulativo de carbono.
+      </div>
     </section>
 
     <!-- 2. Como funciona -->
     <section id="como-funciona">
-      <h2><span class="sec-num">2</span> Como funciona na prática (em 4 passos)</h2>
+      <h2><span class="sec-num">2</span> Como o cálculo funciona no Google Earth Engine (em 4 passos)</h2>
       <p>
-        Todo o processamento roda em nuvem no Google Earth Engine a partir de bases públicas e gratuitas, seguindo métodos internacionais
-        do Painel Intergovernamental sobre Mudanças Climáticas (IPCC) e a base oficial do MapBiomas Coleção 11:
+        Todo o fluxo roda em nuvem a partir de bases públicas e gratuitas, seguindo o módulo oficial de Biomassa
+        do <strong>MapBiomas Pastagens (Coleção 11)</strong> e referências ecológicas globais e brasileiras:
       </p>
 
       <div class="pipeline">
         <div class="pipe-step">
-          <span class="pipe-tag">Passo 1 · Satélite</span>
-          <h4>Identificar onde há pastagem</h4>
-          <p>Usamos os mapas anuais do MapBiomas Coleção 11 (30 m) para saber exatamente quais áreas eram pastagem em cada ano entre 2000 e 2025.</p>
+          <span class="pipe-tag">Passo 1 · Máscara 30 m</span>
+          <h4>Localizar as pastagens</h4>
+          <p>Seleciona todos os pixels classificados como pastagem (classe <code>15</code>) no MapBiomas Coleção 11 em cada ano de 2000 a 2025.</p>
         </div>
         <div class="pipe-step">
-          <span class="pipe-tag">Passo 2 · Crescimento</span>
-          <h4>Medir quanto capim cresceu</h4>
-          <p>A partir da produtividade observada por satélite (Global Pasture Watch), estimamos quanto capim (folhas e raízes) foi produzido naquele ano, alinhado ao padrão oficial do MapBiomas.</p>
+          <span class="pipe-tag">Passo 2 · Produção Anual</span>
+          <h4>Calcular o crescimento aéreo</h4>
+          <p>Converte a produtividade anual do Global Pasture Watch (<code>uGPP</code>) em massa seca e carbono aéreo seguindo exatamente o ATBD Coleção 11 (<code>LUEmax = 0,50</code>; <code>BcF = 2,30</code>; 43% C).</p>
         </div>
         <div class="pipe-step">
-          <span class="pipe-tag">Passo 3 · Entrada no solo</span>
-          <h4>Quanto volta para a terra</h4>
-          <p>Estimamos a parcela de carbono que entra de fato no solo pelos primeiros 30 cm — vinda sobretudo das raízes (que se fixam muito melhor no solo), além da palhada não pastejada e do esterco.</p>
+          <span class="pipe-tag">Passo 3 · Partição &amp; Clima</span>
+          <h4>Estimar raízes e renovação</h4>
+          <p>Calcula a produção anual de raízes (45% da produção total) e o tempo médio de permanência radicular em função da temperatura do ar (ERA5-Land <code>0,1°</code>).</p>
         </div>
         <div class="pipe-step">
-          <span class="pipe-tag">Passo 4 · Balanço anual</span>
-          <h4>Ganho ou perda ao longo do tempo</h4>
-          <p>Combinando temperatura, chuva e textura do solo (solos arenosos perdem carbono mais fácil que solos argilosos), calculamos quanto o solo ganhou ou perdeu de 2000 até 2025.</p>
+          <span class="pipe-tag">Passo 4 · Estoque Vivo</span>
+          <h4>Consolidar o estoque anual</h4>
+          <p>Converte os fluxos em estoques médios em pé (parte aérea com ~91 dias + raízes com renovação climática) e exporta 7 bandas compactadas em 16 bits (<code>× 100</code>).</p>
         </div>
       </div>
 
       <div class="callout">
-        <span class="callout-title">Coerência com o MapBiomas Coleção 11 e Calibração sob Pastejo</span>
-        A produtividade do capim usada aqui segue diretamente o módulo oficial de Biomassa do MapBiomas Pastagens (Coleção 11),
-        evitando descontos duplicados (<code>CUE</code>) que derrubavam as estimativas tanto na planta quanto no solo. Para converter a produção anual em
-        estoque aéreo em pé, adotamos renovação média de ~91 dias (<code>τ_ab = 0,25 ano</code>), sustentada pela dinâmica de perfilhos sob pastejo e validada
-        contra 136 cortes reais em Goiás. Quem quiser ver as equações, testes de sensibilidade (<code>τ_ab</code>, <code>CUE</code> e partição <code>38%/62%</code>)
-        e todas as fontes encontra tudo nas
-        <a href="metodologia.html#cue"><strong>Seções 2 e 3 da Documentação Técnica</strong></a>.
+        <span class="callout-title">Coerência com o MapBiomas Coleção 11 (sem descontos duplicados)</span>
+        A fórmula oficial do ATBD Coleção 11 (<code>uGPP × 0,01 × 0,50 × 2,30</code>) já entrega valores compatíveis com a produção anual de forragem observada no campo brasileiro.
+        Aplicar multiplicadores adicionais de eficiência de uso de carbono (<code>CUE</code>) por cima derruba artificialmente a produtividade em até <strong>−82%</strong>.
+        Todas as provas matemáticas e testes de sensibilidade estão na <a href="metodologia.html#cue"><strong>Documentação Técnica</strong></a>.
       </div>
     </section>
 
-    <!-- 3. O que vimos no campo -->
-    <section id="resultados">
-      <h2><span class="sec-num">3</span> O que os testes em campo mostraram</h2>
+    <!-- 3. Validação em campo -->
+    <section id="campo">
+      <h2><span class="sec-num">3</span> O que a validação em campo mostrou</h2>
       <p>
-        Antes de considerar os mapas prontos, testamos os resultados contra <strong>milhares de observações reais de campo</strong>
-        (expedições do LAPIG/UFG, análises de laboratório, estudos da Embrapa e comparações com a Coleção 7 do MapBiomas).
-        Três resultados se destacam:
+        Testamos a abordagem <code>v2</code> diretamente contra <strong>136 cortes reais de biomassa forrageira</strong> coletados pelo LAPIG/UFG
+        em Goiás (março–abril de 2022) e contra a pastagem de referência em Goiânia (<code>2020–2025</code>):
       </p>
 
-      <h3>3.1. O mapa enxerga diferenças de manejo dentro da mesma fazenda</h3>
-      <p>
-        Em uma pastagem monitorada em Goiás (2000–2025), o modelo acompanhou a queda de vigor até 2020 e a recuperação depois de 2020.
-        Além disso, por ter resolução de <strong>30 metros</strong>, ele diferencia manchas ralas/falhadas (perdendo até 5 Mg C/ha) de áreas
-        densas dentro de um mesmo piquete — algo invisível em mapas antigos de 1 km.
-      </p>
       <figure class="sci-fig">
-        <img src="assets/figures/fig2_serie_temporal_goiania_contrafactual.png" alt="Série temporal em Goiânia e variação dentro de um piquete de 150 metros" />
+        <img src="assets/figures/fig1_biomassa_v2_sensibilidade_campo.png" alt="Sensibilidade da biomassa aérea frente a 136 cortes LAPIG e estoque vivo por bioma em 2025" />
         <figcaption>
-          <strong>Sensibilidade ao manejo ao longo do tempo e dentro do piquete.</strong>
-          À esquerda, a linha azul acompanha a trajetória real do carbono no solo (com queda e recuperação), enquanto a linha vermelha
-          simula o que aconteceria sob degradação severa contínua (−15% de carbono em 20 anos). À direita, a variação observada dentro
-          de um raio de apenas 150 metros.
+          <strong>Calibração sob pastejo e partição nos biomas brasileiros.</strong>
+          À esquerda, a comparação de diferentes opções contra 136 cortes reais em Goiás (Mar–Abr/2022) mostra que adotar renovação aérea de
+          <strong>~91 dias (<code>τ_ab = 0,25 ano</code>)</strong> é a formulação mais próxima do campo (média <code>1,44</code> vs. <code>1,58 Mg C/ha</code>;
+          menor erro global). À direita, em 2025, os estoques vivos totais por bioma variam de <code>5,80</code> (Pantanal) a <code>9,41 Mg C/ha</code> (Amazônia),
+          com mediana nacional de <code>7,97 Mg C/ha</code> próxima à referência do IPCC (<code>7,6 Mg C/ha</code>).
         </figcaption>
       </figure>
 
-      <h3>3.2. Solo exposto perde carbono; pasto com invasoras se comporta diferente</h3>
-      <p>
-        Cruzando os mapas com <strong>1.686 pontos visitados em campo pelo LAPIG</strong> (Goiás, Mato Grosso, Amazônia e campanha nacional),
-        os resultados separaram claramente dois tipos de degradação que muitas vezes são confundidos:
-      </p>
-      <ul>
-        <li><strong>Degradação biológica (solo exposto):</strong> quando o capim desaparece e o solo fica descoberto, tanto o laboratório quanto o modelo mostram forte perda de carbono (<strong>74% dos pontos no Cerrado, 73% na Amazônia e 82% na campanha nacional</strong> perdendo carbono).</li>
-        <li><strong>Degradação agrícola (pasto sujo / plantas invasoras):</strong> a quantidade de capim útil para o gado cai bastante, mas como ainda existe vegetação verde cobrindo o chão, a matéria orgânica do solo cai muito menos — e o modelo capturou isso automaticamente, sem receber nenhum dado de campo como entrada.</li>
-      </ul>
       <figure class="sci-fig">
-        <img src="assets/figures/fig5_validacao_massa_lapig_2022_1686pts.png" alt="Validação em 115 análises de laboratório e 943 pontos de degradação no Cerrado e Amazônia" />
+        <img src="assets/figures/fig3_atbd_cue_e_vigor_campo_go2022.png" alt="Produtividade ATBD vs empilhamento CUE e resposta da biomassa v2 às classes de vigor em campo" />
         <figcaption>
-          <strong>Teste em larga escala nas campanhas oficiais do LAPIG.</strong>
-          À esquerda, 115 análises reais de laboratório em Goiás mostram que o modelo acompanha melhor o teor real de carbono orgânico
-          do que mapas estáticos de solo. À direita, em 943 pontos classificados no Cerrado e na Amazônia, quanto pior a exposição do solo,
-          maior a perda estimada de carbono — acompanhando a queda da matéria orgânica medida em laboratório (linha roxa).
+          <strong>Consistência produtiva e sensibilidade ao vigor no campo (30 m).</strong>
+          À esquerda, na pastagem controle de Goiânia (2020–2025), a formulação oficial do ATBD acompanha a faixa agronômica esperada (<code>11–15 t MS/ha/ano</code>),
+          enquanto empilhar <code>CUE</code> derruba a estimativa em −82%. À direita, nos 132 cortes confirmados como pastagem em Goiás, o modelo <code>v2</code> acompanha
+          a queda progressiva de biomassa das pastagens excelentes até as severamente degradadas com solo exposto (<code>1,56 → 1,26 Mg C/ha</code>).
         </figcaption>
       </figure>
 
-      <h3>3.3. Convergência com estudos da Embrapa e com o MapBiomas Coleção 7</h3>
-      <p>
-        Comparando com <strong>29 áreas estudadas pela Embrapa e pelo LAPIG</strong> (da Amazônia ao Pantanal arenoso), os estoques
-        simulados acompanharam de perto as medições de campo (correlação de <strong>0,74</strong>) e reproduziram a proporção real entre
-        carbono "rápido" e carbono "estável" medida em laboratório. Também convergiram com os resultados anteriores do MapBiomas Coleção 7
-        (que usava outro modelo, em 1 km), concordando em cerca de <strong>+25%</strong> de diferença entre pasto vigoroso e degradado.
-      </p>
       <figure class="sci-fig">
-        <img src="assets/figures/fig4_validacao_campo_lapig_embrapa_0_30cm.png" alt="Comparação com 18 perfis primários de solo 0-30 cm da rede LAPIG e Embrapa" />
+        <img src="assets/figures/fig2_goiania_controle_v2_e_tau_root.png" alt="Série 2020-2025 na pastagem controle de Goiânia e curva climática de renovação radicular" />
         <figcaption>
-          <strong>Validação contra perfis de solo medidos em campo (0–30 cm).</strong>
-          À esquerda, cada ponto representa uma fazenda ou estação experimental medida pela Embrapa ou pelo LAPIG (quanto mais perto da linha
-          tracejada, mais próximo o modelo ficou da medição real). À direita, a divisão entre carbono lábil, intermediário e estável bate
-          com análises físicas feitas em laboratório no Cerrado.
+          <strong>Oscilação interanual e efeito da temperatura nas raízes.</strong>
+          À esquerda, a pastagem controle em Goiânia oscila entre <code>5,80</code> e <code>7,56 Mg C/ha</code> conforme o vigor produtivo anual.
+          À direita, a curva de Gill &amp; Jackson (2000) acoplada ao ERA5-Land mostra como biomas mais amenos (Mata Atlântica) mantêm raízes por mais tempo
+          do que regiões mais quentes (Amazônia e Pantanal).
         </figcaption>
       </figure>
     </section>
 
     <!-- 4. Onde se aplica -->
-    <section id="onde-vale">
-      <h2><span class="sec-num">4</span> Onde os mapas são mais confiáveis (e onde ainda há limites)</h2>
-      <p>
-        Transparência científica também significa dizer claramente <strong>onde o método funciona bem e onde ele não deve ser usado sem ajustes</strong>:
-      </p>
-
+    <section id="biomas">
+      <h2><span class="sec-num">4</span> Onde a calibração se aplica (e onde requer cuidado)</h2>
       <div class="card-grid">
         <div class="card card-accent-green">
-          <h3><span class="pill pill-green">Domínio validado</span> Onde usar com confiança</h3>
+          <h3><span class="pill pill-green">Domínio validado</span> Pastagens tropicais C4</h3>
           <ul>
-            <li><strong>Amazônia</strong></li>
-            <li><strong>Cerrado</strong></li>
-            <li><strong>Mata Atlântica</strong></li>
-            <li><strong>Pantanal (pastagens cultivadas em áreas não alagáveis)</strong></li>
+            <li><strong>Amazônia</strong> — mediana 2025: <code>9,41 Mg C/ha</code></li>
+            <li><strong>Mata Atlântica</strong> — mediana 2025: <code>8,72 Mg C/ha</code></li>
+            <li><strong>Cerrado</strong> — mediana 2025: <code>7,16 Mg C/ha</code></li>
+            <li><strong>Pantanal (classe 15, áreas não alagáveis)</strong> — mediana 2025: <code>5,80 Mg C/ha</code></li>
           </ul>
           <p>
-            São os biomas dominados por gramíneas tropicais plantadas (como <em>Brachiaria</em> e <em>Panicum</em>), onde o modelo foi calibrado e validado com dados de campo.
+            Biomas dominados por gramíneas tropicais cultivadas (como <em>Urochloa/Brachiaria</em> e <em>Megathyrsus</em>), onde os parâmetros foram calibrados e conferidos.
           </p>
         </div>
 
         <div class="card card-accent-amber">
-          <h3><span class="pill pill-red">Fora da calibração atual</span> Onde requer cuidado</h3>
+          <h3><span class="pill pill-red">Fora da calibração principal</span> Zonas de cautela</h3>
           <ul>
-            <li><strong>Caatinga:</strong> o clima semiárido e a mistura de vegetação nativa fazem o modelo superestimar o carbono potencial do solo.</li>
-            <li><strong>Pampa:</strong> os campos nativos do Sul misturam espécies de clima frio e quente, exigindo parâmetros próprios.</li>
-            <li><strong>Áreas alagáveis do Pantanal:</strong> solos encharcados acumulam matéria orgânica por processos diferentes (sem oxigênio) dos pastos de terra firme.</li>
+            <li><strong>Caatinga:</strong> pastagens semiáridas e vegetação mista xerófita têm dinâmica de produtividade e renovação distinta de gramíneas tropicais úmidas.</li>
+            <li><strong>Pampa:</strong> campos subtropicais mistos (espécies C3/C4) e temperaturas mais baixas elevam a residência radicular e requerem parametrização própria.</li>
+            <li><strong>Áreas alagáveis do Pantanal:</strong> pastagens nativas sujeitas a pulso de inundação estão fora do escopo desta calibração.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 5. Guia rápido dos mapas -->
-    <section id="mapas">
-      <h2><span class="sec-num">5</span> O que existe em cada conjunto de mapas</h2>
+    <!-- 5. Camadas -->
+    <section id="camadas">
+      <h2><span class="sec-num">5</span> As 7 camadas do produto <code>v2</code></h2>
       <p>
-        Os dados são gerados em dois conjuntos complementares (ambos anuais, de 2000 a 2025, com pixels de 30 metros):
+        Cada imagem anual exportada pelo script <code>gee/export_pasture_carbon_stocks_v2.js</code> contém 7 bandas em resolução de <code>30 m</code>
+        (multiplicar por <code>0,01</code> para recuperar as unidades físicas):
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Conjunto</th>
-              <th>Principais informações disponíveis</th>
-              <th>Para que serve</th>
+              <th>Banda</th>
+              <th class="ctr">Unidade</th>
+              <th class="num">Mediana BR 2025 (p2–p98)</th>
+              <th>O que representa</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Carbono na Planta Viva</strong><br/><span class="pill pill-green">Biomassa v2</span></td>
-              <td>Carbono total vivo, carbono nas folhas/colmos, carbono nas raízes, produção anual de forragem (massa seca) e tempo médio de renovação das raízes.</td>
-              <td>Avaliar a produtividade forrageira e o estoque instantâneo de biomassa viva em cada ano.</td>
-            </tr>
-            <tr>
-              <td><strong>Carbono no Solo (0–30 cm)</strong><br/><span class="pill pill-blue">Solo Dinâmico v3</span></td>
-              <td>Estoque anual de carbono no solo, ganho ou perda acumulada desde 2000 (geral e exclusiva sob pastagem), entrada anual de carbono e divisão entre carbono rápido, intermediário e estável.</td>
-              <td>Monitorar degradação, recuperação de pastagens, planos de agricultura de baixo carbono (ABC+) e balanços de estoque de longo prazo.</td>
-            </tr>
+            <tr class="highlight-row"><td><code>c_stock_total</code></td><td class="ctr">Mg C/ha</td><td class="num">7,97 (4,53–11,84)</td><td>Carbono total instantâneo na planta viva (parte aérea + raízes).</td></tr>
+            <tr><td><code>c_stock_aboveground</code></td><td class="ctr">Mg C/ha</td><td class="num">1,70 (1,01–2,66)</td><td>Carbono na biomassa aérea em pé sob pastejo (~91 dias).</td></tr>
+            <tr><td><code>c_stock_belowground</code></td><td class="ctr">Mg C/ha</td><td class="num">6,22 (3,53–9,28)</td><td>Carbono nas raízes vivas (produção radicular × permanência térmica).</td></tr>
+            <tr><td><code>anpp_dm</code></td><td class="ctr">t MS/ha/ano</td><td class="num">15,81 (9,45–24,69)</td><td>Produção anual de forragem aérea em matéria seca (ATBD Col. 11).</td></tr>
+            <tr><td><code>anpp_c</code></td><td class="ctr">Mg C/ha/ano</td><td class="num">6,78 (4,03–10,66)</td><td>Carbono fixado anualmente na parte aérea (43% da massa seca).</td></tr>
+            <tr><td><code>bnpp_c</code></td><td class="ctr">Mg C/ha/ano</td><td class="num">5,53 (3,34–8,72)</td><td>Carbono alocado anualmente para crescimento de raízes (45% da NPP).</td></tr>
+            <tr><td><code>tau_root</code></td><td class="ctr">anos</td><td class="num">1,08 (0,96–1,42)</td><td>Tempo médio de permanência das raízes em função da temperatura local.</td></tr>
           </tbody>
         </table>
       </div>
 
       <!-- CTA para Área Técnica -->
       <div class="cta-panel">
-        <h3>Quer mergulhar nas equações, tabelas do IPCC, fontes primárias e código?</h3>
+        <h3>Quer consultar as equações completas, a análise de sensibilidade e todas as fontes?</h3>
         <p>
-          Preparamos uma página técnica dedicada para pesquisadores, revisores e equipes de geoprocessamento com todas as equações,
-          a justificativa completa sobre <code>LUEmax</code>, <code>BcF</code> e <code>CUE</code> alinhada ao ATBD Coleção 11, a tabela de
-          rastreabilidade de cada parâmetro (Tabela, Página e DOI), a lista auditável dos 29 sítios de campo e os scripts prontos no Google Earth Engine.
+          Na página técnica detalhamos todas as equações do modelo <code>v2</code>, o comparativo completo de sensibilidade
+          (<code>τ_ab = 0,25</code> vs. <code>0,30</code> vs. <code>0,35</code> vs. <code>CUE = 0,47</code> vs. partição <code>38%/62%</code>),
+          a rastreabilidade de cada parâmetro (Tabela, Página e DOI) e as correções de engenharia no Google Earth Engine.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="metodologia.html">Abrir Documentação Técnica Completa →</a>
@@ -301,7 +268,7 @@
 
   <footer>
     <div class="footer-inner">
-      <div><strong>LAPIG / UFG — MapBiomas Pastagens (Coleção 11)</strong> · Carbono nas Pastagens Brasileiras (30 m, 2000–2025)</div>
+      <div><strong>LAPIG / UFG — MapBiomas Pastagens (Coleção 11)</strong> · Carbono na Biomassa Viva de Pastagens (v2 · 30 m · 2000–2025)</div>
       <div><a href="metodologia.html">Documentação Técnica</a> · <a href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">GitHub</a> · <a href="#topo">Topo ↑</a></div>
     </div>
   </footer>

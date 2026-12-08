@@ -11,11 +11,24 @@ skills/
 SKILL.md
 
 # Local slide deck / internal presentation drafts & duplicate local figure cache
-# (canonical figures are tracked once in docs/assets/figuras/)
 build_pptx_presentation.py
 *.pptx
 APRESENTACAO_CARBONO_PASTAGENS_MAPBIOMAS_C11.md
 /figuras/
+
+# Local-only SOC (v3) & legacy v1 development files (kept locally on disk, excluded from public v2 repo)
+gee/export_pasture_soc_series.js
+gee/legacy/
+validation/simulate_soc_series.py
+validation/validate_field_benchmark.py
+validation/validate_lapig_campaigns.py
+validation/generate_figures.py
+data/benchmarks/field_benchmark_lapig_embrapa.csv
+data/benchmarks/lapig_field_2022_gee_validation.csv
+data/raw_field_campaigns/brasil_pontos_campo_mato_grosso_2022.zip
+data/raw_field_campaigns/brasil_pontos_campo_parada.zip
+data/raw_field_campaigns/brasil_pontos_campo_portal_amazonia_2022.zip
+data/raw_field_campaigns/brasil_pontos_campo_sem_parada.zip
 
 # Legacy local unzipped shapefile extracts (tracked .zip archives live in data/raw_field_campaigns/)
 Pontos_Campo_Lapig/
