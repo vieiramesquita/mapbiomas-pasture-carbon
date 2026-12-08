@@ -4,9 +4,11 @@ Standalone GEE validation and national/biome summary for:
 
 Validates 30-m living aboveground biomass C (TAU_AB = 0.25 yr) and residence-time
 sensitivity variants (TAU_AB = 0.30, 0.35 yr) directly against the 136 forage cuts
-(`mskgha`) in the official LAPIG Goiás 2022 field campaign
-(`data/raw_field_campaigns/brasil_pontos_campo_goias_2022.zip`), and computes
-2025 biome-level and Brazil-wide v2 living biomass statistics (class 15).
+(`mskgha`) from the Goiás 2022 field campaign
+(`data/raw_field_campaigns/brasil_pontos_campo_goias_2022.zip`; Teles, N.,
+Mesquita, V., Baumann, L., da Silva, W. L., Andrade, A., & Ferreira, L., 2025,
+Land Degradation & Development, 36, 6539-6548, https://doi.org/10.1002/ldr.70089),
+and computes 2025 biome-level and Brazil-wide v2 living biomass statistics (class 15).
 """
 
 import os
