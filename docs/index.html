@@ -146,10 +146,10 @@
       </div>
 
       <div class="callout">
-        <span class="callout-title">Coerência com o MapBiomas Coleção 11 (sem descontos duplicados)</span>
-        A fórmula oficial do ATBD Coleção 11 (<code>uGPP × 0,01 × 0,50 × 2,30</code>) já entrega valores compatíveis com a produção anual de forragem observada no campo brasileiro.
-        Aplicar multiplicadores adicionais de <strong>eficiência de uso do carbono (<code>CUE</code>)</strong> por cima derruba artificialmente a produtividade em até <strong>−82%</strong>.
-        Todas as provas matemáticas e testes de sensibilidade estão na <a href="metodologia.html#cue"><strong>Documentação Técnica</strong></a>.
+        <span class="callout-title">Coerência direta com o MapBiomas Coleção 11</span>
+        A fórmula oficial do ATBD Coleção 11 (<code>uGPP × 0,01 × 0,50 × 2,30</code>) já entrega valores compatíveis com a produção anual de forragem observada no campo brasileiro
+        (<code>11–15 toneladas de matéria seca por hectare/ano</code> na pastagem controle de Goiânia).
+        Todas as equações, séries de controle e testes de sensibilidade de permanência aérea estão na <a href="metodologia.html#atbd"><strong>Documentação Técnica</strong></a>.
       </div>
     </section>
 
@@ -185,11 +185,11 @@
       </figure>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig3_atbd_cue_e_vigor_campo_go2022.png" alt="Produtividade ATBD vs empilhamento CUE e resposta da biomassa v2 às classes de vigor em campo" />
+        <img src="assets/figures/fig3_vigor_campo_e_produtividade_go2022.png" alt="Produtividade oficial do ATBD em Goiânia e resposta da biomassa v2 às classes de vigor em campo" />
         <figcaption>
           <strong>Consistência produtiva e sensibilidade ao vigor no campo (30 m).</strong>
-          À esquerda, na pastagem controle de Goiânia (2020–2025), a formulação oficial do ATBD acompanha a faixa agronômica esperada (<code>11–15 toneladas de matéria seca por hectare/ano</code>),
-          enquanto empilhar <code>CUE</code> (eficiência de uso do carbono) derruba a estimativa em −82%. À direita, nos 132 cortes confirmados como pastagem (classe 15) em Goiás,
+          À esquerda, na pastagem controle de Goiânia (2020–2025), a formulação oficial do ATBD acompanha a faixa agronômica esperada (<code>11–15 toneladas de matéria seca por hectare/ano</code>)
+          junto aos fluxos anuais de carbono aéreo e radicular. À direita, nos 132 cortes confirmados como pastagem (classe 15) em Goiás,
           o modelo <code>v2</code> acompanha a queda progressiva de biomassa das pastagens excelentes até as severamente degradadas com solo exposto (<code>1,56 → 1,26 Mg C/ha</code>).
         </figcaption>
       </figure>
@@ -286,7 +286,6 @@
             <tr><td><strong><code>GEE</code></strong></td><td><strong>Google Earth Engine</strong> — plataforma em nuvem onde os mapas de 30 m são processados para todo o Brasil.</td></tr>
             <tr><td><strong><code>GPW</code> e <code>uGPP</code></strong></td><td><strong>Global Pasture Watch</strong> e sua camada de <strong>Produtividade Primária Bruta não calibrada</strong> (<em>uncalibrated GPP</em>), estimada por satélite a cada 30 m.</td></tr>
             <tr><td><strong><code>LUEmax</code> e <code>BcF</code></strong></td><td><strong>Eficiência Máxima de Uso da Luz</strong> (<code>0,50</code>) e <strong>Fator de Conversão em Biomassa</strong> (<code>2,30</code>) definidos no ATBD Col. 11 para transformar <code>uGPP</code> em massa seca de forragem.</td></tr>
-            <tr><td><strong><code>CUE</code></strong></td><td><strong>Eficiência de Uso do Carbono</strong> (<em>Carbon Use Efficiency</em>) — fração da fotossíntese bruta que permanece na planta após a respiração.</td></tr>
             <tr><td><strong><code>ANPP</code> e <code>BNPP</code></strong></td><td><strong>Produtividade Primária Líquida Aérea</strong> (<em>Aboveground</em> — folhas e colmos) e <strong>Subterrânea</strong> (<em>Belowground</em> — raízes) produzidas em um ano.</td></tr>
             <tr><td><strong><code>C_ab</code>, <code>C_bg</code> e <code>C_total</code></strong></td><td>Estoques médios de carbono mantidos em pé na <strong>parte aérea</strong> (<code>aboveground</code>), nas <strong>raízes vivas</strong> (<code>belowground</code>) e na <strong>soma das duas</strong> (<code>total</code>).</td></tr>
             <tr><td><strong><code>τ_ab</code> e <code>τ_root</code></strong></td><td><strong>Tempo médio de residência</strong> (em anos) da biomassa aérea sob pastejo (<code>0,25 ano ≈ 91 dias</code>) e das raízes vivas (calculado pelo clima local).</td></tr>
@@ -304,7 +303,7 @@
         <h3>Quer consultar as equações completas, a análise de sensibilidade e todas as fontes?</h3>
         <p>
           Na página técnica detalhamos todas as equações do modelo <code>v2</code>, o comparativo completo de sensibilidade
-          (<code>τ_ab = 0,25</code> vs. <code>0,30</code> vs. <code>0,35</code> vs. <code>CUE = 0,47</code> vs. partição <code>38%/62%</code>),
+          (<code>τ_ab = 0,25</code> vs. <code>0,30</code> vs. <code>0,35</code> e partição <code>38%/62%</code>),
           a rastreabilidade de cada parâmetro (Tabela, Página e identificador DOI), o glossário técnico integral e as boas práticas no Google Earth Engine.
         </p>
         <div class="cta-row">

@@ -2,8 +2,8 @@
 Standalone GEE validation and national/biome summary for:
   gee/export_pasture_carbon_stocks_v2.js (Pasture Living Plant Carbon Stock - v2)
 
-Validates 30-m living aboveground biomass C (TAU_AB = 0.25 yr) and sensitivity
-variants (TAU_AB = 0.30, 0.35 yr; CUE = 0.47) directly against the 136 forage cuts
+Validates 30-m living aboveground biomass C (TAU_AB = 0.25 yr) and residence-time
+sensitivity variants (TAU_AB = 0.30, 0.35 yr) directly against the 136 forage cuts
 (`mskgha`) in the official LAPIG Goiás 2022 field campaign
 (`data/raw_field_campaigns/brasil_pontos_campo_goias_2022.zip`), and computes
 2025 biome-level and Brazil-wide v2 living biomass statistics (class 15).
@@ -256,7 +256,6 @@ def main() -> None:
         ("v2 Oficial (tau_ab=0.25)", anpp_c * 0.25),
         ("v2 Teste   (tau_ab=0.30)", anpp_c * 0.30),
         ("v2 Dossel  (tau_ab=0.35)", anpp_c * 0.35),
-        ("Teste CUE  (0.35 * 0.47)", anpp_c * 0.35 * 0.47),
     ]
     for name, p in variants:
         bias = np.mean(p - o)

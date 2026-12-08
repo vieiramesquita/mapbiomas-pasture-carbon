@@ -66,12 +66,12 @@ def make_fig1():
     anpp_c = df_go["v2_anpp_c22"].values
 
     v2_25 = anpp_c * 0.25          # Oficial v2 sob pastejo (~91 dias)
+    v2_30 = anpp_c * 0.30          # Teste intermediário (~110 dias)
     v2_35 = anpp_c * 0.35          # Referência dossel completo (~128 dias)
-    v2_cue = v2_35 * 0.47          # Simulação empilhando CUE=0.47
 
     positions = [1, 2, 3, 4]
-    series = [v2_cue, v2_25, v2_35, obs_c]
-    colors = [PAL["red"], PAL["teal"], PAL["amber"], PAL["green_dark"]]
+    series = [v2_25, v2_30, v2_35, obs_c]
+    colors = [PAL["teal"], PAL["blue"], PAL["amber"], PAL["green_dark"]]
 
     bp = ax1.boxplot(
         series,
@@ -94,9 +94,9 @@ def make_fig1():
     med_obs = float(np.median(obs_c))
     ax1.axhline(med_obs, color=PAL["green_dark"], linestyle=":", lw=1.4, alpha=0.80, zorder=2)
     ax1.annotate(f"Mediana campo ({med_obs:.2f})".replace(".", ","),
-                 xy=(0.64, med_obs), xytext=(0.50, 1.85),
+                 xy=(0.56, med_obs), xytext=(0.48, 0.56),
                  arrowprops=dict(arrowstyle="->", color=PAL["green_dark"], lw=1.1),
-                 fontsize=8.2, fontweight="bold", color=PAL["green_dark"], va="bottom")
+                 fontsize=8.0, fontweight="bold", color=PAL["green_dark"], va="top")
 
     means = [float(np.mean(s)) for s in series]
     meds = [float(np.median(s)) for s in series]
@@ -106,7 +106,7 @@ def make_fig1():
 
     ax1.scatter(positions, means, color=colors, marker="D", edgecolor="white", s=70, zorder=5, linewidth=1.2)
 
-    box_y = [2.45, 2.95, 3.65, 4.82]
+    box_y = [2.62, 3.22, 3.85, 4.82]
     notes = [
         f"média {means[0]:.2f} | med {meds[0]:.2f}\nViés {biases[0]:+.2f} ({bias_pcts[0]:+.0f}%) | RMSE {rmses[0]:.2f}",
         f"média {means[1]:.2f} | med {meds[1]:.2f}\nViés {biases[1]:+.2f} ({bias_pcts[1]:+.0f}%) | RMSE {rmses[1]:.2f}",
@@ -115,11 +115,11 @@ def make_fig1():
     ]
     for pos, y_txt, txt, c in zip(positions, box_y, notes, colors):
         txt_pt = txt.replace(".", ",").replace("-", "−")
-        ec = c if pos == 2 else "#CBD5E1"
-        fc = "#E0F2F1" if pos == 2 else "white"
-        lw = 1.5 if pos == 2 else 0.9
+        ec = c if pos == 1 else "#CBD5E1"
+        fc = "#E0F2F1" if pos == 1 else "white"
+        lw = 1.5 if pos == 1 else 0.9
         ax1.text(pos, y_txt, txt_pt, ha="center", va="bottom", fontsize=7.9,
-                 fontweight="bold" if pos in (2, 4) else "normal", color="#0F172A",
+                 fontweight="bold" if pos in (1, 4) else "normal", color="#0F172A",
                  bbox=dict(boxstyle="round,pad=0.25", fc=fc, ec=ec, lw=lw, alpha=0.95), zorder=6)
 
     ax1.text(0.50, 0.08, "*3 cortes >4,5 Mg C/ha exibidos em 4,7 (incluídos nas estatísticas)",
@@ -127,8 +127,8 @@ def make_fig1():
 
     ax1.set_xticks(positions)
     ax1.set_xticklabels([
-        "Teste CUE = 0,47\n(τ_ab=0,35 × 0,47)\nSubestima campo",
         "v2 Oficial (Pastejado)\nτ_ab = 0,25 ano (~91 d)\nMenor erro global",
+        "v2 Intermediário\nτ_ab = 0,30 ano (~110 d)\nSuperestima mediana",
         "v2 Dossel Completo\nτ_ab = 0,35 ano (~128 d)\nSuperestima pastejo",
         "Campo LAPIG GO 2022\nCortes mskgha × 0,43\n(Mar–Abr, fim chuvas)",
     ], fontsize=8.3)
@@ -252,36 +252,43 @@ def make_fig2():
 
 
 # =============================================================================
-# FIG 3: ATBD Col. 11 vs. CUE Stacking + Field Condition Gradient (n=132 cl.15)
+# FIG 3: ATBD Col. 11 Productivity (Goiânia) + Field Condition Gradient (n=132 cl.15)
 # =============================================================================
 def make_fig3():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.4), gridspec_kw={"width_ratios": [1.05, 1.15]})
 
-    # Panel A: Why CUE + (1-f_root) cannot be stacked on top of ATBD Col. 11 LUEmax=0.50
+    # Panel A: Official ATBD Col. 11 ANPP_DM in Goiânia (2020-2025) vs. agronomic reference band
     years = np.array([2020, 2021, 2022, 2023, 2024, 2025])
     anpp_v2 = np.array([11.35, 11.05, 13.88, 14.81, 12.90, 12.67])
-    anpp_cue_froot = anpp_v2 * 0.47 * 0.38  # Stacking CUE=0.47 and (1-f_root)=0.38 -> -82%
-    anpp_gpw086 = anpp_v2 * (0.86 / 0.50) * 0.47 * 0.38
+    anpp_c = anpp_v2 * 0.43
+    bnpp_c = anpp_c * (0.45 / 0.55)
 
-    ax1.axhspan(14.0, 16.0, color=PAL["green_light"], alpha=0.22, label="Referência agronômica Goiânia (14–16 t MS/ha/ano)")
-    ax1.plot(years, anpp_v2, marker="o", color=PAL["green_dark"], lw=2.6, markersize=7,
-             label="v2 Oficial ATBD Col. 11 (uGPP × 0,50 × 2,30)")
-    ax1.plot(years, anpp_gpw086, marker="^", linestyle="--", color=PAL["amber"], lw=2.0, markersize=6.5,
-             label="LUEmax=0,86 + CUE (0,47) + (1−f_root)")
-    ax1.plot(years, anpp_cue_froot, marker="s", linestyle="-.", color=PAL["red"], lw=2.0, markersize=6,
-             label="Empilhamento CUE + (1−f_root) sobre 0,50 (−82%)")
+    ax1.axhspan(14.0, 16.0, color=PAL["green_light"], alpha=0.22,
+                label="Referência agronômica Goiânia (14–16 t MS/ha/ano)")
+    ax1.bar(years, anpp_v2, width=0.52, color=PAL["teal"], alpha=0.82, edgecolor="white",
+            label="ANPP_DM Oficial ATBD Col. 11 (uGPP × 0,50 × 2,30)")
+    for y, v in zip(years, anpp_v2):
+        ax1.text(y, v + 0.30, f"{v:.2f}".replace(".", ","), ha="center", va="bottom",
+                 fontsize=8.6, fontweight="bold", color="#0F172A")
 
-    ax1.annotate("−82% vs. ATBD\n(1,97–2,65 t MS/ha/ano)", xy=(2022.5, 2.45), xytext=(2021.3, 5.6),
-                 arrowprops=dict(arrowstyle="->", color=PAL["red"], lw=1.2),
-                 fontsize=8.3, fontweight="bold", color=PAL["red"],
-                 bbox=dict(boxstyle="round,pad=0.25", fc="#FEF2F2", ec=PAL["red"]))
+    ax1_r = ax1.twinx()
+    ax1_r.plot(years, anpp_c, marker="o", color=PAL["green_dark"], lw=2.2, markersize=6,
+               label="ANPP_C (Mg C/ha/ano)")
+    ax1_r.plot(years, bnpp_c, marker="s", linestyle="--", color=PAL["amber"], lw=2.0, markersize=5.8,
+               label="BNPP_C — Raízes (Mg C/ha/ano)")
+    ax1_r.set_ylabel("Fluxo Anual de Carbono (Mg C ha⁻¹ ano⁻¹)", color=PAL["green_dark"], fontweight="bold")
+    ax1_r.set_ylim(0, 10.5)
+    ax1_r.spines["top"].set_visible(False)
+    ax1_r.grid(False)
 
     ax1.set_xticks(years)
     ax1.set_xlabel("Ano")
-    ax1.set_ylabel("ANPP_DM Estimada (t MS ha⁻¹ ano⁻¹)")
-    ax1.set_ylim(0, 21.0)
-    ax1.set_title("A) Produtividade Aérea: ATBD Col. 11 vs. Empilhamento CUE")
-    ax1.legend(loc="upper left", fontsize=7.7, facecolor="white", framealpha=0.95)
+    ax1.set_ylabel("Produtividade Aérea ANPP_DM (t MS ha⁻¹ ano⁻¹)")
+    ax1.set_ylim(0, 21.5)
+    ax1.set_title("A) Produtividade ATBD Col. 11 e Fluxos de C (Goiânia-GO)")
+    l1, lb1 = ax1.get_legend_handles_labels()
+    l2, lb2 = ax1_r.get_legend_handles_labels()
+    ax1.legend(l1 + l2, lb1 + lb2, loc="upper left", fontsize=7.5, facecolor="white", framealpha=0.95)
 
     # Panel B: Field pasture vigor gradient across 132 class-15 GO 2022 cuts
     c15 = df_go[df_go["lulc22"] == 15].copy()
@@ -321,10 +328,10 @@ def make_fig3():
     ax2.set_title("B) Resposta ao Vigor em Campo (n = 132 Cortes Cl. 15, GO 2022)")
     ax2.legend(loc="upper right", fontsize=8.1, facecolor="white")
 
-    fig.suptitle("Consistência com o ATBD MapBiomas Col. 11 e Sensibilidade ao Vigor das Pastagens (30 m)",
+    fig.suptitle("Produtividade Oficial do ATBD MapBiomas Col. 11 e Sensibilidade ao Vigor em Campo (30 m)",
                  fontsize=13.0, fontweight="bold", y=1.01, color="#0F172A")
     plt.tight_layout()
-    plt.savefig(os.path.join(OUT_DIR, "fig3_atbd_cue_e_vigor_campo_go2022.png"))
+    plt.savefig(os.path.join(OUT_DIR, "fig3_vigor_campo_e_produtividade_go2022.png"))
     plt.close()
 
 
