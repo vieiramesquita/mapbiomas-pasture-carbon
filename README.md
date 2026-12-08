@@ -13,7 +13,7 @@ Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de
 - **Alinhamento integral ao Documento de Base Teórica do Algoritmo (ATBD) do MapBiomas Coleção 11:** adota diretamente a equação oficial de **Produtividade Primária Líquida Aérea em Matéria Seca (`ANPP_DM`)** — `ANPP_DM = uGPP × 0,01 × 0,50 × 2,30` — a partir da **Produtividade Primária Bruta não calibrada (`uGPP`)** do ***Global Pasture Watch* (GPW)**, coerente com a produtividade observada em pastagens tropicais brasileiras.
 - **Calibrado para pastagens sob pastejo e clima local:** combina tempo médio de residência da parte aérea em pé de `~91 dias` (`τ_ab = 0,25 ano`, validado contra **136 cortes reais de forragem em Goiás em 2022** — [Teles et al., 2025](https://doi.org/10.1002/ldr.70089): média `1,44` vs. `1,58 Mg C/ha`, viés `−8,7%`) com renovação radicular dependente da **Temperatura Média Anual do ar (`MAT`)** derivada da reanálise climática **ERA5-Land** (`0,1°`, do **Centro Europeu de Previsões Meteorológicas de Médio Prazo (ECMWF)**; modelo de Gill & Jackson, 2000).
 - **Mediana nacional convergente com o Painel Intergovernamental sobre Mudanças Climáticas (IPCC):** `7,97 Mg C/ha` em 2025 (faixa do 2º ao 98º percentil: `4,53–11,84 Mg C/ha`), próxima à referência da Tabela 6.4 do IPCC para pastagens tropicais úmidas (`7,6 Mg C/ha`).
-- **Transparência de domínio:** calibrado para pastagens cultivadas de gramíneas tropicais de metabolismo **C4** (como *Brachiaria/Urochloa* e *Panicum/Megathyrsus*) na **Amazônia, Cerrado, Mata Atlântica e Pantanal não alagável** (classe `15` — Pastagem); **Caatinga** (semiárido) e **Pampa** (campos subtropicais mistos C3/C4) ficam fora desta parametrização.
+- **Transparência de domínio:** calibrado para pastagens cultivadas de gramíneas tropicais de metabolismo **C4** (como *Brachiaria/Urochloa* e *Panicum/Megathyrsus*) na **Amazônia, Cerrado, Mata Atlântica e Pantanal não alagável** (áreas mapeadas como **Pastagem no MapBiomas**); **Caatinga** (semiárido) e **Pampa** (campos subtropicais mistos C3/C4) ficam fora desta parametrização.
 
 ![Sensibilidade da biomassa aérea v2 e estoque vivo por bioma em 2025](docs/assets/figures/fig1_biomassa_v2_sensibilidade_campo.png)
 
@@ -33,7 +33,7 @@ Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de
 ├── data/
 │   ├── benchmarks/
 │   │   ├── lapig_goias_2022_biomass_v2_validation.csv     # Extração 30 m nos 136 cortes Goiás 2022 (Teles et al., 2025)
-│   │   └── brazil_2025_biomass_v2_biome_stats.csv         # Estatísticas 2025 por bioma e Brasil (classe 15)
+│   │   └── brazil_2025_biomass_v2_biome_stats.csv         # Estatísticas 2025 por bioma e Brasil (Pastagem no MapBiomas)
 │   └── raw_field_campaigns/
 │       └── brasil_pontos_campo_goias_2022.zip             # Shapefile oficial Goiás 2022 (Teles et al., 2025; 460 pontos / 136 cortes)
 └── docs/                                                  # Site publicado no GitHub Pages
