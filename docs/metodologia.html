@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentação Técnica (v2) — Carbono na Biomassa Viva de Pastagens (MapBiomas Col. 11)</title>
-  <meta name="description" content="Metodologia completa, formulação biofísica, análise de sensibilidade (tau_ab e partição 38%/62%), validação em campo (136 cortes GO 2022), glossário integral de siglas e engenharia GEE do produto de Biomassa Vegetal Viva (v2) em pastagens brasileiras." />
+  <title>Documentação Técnica — MapBiomas Carbono (Coleção 1 Beta · Pastagens)</title>
+  <meta name="description" content="Metodologia completa, formulação biofísica, análise de sensibilidade (tau_ab e partição 38%/62%), validação em campo (136 cortes Goiás 2022), glossário integral de siglas e engenharia GEE do MapBiomas Carbono — Coleção 1 Beta em pastagens brasileiras." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span>Carbono em Pastagens (v2)</span>
+        <span>MapBiomas Carbono — Col. 1 Beta</span>
         <span class="brand-badge">Documentação Técnica</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
@@ -37,13 +37,13 @@
   <!-- Hero -->
   <section class="hero" id="topo">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Google Earth Engine (GEE) · 30 m · Série Anual 2000–2025 · gee/export_pasture_carbon_stocks_v2.js</div>
-      <h1>Documentação Técnica — Estoque de Carbono na Biomassa Vegetal Viva de Pastagens (<code>v2</code>)</h1>
+      <div class="hero-eyebrow">MapBiomas Carbono — Coleção 1 Beta · Google Earth Engine (GEE) · 30 m · Série Anual 2000–2025</div>
+      <h1>Documentação Técnica — MapBiomas Carbono (Coleção 1 Beta · Biomassa Viva de Pastagens)</h1>
       <p class="hero-subtitle">
         Formulação biofísica completa, justificativa paramétrica rastreável (Tabela, Equação, Página e <em>Digital Object Identifier</em> (DOI)),
         análise de sensibilidade sob pastejo, glossário integral de siglas e validação reprodutível desenvolvida pelo
-        <strong>Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)</strong> para o produto de
-        <strong>Carbono na Biomassa Vegetal Viva (<code>v2</code>)</strong> em pastagens tropicais de gramíneas <strong>C4</strong>
+        <strong>Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)</strong> para o produto
+        <strong>MapBiomas Carbono — Coleção 1 Beta</strong> em pastagens tropicais de gramíneas <strong>C4</strong>
         (<em>Urochloa</em> / <em>Megathyrsus</em>) no Brasil.
       </p>
 
@@ -72,7 +72,7 @@
 
     <!-- 1. Formulação Biofísica -->
     <section id="visao-geral">
-      <h2><span class="sec-num">1</span> Arquitetura e Equações do Modelo <code>v2</code></h2>
+      <h2><span class="sec-num">1</span> Arquitetura e Equações do MapBiomas Carbono — Coleção 1 Beta</h2>
       <p>
         Implementado em <code>gee/export_pasture_carbon_stocks_v2.js</code>, o modelo estima o <strong>estoque instantâneo médio anual</strong>
         de carbono armazenado na biomassa vegetal viva das áreas de <strong>Pastagem no MapBiomas Coleção 11</strong> (código <code>15</code> da legenda),
@@ -102,7 +102,7 @@
         </div>
         <div class="pipe-step">
           <span class="pipe-tag">Saída 30 m</span>
-          <h4>Asset GEE (<code>v2</code>)</h4>
+          <h4>Asset GEE (Coleção 1 Beta)</h4>
           <p>7 bandas físicas quantizadas em <code>uint16 × 100</code> (<code>scale_factor = 0,01</code>) com metadados e DOIs.</p>
         </div>
       </div>
@@ -226,7 +226,7 @@
               <td>Cortes reais no fim das chuvas (Mar–Abr/2022); 3 cortes &gt;4,5 Mg C/ha mantidos nas estatísticas.</td>
             </tr>
             <tr class="highlight-row">
-              <td><strong><code>v2</code> Oficial Pastejado (<code>τ_ab = 0,25 ano</code>)</strong></td>
+              <td><strong>MapBiomas Carbono — Coleção 1 Beta (<code>τ_ab = 0,25 ano</code>)</strong></td>
               <td class="num"><strong>1,44 (1,44)</strong></td>
               <td class="num"><strong>−0,14 (−8,7%)</strong></td>
               <td class="num"><strong>0,76</strong></td>
@@ -235,7 +235,7 @@
               <td><strong>Adotado:</strong> menor erro em todas as métricas; média anual coerente levemente abaixo do fim das chuvas; mediana nacional muito próxima ao IPCC Tabela 6.4 (<code>7,6</code>).</td>
             </tr>
             <tr>
-              <td><code>v2</code> Teste (<code>τ_ab = 0,30 ano</code>, ~110 d)</td>
+              <td>Cenário Intermediário (<code>τ_ab = 0,30 ano</code>, ~110 d)</td>
               <td class="num">1,73 (1,72)</td>
               <td class="num">+0,15 (+9,6%)</td>
               <td class="num">0,83</td>
@@ -244,7 +244,7 @@
               <td>Média anual já supera a média do fim das águas e afasta a mediana do campo (+0,44 vs. +0,16 em 0,25).</td>
             </tr>
             <tr>
-              <td><code>v2</code> Dossel Completo (<code>τ_ab = 0,35 ano</code>, ~128 d)</td>
+              <td>Cenário Dossel Pleno (<code>τ_ab = 0,35 ano</code>, ~128 d)</td>
               <td class="num">2,02 (2,01)</td>
               <td class="num">+0,44 (+27,9%)</td>
               <td class="num">0,95</td>
@@ -253,7 +253,7 @@
               <td>Mediana modelada (<code>2,01</code>) quase no 3º quartil (Q3) de campo (<code>2,07</code>); superestima biomassa aérea sob pastejo contínuo.</td>
             </tr>
             <tr>
-              <td>Teste partição <code>38%</code> aéreo / <code>62%</code> solo em fluxos</td>
+              <td>Teste de Partição por Razão de Estoque (<code>38%/62%</code> em fluxos)</td>
               <td class="num">0,54–1,44</td>
               <td class="num">−1,04 a −0,14</td>
               <td class="num">—</td>
@@ -396,7 +396,7 @@
       <p>
         Em alinhamento às diretrizes de validação do MapBiomas (2026), destaca-se que <strong>nenhum dos 136 cortes de campo (<code>0%</code>) participou do treinamento</strong> do <code>uGPP</code> (GPW) ou do mapeamento de Pastagem do MapBiomas; trata-se de campanha probabilística independente de ano único (2022), complementar à referência internacional do IPCC Tabela 6.4 (uma vez que ainda não existe mapa nacional parede-a-parede em 30 m de biomassa viva de pastagem) e à série multianual de controle em Goiânia (2020–2025).
         Agrupando os 132 cortes confirmados como <strong>Pastagem no MapBiomas</strong> na campanha Goiás 2022 (Teles et al., 2025; <code>data/benchmarks/lapig_goias_2022_biomass_v2_validation.csv</code>)
-        pelas classes de condição de pastagem avaliadas em campo (atributo <code>class_ded</code> do shapefile), o modelo <code>v2</code> captura o gradiente monotônico
+        pelas classes de condição de pastagem avaliadas em campo (atributo <code>class_ded</code> do shapefile), o <strong>MapBiomas Carbono — Coleção 1 Beta</strong> captura o gradiente monotônico
         de queda de biomassa aérea sob degradação biológica (solo exposto) e evidencia a distinção esperada para degradação agrícola por invasoras
         — limitação óptica igualmente ressaltada por Teles et al. (2025, p. 6545), ao observarem que métricas de vigor por satélite capturam o verde sazonal e o acúmulo de biomassa, mas podem não refletir a degradação agronômica por dominância de plantas invasoras:
       </p>
@@ -407,8 +407,8 @@
             <tr>
               <th>Classe de Condição em Campo (<code>class_ded</code>)</th>
               <th class="num">n</th>
-              <th class="num">Campo LAPIG<br/>Média (Med.) Mg C/ha</th>
-              <th class="num"><code>v2</code> Oficial (<code>τ_ab=0,25</code>)<br/>Média (Med.) Mg C/ha</th>
+              <th class="num">Campo Goiás 2022<br/>Média (Med.) Mg C/ha</th>
+              <th class="num">Col. 1 Beta (<code>τ_ab=0,25</code>)<br/>Média (Med.) Mg C/ha</th>
               <th class="num"><code>ANPP_DM</code> 2022<br/>(t MS/ha/ano)</th>
             </tr>
           </thead>
@@ -423,21 +423,20 @@
       </div>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig3_vigor_campo_e_produtividade_go2022.png" alt="Produtividade oficial do ATBD em Goiânia e gradiente de biomassa por classe de vigor em GO 2022" />
+        <img src="assets/figures/fig3_vigor_campo_e_produtividade_go2022.png" alt="Produtividade oficial do ATBD em Goiânia e gradiente de biomassa por classe de vigor em Goiás 2022" />
         <figcaption>
           <strong>Figura 3 — Produtividade Oficial do ATBD Coleção 11 e Resposta ao Vigor em Campo.</strong>
           (A) Em Goiânia (2020–2025), a produtividade aérea <code>ANPP_DM</code> acompanha a faixa agronômica esperada (<code>11–15 t MS/ha/ano</code>) junto aos fluxos anuais de carbono aéreo (<code>ANPP_C</code>) e radicular (<code>BNPP_C</code>).
-          (B) Nos 132 cortes em Pastagem no MapBiomas de Goiás 2022 (Teles et al., 2025), <code>v2</code> acompanha a redução de biomassa da classe Excelente até Solo Exposto (<code>1,56 → 1,26 Mg C/ha</code>);
+          (B) Nos 132 cortes em Pastagem no MapBiomas de Goiás 2022 (Teles et al., 2025), a <strong>Coleção 1 Beta</strong> acompanha a redução de biomassa da classe Excelente até Solo Exposto (<code>1,56 → 1,26 Mg C/ha</code>);
           na Classe 5 (invasoras), o corte mede apenas forragem útil (<code>0,88</code>), enquanto o satélite enxerga o dossel verde total de plantas invasoras (<code>1,56</code>).
         </figcaption>
       </figure>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig4_dispersao_1a1_v2_vs_campo_go2022.png" alt="Gráfico 1:1 entre biomassa aérea v2 Oficial Pastejado (tau_ab=0,25) e os 136 cortes de campo LAPIG em Goiás 2022" />
+        <img src="assets/figures/fig4_dispersao_1a1_v2_vs_campo_go2022.png" alt="Gráfico 1:1 clean com retas de mediana entre biomassa aérea do MapBiomas Carbono Coleção 1 Beta e os 136 cortes de campo em Goiás 2022" />
         <figcaption>
-          <strong>Figura 4 — Gráfico de Dispersão 1:1: Biomassa Aérea <code>v2</code> Oficial Pastejado (<code>τ_ab = 0,25 ano</code>) vs. Cortes de Campo (Goiás 2022; Teles et al., 2025).</strong>
-          (A) Dispersão ponto a ponto nos 136 cortes reais (eixos em escala idêntica 1:1; 3 cortes extremos <code>5,03; 5,15; 7,25 Mg C/ha</code> exibidos na borda direita e incluídos nas estatísticas):
-          média geral praticamente sobre a linha 1:1 (<code>1,44</code> vs. <code>1,58 Mg C/ha</code>; viés <code>−0,14</code> [−8,7%], <code>MAE = 0,76</code>, <code>RMSE = 1,08</code>, correlação de Pearson <code>r = +0,16</code>, Spearman <code>ρ = +0,21</code>).
+          <strong>Figura 4 — Gráfico de Dispersão 1:1: MapBiomas Carbono — Coleção 1 Beta (<code>τ_ab = 0,25 ano</code>) vs. Cortes de Campo (Goiás 2022; Teles et al., 2025).</strong>
+          (A) Dispersão 1:1 clean nos 136 cortes reais com retas de referência da mediana de campo (<code>1,28 Mg C/ha</code>) e da mediana modelada (<code>1,44 Mg C/ha</code>), destacando sua interseção (<code>1,28; 1,44 · Δ = +0,15 Mg C/ha</code>) próxima à linha 1:1 (3 cortes extremos <code>5,03; 5,15; 7,25 Mg C/ha</code> exibidos na borda direita e mantidos nas estatísticas: média <code>1,44</code> vs. <code>1,58 Mg C/ha</code>; viés <code>−0,14</code> [−8,7%], <code>MAE = 0,76</code>, <code>RMSE = 1,08</code>, correlação de Pearson <code>r = +0,16</code>, Spearman <code>ρ = +0,21</code>).
           (B) Médias ± erro padrão por classe de condição de campo (<code>n = 132</code> em Pastagem no MapBiomas), evidenciando a proximidade à linha 1:1 nas classes Boa, Moderada e Severa Biológica e explicando por que cortes instantâneos de um único dia apresentam amplitude horizontal superior à média anual do pixel de 30 m.
         </figcaption>
       </figure>
@@ -481,7 +480,7 @@
         Para recuperar as unidades físicas, multiplique por <code>0.01</code>:
       </p>
 
-<pre><code>// Exemplo GEE (JavaScript) — Leitura do asset quantizado v2 (x100 -> unidades físicas)
+<pre><code>// Exemplo GEE (JavaScript) — Leitura do asset MapBiomas Carbono — Coleção 1 Beta (x100 -> unidades físicas)
 var bioCol = ee.ImageCollection('projects/mapbiomas-brazil/assets/LAND-COVER/COLLECTION-11/PASTURE/classification-carbon-stock');
 var bio2025 = bioCol.filter(ee.Filter.eq('year', 2025)).first().multiply(0.01);
 
@@ -491,10 +490,10 @@ var vis = { bands: ['c_stock_total'], min: 2, max: 12, palette: ['f06b6e', 'fffb
 Map.addLayer(bio2025, vis, 'Biomassa Viva Pastagens 2025 (Mg C/ha)');</code></pre>
 
       <h3>Reprodução Local dos Benchmarks (Python + GEE)</h3>
-<pre><code># 1. Verificação da série 2020-2025 na pastagem controle de Goiânia-GO
+<pre><code># 1. Verificação da série 2020-2025 na pastagem controle de Goiânia, Goiás
 python3 validation/check_control_point.py
 
-# 2. Validação em 136 cortes LAPIG GO 2022 + estatísticas 2025 por bioma/Brasil
+# 2. Validação em 136 cortes Goiás 2022 (Teles et al., 2025) + estatísticas 2025 por bioma/Brasil
 python3 validation/validate_biomass_v2.py
 
 # 3. Regeneração das 4 figuras em alta resolução (300 pontos por polegada (DPI)) em docs/assets/figures/
@@ -586,8 +585,8 @@ python3 validation/generate_figures_v2.py</code></pre>
 
   <footer>
     <div class="footer-inner">
-      <div><strong>LAPIG / UFG — MapBiomas Pastagens (Coleção 11)</strong> · Carbono na Biomassa Viva de Pastagens (v2 · 30 m · 2000–2025)</div>
-      <div>Código aberto sob licença MIT · <a href="#topo">Voltar ao topo ↑</a></div>
+      <div><strong>LAPIG / UFG — MapBiomas Carbono (Coleção 1 Beta)</strong> · Biomassa Viva de Pastagens (30 m · 2000–2025)</div>
+      <div><a href="assets/apresentacao_mapbiomas_carbono_col1_beta.pdf" target="_blank" rel="noopener">Apresentação (PDF)</a> · Código aberto sob licença MIT · <a href="#topo">Voltar ao topo ↑</a></div>
     </div>
   </footer>
 

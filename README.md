@@ -1,9 +1,10 @@
-# Carbono na Biomassa Vegetal Viva de Pastagens Brasileiras (v2 · 2000–2025 · 30 m)
+# MapBiomas Carbono — Coleção 1 Beta: Biomassa Vegetal Viva de Pastagens Brasileiras (2000–2025 · 30 m)
 
 > **Site do projeto (leitura acessível):** **[https://vieiramesquita.github.io/mapbiomas-pasture-carbon/](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/)**  
-> **Documentação técnica completa (equações, sensibilidade, glossário e fontes):** **[metodologia.html](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/metodologia.html)**
+> **Documentação técnica completa (equações, sensibilidade, glossário e fontes):** **[metodologia.html](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/metodologia.html)**  
+> **Apresentação executiva (10 slides · PDF 16:9):** **[apresentacao_mapbiomas_carbono_col1_beta.pdf](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/assets/apresentacao_mapbiomas_carbono_col1_beta.pdf)**
 
-Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de validação e a documentação da abordagem **`v2`** (`gee/export_pasture_carbon_stocks_v2.js`), desenvolvida no âmbito do **MapBiomas Pastagens (Coleção 11)** pelo **Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)** para estimar, ano a ano e em resolução de `30 m × 30 m`, o **estoque instantâneo de carbono na biomassa vegetal viva** das pastagens brasileiras (parte aérea em pé + raízes vivas).
+Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de validação, a apresentação técnica e a documentação do produto **MapBiomas Carbono — Coleção 1 Beta** (implementado em `gee/export_pasture_carbon_stocks_v2.js`), desenvolvido sobre o mapeamento anual do **MapBiomas Pastagens (Coleção 11)** pelo **Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)** para estimar, ano a ano e em resolução de `30 m × 30 m`, o **estoque instantâneo de carbono na biomassa vegetal viva** das pastagens brasileiras (parte aérea em pé + raízes vivas).
 
 ---
 
@@ -15,14 +16,14 @@ Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de
 - **Mediana nacional convergente com o Painel Intergovernamental sobre Mudanças Climáticas (IPCC):** `7,97 Mg C/ha` em 2025 (faixa do 2º ao 98º percentil: `4,53–11,84 Mg C/ha`), próxima à referência da Tabela 6.4 do IPCC para pastagens tropicais úmidas (`7,6 Mg C/ha`).
 - **Transparência de domínio:** calibrado para pastagens cultivadas de gramíneas tropicais de metabolismo **C4** (como *Brachiaria/Urochloa* e *Panicum/Megathyrsus*) na **Amazônia, Cerrado, Mata Atlântica e Pantanal não alagável** (áreas mapeadas como **Pastagem no MapBiomas**); **Caatinga** (semiárido) e **Pampa** (campos subtropicais mistos C3/C4) ficam fora desta parametrização.
 
-![Sensibilidade da biomassa aérea v2 e estoque vivo por bioma em 2025](docs/assets/figures/fig1_biomassa_v2_sensibilidade_campo.png)
+![Sensibilidade da biomassa aérea do MapBiomas Carbono — Coleção 1 Beta e estoque vivo por bioma em 2025](docs/assets/figures/fig1_biomassa_v2_sensibilidade_campo.png)
 
 ---
 
 ## Organização do Repositório
 
 ```text
-├── README.md                                              # Visão geral da abordagem v2
+├── README.md                                              # Visão geral do MapBiomas Carbono — Coleção 1 Beta
 ├── LICENSE                                                # Licença aberta MIT
 ├── gee/
 │   └── export_pasture_carbon_stocks_v2.js                 # Script GEE oficial (7 bandas, inteiros 16 bits × 100)
@@ -40,7 +41,9 @@ Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de
     ├── index.html                                         # Página principal (linguagem acessível + glossário)
     ├── metodologia.html                                   # Documentação técnica (equações, sensibilidade, glossário e DOIs)
     ├── styles.css                                         # Estilo visual
-    └── assets/figures/                                    # Figuras em 300 DPI
+    └── assets/
+        ├── apresentacao_mapbiomas_carbono_col1_beta.pdf   # Apresentação executiva 16:9 (10 slides)
+        └── figures/                                       # Figuras em 300 DPI
 ```
 
 ---

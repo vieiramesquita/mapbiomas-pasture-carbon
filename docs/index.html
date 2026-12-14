@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carbono na Biomassa Viva de Pastagens — MapBiomas Col. 11 / LAPIG (v2)</title>
-  <meta name="description" content="Quanto carbono está armazenado na biomassa vegetal viva (folhas, colmos e raízes) das pastagens brasileiras? Conheça a abordagem v2 (2000–2025, 30 m) desenvolvida no âmbito do MapBiomas / LAPIG-UFG." />
+  <title>MapBiomas Carbono — Coleção 1 Beta: Biomassa Viva de Pastagens (LAPIG/UFG)</title>
+  <meta name="description" content="Quanto carbono está armazenado na biomassa vegetal viva (folhas, colmos e raízes) das pastagens brasileiras? Conheça o MapBiomas Carbono — Coleção 1 Beta (2000–2025, 30 m), desenvolvido pelo LAPIG/UFG." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -16,8 +16,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
-        <span>Carbono em Pastagens (v2)</span>
-        <span class="brand-badge">MapBiomas Coleção 11</span>
+        <span>MapBiomas Carbono</span>
+        <span class="brand-badge">Coleção 1 Beta</span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
         <a href="#o-que-e">O que mede</a>
@@ -34,20 +34,21 @@
   <!-- Hero -->
   <section class="hero" id="topo">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Biomassa Vegetal Viva (Versão 2) · 2000–2025 · Resolução de 30 metros · Código Aberto</div>
+      <div class="hero-eyebrow">MapBiomas Carbono — Coleção 1 Beta · 2000–2025 · Resolução de 30 metros · Código Aberto</div>
       <h1>Quanto carbono está guardado na biomassa viva das pastagens brasileiras?</h1>
       <p class="hero-subtitle">
         Desenvolvido pelo <strong>Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)</strong>
-        no âmbito do <strong>MapBiomas Coleção 11</strong>, combinando mapas anuais de pastagem, produtividade por satélite do
-        <em>Global Pasture Watch</em> (GPW) e temperatura do ar da reanálise climática <strong>ERA5-Land</strong> para estimar, no detalhe de
+        como produto <strong>MapBiomas Carbono — Coleção 1 Beta</strong> (sobre os mapas de Pastagem do <strong>MapBiomas Coleção 11</strong>),
+        combinando produtividade por satélite do <em>Global Pasture Watch</em> (GPW) e temperatura do ar da reanálise climática <strong>ERA5-Land</strong> para estimar, no detalhe de
         <code>30 m × 30 m</code>, o <strong>estoque instantâneo de carbono na planta viva</strong> — separando a
         <strong>parte aérea em pé</strong> (folhas e colmos sob pastejo) das <strong>raízes vivas</strong>.
       </p>
 
       <div class="cta-row">
         <a class="btn btn-primary" href="#campo">Ver validação em campo</a>
-        <a class="btn btn-outline-light" href="metodologia.html">Área Técnica: Equações, Sensibilidade &amp; Fontes →</a>
-        <a class="btn btn-outline-light" href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">Repositório no GitHub</a>
+        <a class="btn btn-outline-light" href="assets/apresentacao_mapbiomas_carbono_col1_beta.pdf" target="_blank" rel="noopener">Apresentação (10 slides PDF)</a>
+        <a class="btn btn-outline-light" href="metodologia.html">Área Técnica: Equações &amp; Fontes →</a>
+        <a class="btn btn-outline-light" href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">GitHub</a>
       </div>
 
       <div class="kpi-grid">
@@ -75,10 +76,10 @@
 
     <!-- 1. O que mede -->
     <section id="o-que-e">
-      <h2><span class="sec-num">1</span> O que é o estoque de carbono na planta viva (<code>v2</code>)?</h2>
+      <h2><span class="sec-num">1</span> O que mede o MapBiomas Carbono — Coleção 1 Beta?</h2>
       <p>
         Uma pastagem tropical cresce continuamente durante o ano, mas boa parte do que cresce é consumida pelo gado
-        ou se renova naturalmente. Por isso, o produto <strong><code>v2</code> (<code>export_pasture_carbon_stocks_v2.js</code>)</strong>
+        ou se renova naturalmente. Por isso, o <strong>MapBiomas Carbono — Coleção 1 Beta</strong> (<code>export_pasture_carbon_stocks_v2.js</code>)
         distingue claramente a <strong>produção anual de forragem</strong> (fluxo produzido ao longo de 12 meses) do
         <strong>estoque médio mantido em pé</strong> na planta viva (parte aérea + raízes), medido em
         <strong>megagramas de carbono por hectare (<code>Mg C/ha</code></strong>, onde <code>1 Mg = 1 tonelada</code>):
@@ -158,7 +159,7 @@
     <section id="campo">
       <h2><span class="sec-num">3</span> O que a validação em campo mostrou</h2>
       <p>
-        Testamos a abordagem <code>v2</code> diretamente contra <strong>136 cortes reais de biomassa forrageira</strong> coletados na campanha
+        Testamos o <strong>MapBiomas Carbono — Coleção 1 Beta</strong> diretamente contra <strong>136 cortes reais de biomassa forrageira</strong> coletados na campanha
         de campo de Goiás (2022) — publicada em <strong><a href="https://doi.org/10.1002/ldr.70089" target="_blank" rel="noopener">Teles et al. (2025)</a></strong>
         e conduzida pelo LAPIG/UFG em parceria com a <strong>Escola de Veterinária e Zootecnia (EVZ/UFG)</strong> e o
         <strong>Grupo de Estudos em Forragicultura (GEFOR/UFG)</strong> (460 pontos avaliados em áreas amostrais de <code>900 m²</code>,
@@ -167,10 +168,11 @@
       </p>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig1_biomassa_v2_sensibilidade_campo.png" alt="Sensibilidade da biomassa aérea frente a 136 cortes LAPIG e estoque vivo por bioma em 2025" />
+        <img src="assets/figures/fig1_biomassa_v2_sensibilidade_campo.png" alt="Sensibilidade da biomassa aérea do MapBiomas Carbono Coleção 1 Beta frente a 136 cortes em Goiás e estoque vivo por bioma em 2025" />
         <figcaption>
           <strong>Calibração sob pastejo e partição nos biomas brasileiros.</strong>
-          À esquerda, a comparação de diferentes opções contra 136 cortes reais em Goiás (março–abril de 2022; intervalo interquartil (<code>Q1–Q3</code>) de 25% a 75% dos cortes)
+          À esquerda, a comparação do <strong>MapBiomas Carbono — Coleção 1 Beta</strong> (<code>τ_ab = 0,25 ano</code>) com o <em>Cenário Intermediário</em> (<code>0,30 ano</code>) e o <em>Cenário Dossel Pleno</em> (<code>0,35 ano</code>)
+          contra 136 cortes reais em Goiás (março–abril de 2022; intervalo interquartil (<code>Q1–Q3</code>) de 25% a 75% dos cortes)
           mostra que adotar tempo médio de permanência aérea de <strong>~91 dias (<code>τ_ab = 0,25 ano</code>)</strong> é a formulação mais próxima do campo
           (média <code>1,44</code> vs. <code>1,58 Mg C/ha</code>; menor Raiz do Erro Quadrático Médio (<code>RMSE</code>) = <code>1,08</code>).
           À direita, em 2025, os estoques vivos totais por bioma variam de <code>5,80</code> (Pantanal) a <code>9,41 Mg C/ha</code> (Amazônia),
@@ -179,22 +181,22 @@
       </figure>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig4_dispersao_1a1_v2_vs_campo_go2022.png" alt="Gráfico 1:1 da biomassa aérea v2 sob pastejo contra os 136 cortes de campo em Goiás 2022" />
+        <img src="assets/figures/fig4_dispersao_1a1_v2_vs_campo_go2022.png" alt="Gráfico 1:1 clean com retas de mediana da biomassa aérea do MapBiomas Carbono Coleção 1 Beta contra os 136 cortes de campo em Goiás 2022" />
         <figcaption>
-          <strong>Comparação 1:1 ponto a ponto e por condição de pastagem (136 cortes em Goiás, 2022; Teles et al., 2025).</strong>
-          À esquerda, cada ponto compara uma parcela cortada em campo (em um único dia do fim das chuvas) com a média anual do pixel de 30 m do modelo <code>v2</code>;
-          a média geral (estrela preta: <code>1,58</code> vs. <code>1,44 Mg C/ha</code>) cai praticamente sobre a linha 1:1. À direita, as médias por classe de condição
-          mostram aderência direta à linha 1:1 nas pastagens boas, moderadas e degradadas com solo exposto.
+          <strong>Comparação 1:1 com retas de mediana e por condição de pastagem (136 cortes em Goiás, 2022; Teles et al., 2025).</strong>
+          À esquerda, o gráfico clean compara cada parcela cortada em campo com a média anual do pixel de 30 m do <strong>MapBiomas Carbono — Coleção 1 Beta</strong>,
+          destacando a reta da mediana de campo (<code>1,28 Mg C/ha</code>) e a reta da mediana modelada (<code>1,44 Mg C/ha</code>), cuja interseção (<code>Δ = +0,15 Mg C/ha</code>)
+          cai muito próxima à linha 1:1. À direita, as médias por classe de condição mostram aderência direta à linha 1:1 nas pastagens boas, moderadas e degradadas com solo exposto.
         </figcaption>
       </figure>
 
       <figure class="sci-fig">
-        <img src="assets/figures/fig3_vigor_campo_e_produtividade_go2022.png" alt="Produtividade oficial do ATBD em Goiânia e resposta da biomassa v2 às classes de vigor em campo" />
+        <img src="assets/figures/fig3_vigor_campo_e_produtividade_go2022.png" alt="Produtividade oficial do ATBD em Goiânia e resposta da biomassa do MapBiomas Carbono Coleção 1 Beta às classes de vigor em campo" />
         <figcaption>
           <strong>Consistência produtiva e sensibilidade ao vigor no campo (30 m).</strong>
           À esquerda, na pastagem controle de Goiânia (2020–2025), a formulação oficial do ATBD acompanha a faixa agronômica esperada (<code>11–15 toneladas de matéria seca por hectare/ano</code>)
           junto aos fluxos anuais de carbono aéreo e radicular. À direita, nos 132 cortes confirmados como Pastagem no MapBiomas em Goiás,
-          o modelo <code>v2</code> acompanha a queda progressiva de biomassa das pastagens excelentes até as severamente degradadas com solo exposto (<code>1,56 → 1,26 Mg C/ha</code>).
+          a <strong>Coleção 1 Beta</strong> acompanha a queda progressiva de biomassa das pastagens excelentes até as severamente degradadas com solo exposto (<code>1,56 → 1,26 Mg C/ha</code>).
         </figcaption>
       </figure>
 
@@ -239,7 +241,7 @@
 
     <!-- 5. Camadas -->
     <section id="camadas">
-      <h2><span class="sec-num">5</span> As 7 camadas do produto <code>v2</code></h2>
+      <h2><span class="sec-num">5</span> As 7 camadas do MapBiomas Carbono — Coleção 1 Beta</h2>
       <p>
         Cada imagem anual exportada pelo script <code>gee/export_pasture_carbon_stocks_v2.js</code> contém 7 bandas em resolução de <code>30 m</code>
         (multiplicar por <code>0,01</code> para recuperar as unidades físicas; faixa entre os <strong>percentis 2% e 98%</strong> em todo o Brasil):
@@ -304,14 +306,15 @@
 
       <!-- CTA para Área Técnica -->
       <div class="cta-panel">
-        <h3>Quer consultar as equações completas, a análise de sensibilidade e todas as fontes?</h3>
+        <h3>Quer consultar as equações completas, a apresentação executiva e todas as fontes?</h3>
         <p>
-          Na página técnica detalhamos todas as equações do modelo <code>v2</code>, o comparativo completo de sensibilidade
-          (<code>τ_ab = 0,25</code> vs. <code>0,30</code> vs. <code>0,35</code> e partição <code>38%/62%</code>),
+          Na página técnica detalhamos todas as equações do <strong>MapBiomas Carbono — Coleção 1 Beta</strong>, o comparativo completo de sensibilidade
+          (<em>Cenário Intermediário</em> <code>τ_ab = 0,30</code>, <em>Cenário Dossel Pleno</em> <code>0,35</code> e <em>Teste de Partição por Razão de Estoque</em> <code>38%/62%</code>),
           a rastreabilidade de cada parâmetro (Tabela, Página e <em>Digital Object Identifier</em> (DOI)), o glossário técnico integral e as boas práticas no Google Earth Engine.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="metodologia.html">Abrir Documentação Técnica Completa →</a>
+          <a class="btn btn-outline-light" href="assets/apresentacao_mapbiomas_carbono_col1_beta.pdf" target="_blank" rel="noopener">Baixar Apresentação (10 slides PDF)</a>
           <a class="btn btn-outline-light" href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">Ver Código &amp; Dados no GitHub</a>
         </div>
       </div>
@@ -321,8 +324,8 @@
 
   <footer>
     <div class="footer-inner">
-      <div><strong>LAPIG / UFG — MapBiomas Pastagens (Coleção 11)</strong> · Carbono na Biomassa Viva de Pastagens (v2 · 30 m · 2000–2025)</div>
-      <div><a href="metodologia.html">Documentação Técnica</a> · <a href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">GitHub</a> · <a href="#topo">Topo ↑</a></div>
+      <div><strong>LAPIG / UFG — MapBiomas Carbono (Coleção 1 Beta)</strong> · Biomassa Viva de Pastagens (30 m · 2000–2025)</div>
+      <div><a href="assets/apresentacao_mapbiomas_carbono_col1_beta.pdf" target="_blank" rel="noopener">Apresentação (PDF)</a> · <a href="metodologia.html">Documentação Técnica</a> · <a href="https://github.com/vieiramesquita/mapbiomas-pasture-carbon" target="_blank" rel="noopener">GitHub</a> · <a href="#topo">Topo ↑</a></div>
     </div>
   </footer>
 
