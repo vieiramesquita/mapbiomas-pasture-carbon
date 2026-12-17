@@ -4,7 +4,7 @@
 > **Documentação técnica completa (equações, sensibilidade, glossário e fontes):** **[metodologia.html](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/metodologia.html)**  
 > **Apresentação executiva (10 slides · PDF 16:9):** **[apresentacao_mapbiomas_carbono_col1_beta.pdf](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/assets/apresentacao_mapbiomas_carbono_col1_beta.pdf)**
 
-Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de validação, a apresentação técnica e a documentação do produto **MapBiomas Carbono — Coleção 1 Beta** (implementado em `gee/export_pasture_carbon_stocks_v2.js`), desenvolvido sobre o mapeamento anual do **MapBiomas Pastagens (Coleção 11)** pelo **Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)** para estimar, ano a ano e em resolução de `30 m × 30 m`, o **estoque instantâneo de carbono na biomassa vegetal viva** das pastagens brasileiras (parte aérea em pé + raízes vivas).
+Este repositório reúne o código no **Google Earth Engine (GEE)**, os dados de validação, a apresentação técnica e a documentação do produto **MapBiomas Carbono — Coleção 1 Beta** (implementado em `gee/export_pasture_carbon_stocks_v2.js`), desenvolvido sobre o mapeamento anual do **MapBiomas Pastagens (Coleção 11)** pelo **Laboratório de Processamento de Imagens e Geoprocessamento da Universidade Federal de Goiás (LAPIG/UFG)** em colaboração com a **Empresa Brasileira de Pesquisa Agropecuária (Embrapa)** na conceituação e metodologia geral (inspirado na proposta prévia Tier 2 de conversão fluxo→estoque de José Igor Almeida Castro, Renan Milagres L. Novaes e equipe, julho de 2026; [Batista et al., 2025](https://doi.org/10.1016/j.jclepro.2025.146494)), para estimar, ano a ano e em resolução de `30 m × 30 m`, o **estoque instantâneo de carbono na biomassa vegetal viva** das pastagens brasileiras (parte aérea em pé + raízes vivas).
 
 ---
 
@@ -78,6 +78,7 @@ python3 validation/generate_figures_v2.py
 | Sigla / Símbolo | Significado |
 | :--- | :--- |
 | **`ATBD`** | *Algorithm Theoretical Basis Document* — Documento de Base Teórica do Algoritmo oficial do MapBiomas. |
+| **`Embrapa`** | Empresa Brasileira de Pesquisa Agropecuária — colaboração na conceituação e metodologia geral Tier 2 (José Igor Almeida Castro, Renan Milagres L. Novaes e equipe). |
 | **`LAPIG / UFG`** | Laboratório de Processamento de Imagens e Geoprocessamento / Universidade Federal de Goiás. |
 | **`GEE`** | *Google Earth Engine* — plataforma em nuvem de processamento geoespacial. |
 | **`GPW`** | *Global Pasture Watch* — iniciativa global de mapeamento e produtividade de pastagens a 30 m. |
@@ -98,6 +99,12 @@ python3 validation/generate_figures_v2.py
 | **`uint16`** | Inteiro sem sinal de 16 bits (`0` a `65.535`), formato numérico compacto usado na exportação raster (`× 100`). |
 
 O glossário completo (incluindo campos de shapefile e siglas de radiação/estatística) e todas as referências com *Digital Object Identifier* (**DOI**) estão em **[metodologia.html#glossario](https://vieiramesquita.github.io/mapbiomas-pasture-carbon/metodologia.html#glossario)**.
+
+## Como citar e Créditos
+
+- **Coordenação (LAPIG/UFG):** Laerte Guimarães Ferreira Jr., Ana Paula Matos, Vinicius Vieira Mesquita.
+- **Colaboração Metodológica — Conceituação e Metodologia Geral (Embrapa):** José Igor Almeida Castro, Renan Milagres L. Novaes.
+- **Citação sugerida:** Ferreira Jr., L. G.; Matos, A. P.; Mesquita, V. V.; Castro, J. I. A.; Novaes, R. M. L. (2026). *MapBiomas Carbon — Collection 1 Beta — Algorithm Theoretical Basis Document (ATBD) — Pasture Living Plant Carbon Stock — Appendix (Version 1 Beta)*. LAPIG/UFG & Embrapa.
 
 ## Licença
 
