@@ -122,7 +122,7 @@ def make_fig1():
                  fontweight="bold" if pos in (1, 4) else "normal", color="#0F172A",
                  bbox=dict(boxstyle="round,pad=0.25", fc=fc, ec=ec, lw=lw, alpha=0.95), zorder=6)
 
-    ax1.text(0.50, 0.08, "*3 cortes >4,5 Mg C/ha exibidos em 4,7 (incluídos nas estatísticas)",
+    ax1.text(0.50, 0.08, "*3 amostras >4,5 Mg C/ha exibidas em 4,7 (incluídas nas estatísticas)",
              ha="left", va="bottom", fontsize=7.2, color="#475569", style="italic")
 
     ax1.set_xticks(positions)
@@ -135,11 +135,11 @@ def make_fig1():
     ax1.set_ylabel("Carbono na Biomassa Aérea Viva (Mg C ha⁻¹)")
     ax1.set_xlim(0.45, 4.55)
     ax1.set_ylim(0, 5.55)
-    ax1.set_title("A) Sensibilidade da Biomassa Aérea vs. 136 Cortes (Goiás 2022)")
+    ax1.set_title("A) Sensibilidade da Biomassa Aérea vs. 136 Amostras de Campo (Goiás 2022)")
 
-    # Panel B: 2025 Living Biomass Partitioning (Aboveground + Roots) across validated biomes & Brazil
-    order = ["Amazônia", "Mata Atlântica", "Cerrado", "Pantanal", "Brasil (Total cl. 15)"]
-    labels = ["Amazônia", "Mata\nAtlântica", "Cerrado", "Pantanal\n(Pastagem)", "Brasil\n(Pastagem)"]
+    # Panel B: 2025 Living Biomass Partitioning (Aboveground + Roots) across 5 Pasture Biomes & Brazil
+    order = ["Amazônia", "Mata Atlântica", "Cerrado", "Caatinga", "Pantanal", "Brasil (Total cl. 15)"]
+    labels = ["Amazônia", "Mata\nAtlântica", "Cerrado", "Caatinga", "Pantanal", "Brasil"]
     sub = df_bio.set_index("region").loc[order]
     c_ab = sub["c_ab_p50"].values
     c_bg = sub["c_bg_p50"].values
@@ -148,25 +148,25 @@ def make_fig1():
     p98 = sub["c_total_p98"].values
 
     x = np.arange(len(order))
-    ax2.bar(x, c_bg, width=0.54, color=PAL["gold"], edgecolor="white", label="Raízes Vivas — C_bg (Col. 1 Beta)")
-    ax2.bar(x, c_ab, width=0.54, bottom=c_bg, color=PAL["green_mid"], edgecolor="white", label="Biomassa Aérea — C_ab (τ_ab = 0,25)")
+    ax2.bar(x, c_bg, width=0.56, color=PAL["gold"], edgecolor="white", label="Raízes Vivas — C_bg (Col. 1 Beta)")
+    ax2.bar(x, c_ab, width=0.56, bottom=c_bg, color=PAL["green_mid"], edgecolor="white", label="Biomassa Aérea — C_ab (τ_ab = 0,25)")
 
     # IPCC Table 6.4 benchmark (Tropical Moist & Wet Grassland = 7.6 Mg C/ha)
     ax2.axhline(7.6, color=PAL["blue"], linestyle="--", lw=1.6, zorder=4, label="Referência IPCC Tab. 6.4 (7,6 Mg C/ha)")
 
     for xi, ab, bg, tot in zip(x, c_ab, c_bg, c_tot):
-        pct_bg = 100.0 * bg / (ab + bg)
-        y_lbl = ab + bg + (0.35 if abs(tot - 7.16) < 0.1 else 0.24)
+        pct_bg = 100.0 * bg / tot
+        y_lbl = ab + bg + (0.58 if abs(tot - 7.16) < 0.1 else 0.24)
         ax2.text(xi, y_lbl, f"{tot:.2f}\n({pct_bg:.0f}% raiz)".replace(".", ","),
-                 ha="center", va="bottom", fontsize=8.6, fontweight="bold", color="#0F172A",
+                 ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#0F172A",
                  bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.88), zorder=5)
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels(labels, fontsize=8.8)
+    ax2.set_xticklabels(labels, fontsize=8.4)
     ax2.set_ylabel("Estoque de Carbono na Planta Viva (Mg C ha⁻¹)")
-    ax2.set_ylim(0, 13.0)
+    ax2.set_ylim(0, 13.2)
     ax2.set_title("B) Estoque Vivo por Bioma em 2025 (Mediana, Aérea + Raízes)")
-    ax2.legend(loc="upper center", ncol=1, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.1)
+    ax2.legend(loc="upper center", ncol=1, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.0)
 
     fig.suptitle("MapBiomas Carbono — Coleção 1 Beta: Calibração sob Pastejo e Partição nos Biomas (2025)",
                  fontsize=13.0, fontweight="bold", y=1.01, color="#0F172A")
@@ -315,7 +315,7 @@ def make_fig3():
         ax2.text(xi + w / 2, vm + 0.05, f"{vm:.2f}".replace(".", ","), ha="center", va="bottom",
                  fontsize=8.3, fontweight="bold", color=PAL["teal"])
 
-    ax2.annotate("*Classe 5 (invasoras):\nforragem útil cai no corte,\nmas dossel verde mantém uGPP",
+    ax2.annotate("*Classe 5 (invasoras):\nforragem útil cai em campo,\nmas dossel verde mantém uGPP",
                  xy=(4 + w / 2, v2_m[4] + 0.19), xytext=(2.05, 2.22),
                  arrowprops=dict(arrowstyle="->", color=PAL["amber"], lw=1.1),
                  fontsize=7.8, color="#334155",
@@ -415,7 +415,7 @@ def make_fig4():
         zorder=8
     )
 
-    ax1.annotate("3 cortes >4,5 Mg C/ha\n(5,03; 5,15; 7,25) em 4,55*",
+    ax1.annotate("3 amostras >4,5 Mg C/ha\n(5,03; 5,15; 7,25) em 4,55*",
                  xy=(cap_x - 0.03, float(y_all[~in_range].mean()) - 0.04), xytext=(3.38, 0.98),
                  ha="center", va="center", fontsize=7.2, style="italic", color="#64748B",
                  arrowprops=dict(arrowstyle="-|>", mutation_scale=9.0, color="#94A3B8", lw=0.9,
@@ -423,7 +423,7 @@ def make_fig4():
                  zorder=5)
 
     stats_txt = (
-        f"n = {len(x_all)} cortes (Goiás 2022 · Teles et al., 2025)\n"
+        f"n = {len(x_all)} amostras de campo (Goiás 2022 · Teles et al., 2025)\n"
         f"Mediana: {_br(med_y)} vs. {_br(med_x)} | Média: {_br(mean_y)} vs. {_br(mean_x)} Mg C/ha\n"
         f"Viés: {_br(bias, '+.2f')} ({_br(bias_pct, '+.1f')}%) | MAE: {_br(mae)} | RMSE: {_br(rmse)}"
     )
@@ -438,7 +438,7 @@ def make_fig4():
     ax1.set_yticks([0, 1, 2, 3, 4])
     ax1.set_xlabel("Campo Goiás 2022 — Biomassa Aérea (Mg C ha⁻¹)")
     ax1.set_ylabel("MapBiomas Carbono — Col. 1 Beta (Mg C ha⁻¹)")
-    ax1.set_title("A) Dispersão 1:1 Clean com Retas de Mediana (n = 136)", pad=10)
+    ax1.set_title("A) Dispersão 1:1 com Retas de Mediana (136 Amostras de Campo)", pad=10)
 
     # --- Panel B: 1:1 by Field Pasture Condition Class (Mean ± SE, n=132 MapBiomas Pasture) ---
     c15 = df_go[df_go["lulc22"] == 15]
@@ -485,7 +485,7 @@ def make_fig4():
 
     note_b = (
         "Por que a dispersão horizontal é maior?\n"
-        "• Campo: corte instantâneo em 1 dia (fim das chuvas)\n"
+        "• Campo: amostra instantânea em 1 dia (fim das chuvas)\n"
         "  captura piquetes recém-rapados até vedados.\n"
         "• Col. 1 Beta: média anual do pixel de 30 m (900 m²),\n"
         "  convergindo na média regional e por classe."
@@ -494,10 +494,99 @@ def make_fig4():
              fontsize=7.5, color="#1E293B",
              bbox=dict(boxstyle="round,pad=0.30", fc="#FFF8E1", ec=PAL["gold"], lw=1.0), zorder=6)
 
-    fig.suptitle("MapBiomas Carbono — Coleção 1 Beta (τ_ab = 0,25 ano) vs. Cortes de Campo (Goiás 2022)",
+    fig.suptitle("MapBiomas Carbono — Coleção 1 Beta (τ_ab = 0,25 ano) vs. 136 Amostras de Campo (Goiás 2022)",
                  fontsize=13.0, fontweight="bold", y=1.01, color="#0F172A")
     plt.tight_layout(w_pad=2.8)
     plt.savefig(os.path.join(OUT_DIR, "fig4_dispersao_1a1_v2_vs_campo_go2022.png"))
+    plt.close()
+
+
+def make_fig4_panelA_workshop():
+    """Standalone clean 1:1 scatter with Field & Modeled Median Lines (no 'A)' prefix) for Workshop Slide 41."""
+    fig, ax1 = plt.subplots(figsize=(6.8, 6.2))
+
+    x_all = df_go["obs_c_ab"].values
+    y_all = df_go["v2_c_ab22"].values
+    med_x = float(np.median(x_all))
+    med_y = float(np.median(y_all))
+    mean_x = float(np.mean(x_all))
+    mean_y = float(np.mean(y_all))
+    bias = float(np.mean(y_all - x_all))
+    bias_pct = 100.0 * bias / mean_x
+    mae = float(np.mean(np.abs(y_all - x_all)))
+    rmse = float(np.sqrt(np.mean((y_all - x_all) ** 2)))
+
+    lim_max = 4.65
+    cap_x = 4.55
+    grid_v = np.linspace(0, lim_max, 200)
+    ax1.fill_between(grid_v, np.maximum(0, grid_v - 0.75), np.minimum(lim_max, grid_v + 0.75),
+                     color="#ECEFF4", alpha=0.80, zorder=1)
+    ax1.plot([0, lim_max], [0, lim_max], linestyle="--", color="#64748B", lw=1.35, zorder=2)
+
+    ax1.text(3.68, 3.84, "Linha 1:1", rotation=45, ha="center", va="center",
+             fontsize=9.2, color="#475569", fontweight="bold", zorder=3)
+    ax1.text(3.82, 3.16, "±0,75 Mg C/ha (~1 MAE)", rotation=45, ha="center", va="center",
+             fontsize=8.0, color="#94A3B8", zorder=3)
+
+    in_range = x_all <= 4.5
+    x_plot = np.where(in_range, x_all, cap_x)
+    ax1.scatter(x_plot[in_range], y_all[in_range], s=42, color="#4A7C8C", alpha=0.60,
+                edgecolors="white", linewidths=0.6, zorder=3)
+    ax1.scatter(x_plot[~in_range], y_all[~in_range], s=46, facecolors="white",
+                edgecolors="#4A7C8C", linewidths=1.3, zorder=4)
+
+    c_field = "#D97706"
+    ax1.axvline(med_x, color=c_field, linestyle="-", lw=2.2, alpha=0.92, zorder=4)
+    ax1.text(med_x + 0.08, 4.44, f"Mediana Campo\n{_br(med_x)} Mg C/ha",
+             ha="left", va="top", fontsize=9.0, fontweight="bold", color="#B45309",
+             bbox=dict(boxstyle="round,pad=0.32", fc="#FFFBEB", ec="#FCD34D", lw=1.0), zorder=6)
+
+    c_mod = PAL["green_dark"]
+    ax1.axhline(med_y, color=c_mod, linestyle="-", lw=2.2, alpha=0.92, zorder=4)
+    ax1.text(4.36, med_y + 0.14, f"Mediana Col. 1 Beta\n{_br(med_y)} Mg C/ha",
+             ha="right", va="bottom", fontsize=9.0, fontweight="bold", color=c_mod,
+             bbox=dict(boxstyle="round,pad=0.32", fc="#F0FDF4", ec="#86EFAC", lw=1.0), zorder=6)
+
+    ax1.scatter([med_x], [med_y], s=120, marker="D", color="#0F172A",
+                edgecolors="white", linewidths=1.5, zorder=7)
+    ax1.annotate(
+        f"Interseção das medianas\n({_br(med_x)}; {_br(med_y)}) · Δ = +{_br(med_y - med_x)}",
+        xy=(med_x + 0.04, med_y + 0.07), xytext=(1.45, 3.05),
+        ha="left", va="center", fontsize=8.4, fontweight="bold", color="#1E293B",
+        bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#CBD5E1", lw=0.95, alpha=0.96),
+        arrowprops=dict(arrowstyle="-|>", mutation_scale=11.0, color="#334155", lw=1.2,
+                        connectionstyle="arc3,rad=-0.18"),
+        zorder=8
+    )
+
+    ax1.annotate("3 amostras >4,5 Mg C/ha\n(5,03; 5,15; 7,25) em 4,55*",
+                 xy=(cap_x - 0.03, float(y_all[~in_range].mean()) - 0.04), xytext=(3.32, 0.96),
+                 ha="center", va="center", fontsize=7.6, style="italic", color="#64748B",
+                 arrowprops=dict(arrowstyle="-|>", mutation_scale=9.5, color="#94A3B8", lw=0.95,
+                                 connectionstyle="arc3,rad=0.18"),
+                 zorder=5)
+
+    stats_txt = (
+        f"n = {len(x_all)} amostras de campo (Goiás 2022 · Teles et al., 2025)\n"
+        f"Mediana: {_br(med_y)} vs. {_br(med_x)} | Média: {_br(mean_y)} vs. {_br(mean_x)} Mg C/ha\n"
+        f"Viés: {_br(bias, '+.2f')} ({_br(bias_pct, '+.1f')}%) | MAE: {_br(mae)} | RMSE: {_br(rmse)}"
+    )
+    ax1.text(4.52, 0.12, stats_txt, ha="right", va="bottom", fontsize=7.8, color="#1E293B",
+             linespacing=1.44,
+             bbox=dict(boxstyle="round,pad=0.38", fc="#F8FAFC", ec="#CBD5E1", lw=0.9), zorder=6)
+
+    ax1.set_xlim(0, lim_max)
+    ax1.set_ylim(0, lim_max)
+    ax1.set_aspect("equal", adjustable="box")
+    ax1.set_xticks([0, 1, 2, 3, 4])
+    ax1.set_yticks([0, 1, 2, 3, 4])
+    ax1.set_xlabel("Campo Goiás 2022 — Biomassa Aérea (Mg C ha⁻¹)", fontsize=10.8)
+    ax1.set_ylabel("MapBiomas Carbono — Col. 1 Beta (Mg C ha⁻¹)", fontsize=10.8)
+    ax1.set_title("Dispersão 1:1 com Retas de Mediana (136 Amostras de Campo)",
+                  fontsize=11.6, fontweight="bold", color="#0F172A", pad=10)
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUT_DIR, "fig4_panelA_clean_workshop.png"), dpi=300, bbox_inches="tight", facecolor="white")
     plt.close()
 
 
@@ -506,7 +595,8 @@ if __name__ == "__main__":
     make_fig2()
     make_fig3()
     make_fig4()
-    print("Generated 4 v2 living biomass figures in", OUT_DIR)
+    make_fig4_panelA_workshop()
+    print("Generated v2 living biomass figures (+ Workshop standalone Panel A) in", OUT_DIR)
     for fn in sorted(os.listdir(OUT_DIR)):
         p = os.path.join(OUT_DIR, fn)
         print(f"  {fn} ({os.path.getsize(p):,} bytes)")
